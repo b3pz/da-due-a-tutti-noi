@@ -1,0 +1,10 @@
+{
+  "name": "Da due a tutti noi · La storia della famiglia Milano",
+  "short_name": "Mimmo e Ada",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff7e8",
+  "theme_color": "#173d31",
+  "description": "Una presentazione interattiva di Natale per Mimmo e Ada.",
+  "icons": []
+}

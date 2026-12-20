@@ -1,0 +1,21 @@
+[
+  {"file":"wedding.webp","caption":"Una fotografia che tiene insieme più generazioni.","people":["Duccio","Federica","Giuseppe","Ada","Caterina","Mimmo","Boris"],"confirmed":true},
+  {"file":"birthday-71.webp","caption":"Il 71º compleanno di Mimmo: in primo piano ci sono i due Domenico, babbo e Kiko.","people":["Federica","Giuseppe","Ada","Caterina","Mimmo","Armando","Kiko"],"confirmed":true},
+  {"file":"three-generations.webp","caption":"Mimmo con Caterina sulle spalle.","people":["Mimmo","Caterina"],"confirmed":true},
+  {"file":"mimmo-kiko.webp","caption":"I due Domenico: Mimmo e Kiko.","people":["Mimmo","Kiko"],"confirmed":true},
+  {"file":"ada-caterina.webp","caption":"Ada con Caterina: amore di nonna.","people":["Ada","Caterina"],"confirmed":true},
+  {"file":"ada-kiko.webp","caption":"Ada con il piccolo Kiko.","people":["Ada","Kiko"],"confirmed":true},
+  {"file":"kiko-astro.webp","caption":"Kiko e Astro nella stessa casa.","people":["Kiko","Astro"],"confirmed":true},
+  {"file":"dog-duo.webp","caption":"Boris dorato e Astro bianco e nero.","people":["Giuseppe","Boris","Astro"],"confirmed":true},
+  {"file":"boris-bench.webp","caption":"Boris, sempre pronto a conquistare la scena.","people":["Boris"],"confirmed":true},
+  {"file":"giuseppe-dogs.webp","caption":"Due Yorkshire, due caratteri, una famiglia.","people":["Giuseppe","Boris","Astro"],"confirmed":true},
+  {"file":"christmas-boris.webp","caption":"Natale con Giuseppe, Federica e Boris.","people":["Giuseppe","Federica","Boris"],"confirmed":true},
+  {"file":"giuseppe-federica.webp","caption":"Giuseppe e Federica.","people":["Giuseppe","Federica"],"confirmed":true},
+  {"file":"kids-seats.webp","caption":"Caterina e Kiko insieme.","people":["Caterina","Kiko"],"confirmed":true},
+  {"file":"kids-eating.webp","caption":"Due fratelli, due biberon e la quotidianità della casa.","people":["Caterina","Kiko"],"confirmed":true},
+  {"file":"playroom.webp","caption":"La casa oggi: Giuseppe, Caterina, Kiko e Astro.","people":["Giuseppe","Caterina","Kiko","Astro"],"confirmed":true},
+  {"file":"hay-kids.webp","caption":"Una giornata insieme.","people":["Giuseppe","Caterina","Kiko"],"confirmed":true},
+  {"file":"giuseppe-kids.webp","caption":"Giuseppe con i suoi due bambini.","people":["Giuseppe","Caterina","Kiko"],"confirmed":true},
+  {"file":"kids-couch.webp","caption":"Caterina e Kiko: due generazioni della famiglia Milano che si incontrano.","people":["Caterina","Kiko"],"confirmed":true},
+  {"file":"mimmo-caterina.webp","caption":"Mimmo e Caterina.","people":["Mimmo","Caterina"],"confirmed":true}
+]
