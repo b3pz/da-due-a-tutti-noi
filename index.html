@@ -256,6 +256,12 @@ if(home){
   vitrine.className='home-vitrine';
   vitrine.innerHTML='<button class="window-card" data-open="1"><img src="assets/art/biglietto-ferrovia.webp" alt="Biglietto ferroviario"><span><small>01 · La strada</small><strong>Prima Firenze.<br>Poi Figline.</strong></span></button><button class="window-card" data-open="3"><img src="assets/art/album-aperto.webp" alt="Album di famiglia"><span><small>02 · La casa</small><strong>Quello che avete<br>costruito.</strong></span></button><button class="window-card" data-open="5"><img src="assets/art/carta-ricordo.webp" alt="Carta dei ricordi"><span><small>03 · Le voci</small><strong>I nomi che fanno<br>famiglia.</strong></span></button><div class="home-links"><button data-open="6">Giocate insieme</button><button data-open="7">Boris e Astro</button><button data-open="8">La dedica</button></div></div>';
   homeContent.insertBefore(vitrine,homeContent.querySelector('[data-next]'));
+  const realVitrinePhotos=[
+    ['assets/photos/childhood-brothers.webp','Giuseppe e Duccio da bambini'],
+    ['assets/photos/three-generations.webp','Tre generazioni della famiglia'],
+    ['assets/photos/childhood-baby-portraits-wall.webp','I ritratti di famiglia']
+  ];
+  vitrine.querySelectorAll('.window-card img').forEach((img,i)=>{if(realVitrinePhotos[i]){img.src=realVitrinePhotos[i][0];img.alt=realVitrinePhotos[i][1]}});
   vitrine.querySelectorAll('[data-open]').forEach(button=>button.onclick=()=>go(Number(button.dataset.open)));
 }
 const memoryContent=document.querySelector('[data-view="5"] .view-content');
@@ -263,7 +269,8 @@ if(memoryContent&&!memoryContent.querySelector('.passion-shelf')){
   const shelf=document.createElement('div');
   shelf.className='passion-shelf';
   shelf.innerHTML='<button data-passion="presepe"><img src="assets/art/presepe-scena.webp" alt="Presepe artigianale"><span>Il presepe</span></button><button data-passion="fai-da-te"><img src="assets/art/banco-fai-da-te.webp" alt="Banco da fai da te"><span>Il fai-da-te</span></button><button data-passion="cucina"><img src="assets/art/angolo-cucina.webp" alt="Angolo cucina e televisione"><span>Cucina e televisione</span></button>';
-  memoryContent.insertBefore(shelf,memoryContent.querySelector('[data-next]'));
+  const memoryDetail=memoryContent.querySelector('.person-detail');
+  if(memoryDetail) memoryDetail.appendChild(shelf); else memoryContent.insertBefore(shelf,memoryContent.querySelector('[data-next]'));
   const passionText={
     presepe:['Una passione fatta di piccoli dettagli','Il presepe non è una fotografia da inventare: è un riferimento che appartiene a Mimmo. Ogni anno, tra statuine, luci e paesaggi, c’era un altro modo per costruire casa.','“Un pezzo alla volta.”'],
     'fai-da-te':['Il laboratorio di casa','Il fai-da-te è il suo modo di prendersi cura delle cose: aggiustare, costruire, trovare una soluzione anche quando nessuno l’aveva prevista.','“Aspetta, lo sistemo io.”'],
@@ -308,5 +315,20 @@ document.querySelector('.brand')?.addEventListener('click',()=>go(0));
 @media(max-width:800px){.home-hub .view-content{display:flex;align-items:flex-start;justify-content:flex-start;gap:0;padding-top:95px;padding-bottom:90px;overflow-y:auto}.home-hub .view-content>.kicker,.home-hub .view-content>h2,.home-hub .view-content>p,.home-hub .view-content>[data-next]{width:100%}.home-vitrine{width:100%;grid-column:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:25px}.window-card{aspect-ratio:.68}.window-card span{left:8px;bottom:9px}.window-card strong{font-size:15px}.window-card small{font-size:7px;margin-bottom:5px}.home-links{gap:13px;flex-wrap:wrap}.gift-box-image-wrap{right:5%;bottom:7%;width:43vw}}
 @media(max-width:800px){.gallery-view:before{left:6vw;top:78px;width:88vw;height:245px}.gallery-view .view-content{z-index:2}}
 .intro.gone{display:none!important}
+.route{animation:none}
+.window-card:hover{transform:translateY(-3px)}
+.memory-view .view-content{width:min(1180px,90vw);padding-top:104px;padding-bottom:78px;overflow:hidden}
+.memory-view h2{font-size:clamp(50px,5.4vw,76px);margin-bottom:13px}
+.memory-view .memory-intro{max-width:680px;margin-bottom:22px}
+.memory-view .memory-layout{grid-template-columns:minmax(330px,.82fr) minmax(430px,1.18fr);gap:30px;align-items:start}
+.memory-view .memory-people{gap:8px}
+.memory-view .person-button{padding:14px 15px}
+.memory-view .person-button strong{font-size:23px}
+.memory-view .person-detail{min-height:0;padding:27px 29px}
+.memory-view .person-detail p{max-width:none}
+.memory-view .person-detail .passion-shelf{width:100%;margin:24px 0 0;gap:8px}
+.memory-view .person-detail .passion-shelf button{min-height:108px}
+.memory-view .next{margin-top:16px}
+@media(max-width:800px){.memory-view .view-content{width:86vw;padding-top:92px;padding-bottom:88px;overflow-y:auto}.memory-view .memory-layout{grid-template-columns:1fr;gap:15px}.memory-view .person-detail{padding:22px}.memory-view .person-detail .passion-shelf button{min-height:92px}}
 </style>
 </body></html>
