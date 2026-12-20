@@ -17,5 +17,7 @@
   {"file":"hay-kids.webp","caption":"Una giornata insieme.","people":["Giuseppe","Caterina","Kiko"],"confirmed":true},
   {"file":"giuseppe-kids.webp","caption":"Giuseppe con i suoi due bambini.","people":["Giuseppe","Caterina","Kiko"],"confirmed":true},
   {"file":"kids-couch.webp","caption":"Caterina e Kiko: due generazioni della famiglia Milano che si incontrano.","people":["Caterina","Kiko"],"confirmed":true},
-  {"file":"mimmo-caterina.webp","caption":"Mimmo e Caterina.","people":["Mimmo","Caterina"],"confirmed":true}
+  {"file":"mimmo-caterina.webp","caption":"Mimmo e Caterina.","people":["Mimmo","Caterina"],"confirmed":true},
+  {"file":"duccio-laurea.webp","caption":"La laurea di Duccio alla stazione: la famiglia, il treno e Boris riuniti per festeggiare.","people":["Duccio","Mimmo","Boris"],"confirmed":true},
+  {"file":"battesimo-caterina.webp","caption":"Il battesimo di Caterina: una tappa importante per la prima nipote.","people":["Caterina","Giuseppe","Federica","Ada","Mimmo","Duccio"],"confirmed":true}
 ]
