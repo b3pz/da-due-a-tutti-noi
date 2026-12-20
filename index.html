@@ -61,14 +61,14 @@
 .rail-ticket h3{margin:12px 0 7px;font:400 clamp(24px,2.4vw,36px)/.95 Georgia,serif}
 .rail-ticket p{margin:0;color:#6b463c;font:14px Georgia,serif;line-height:1.35}
 .rail-ticket .ticket-route{margin-top:19px;color:#3e5844;font:800 10px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase}
-.sacrifice-view .archive-card{background-image:linear-gradient(rgba(16,43,36,.04),rgba(16,43,36,.14)),url('assets/art/carta-ricordo.webp');background-size:cover;background-position:center;border:0;box-shadow:0 28px 80px rgba(5,20,15,.38)}
+.sacrifice-view .archive-card{background-image:linear-gradient(rgba(16,43,36,.58),rgba(16,43,36,.82)),url('assets/photos/childhood-mimmo-boys.webp');background-size:cover;background-position:center;border:0;box-shadow:0 28px 80px rgba(5,20,15,.38)}
 .sacrifice-view .archive-card:before{border-color:rgba(116,44,53,.28)}
 .sacrifice-view .archive-card-inner{color:var(--green)}
 .sacrifice-view .archive-card-inner strong{color:var(--wine)}
 .sacrifice-view .archive-card-inner small{color:#53675d}
 .gallery-view{background:var(--cream) url('assets/art/fascia-vetrina.webp') center top/100% auto no-repeat}
 .gallery-view .gallery-feature{border:10px solid #fffdf8;box-shadow:0 22px 65px rgba(16,43,36,.22)}
-.memory-view{background:var(--cream) url('assets/art/carta-ricordo.webp') right -170px bottom -250px/420px auto no-repeat}
+.memory-view{background:var(--cream)}
 .final-view{background:var(--green) url('assets/art/fascia-vetrina.webp') center bottom/cover no-repeat}
 @media(max-width:800px){.intro-back{background-image:linear-gradient(0deg,rgba(16,43,36,.95),rgba(16,43,36,.36)),url('assets/art/vetrina-fondale.webp')}.intro-card{min-height:650px;padding:34px 28px;align-items:flex-end}.intro-photo{right:7%;top:10%;width:40vw;height:34vh;opacity:.72}.rail-ticket{left:10vw;bottom:9vh;width:72vw;opacity:.96}.gallery-view{background-size:auto 155px}.memory-view{background-size:260px auto;background-position:right bottom}}
 </style>
@@ -254,7 +254,7 @@ if(home){
   homeContent.querySelector('[data-next]').textContent='Segui il filo consigliato →';
   const vitrine=document.createElement('div');
   vitrine.className='home-vitrine';
-  vitrine.innerHTML='<button class="window-card" data-open="1"><img src="assets/art/biglietto-ferrovia.webp" alt="Biglietto ferroviario"><span><small>01 · La strada</small><strong>Prima Firenze.<br>Poi Figline.</strong></span></button><button class="window-card" data-open="3"><img src="assets/art/album-aperto.webp" alt="Album di famiglia"><span><small>02 · La casa</small><strong>Quello che avete<br>costruito.</strong></span></button><button class="window-card" data-open="5"><img src="assets/art/carta-ricordo.webp" alt="Carta dei ricordi"><span><small>03 · Le voci</small><strong>I nomi che fanno<br>famiglia.</strong></span></button><div class="home-links"><button data-open="6">Giocate insieme</button><button data-open="7">Boris e Astro</button><button data-open="8">La dedica</button></div></div>';
+  vitrine.innerHTML='<button class="window-card" data-open="1"><img src="assets/photos/childhood-brothers.webp" alt="Giuseppe e Duccio da bambini"><span><small>01 · La strada</small><strong>Prima Firenze.<br>Poi Figline.</strong></span></button><button class="window-card" data-open="3"><img src="assets/photos/three-generations.webp" alt="Tre generazioni della famiglia"><span><small>02 · La casa</small><strong>Quello che avete<br>costruito.</strong></span></button><button class="window-card" data-open="5"><img src="assets/photos/childhood-baby-portraits-wall.webp" alt="I ritratti di famiglia"><span><small>03 · Le voci</small><strong>I nomi che fanno<br>famiglia.</strong></span></button><div class="home-links"><button data-open="6">Giocate insieme</button><button data-open="7">Boris e Astro</button><button data-open="8">La dedica</button></div></div>';
   homeContent.insertBefore(vitrine,homeContent.querySelector('[data-next]'));
   const realVitrinePhotos=[
     ['assets/photos/childhood-brothers.webp','Giuseppe e Duccio da bambini'],
@@ -330,5 +330,13 @@ document.querySelector('.brand')?.addEventListener('click',()=>go(0));
 .memory-view .person-detail .passion-shelf button{min-height:108px}
 .memory-view .next{margin-top:16px}
 @media(max-width:800px){.memory-view .view-content{width:86vw;padding-top:92px;padding-bottom:88px;overflow-y:auto}.memory-view .memory-layout{grid-template-columns:1fr;gap:15px}.memory-view .person-detail{padding:22px}.memory-view .person-detail .passion-shelf button{min-height:92px}}
+.family-view .view-content p{max-width:520px}
+.family-view .vitrine-game{max-width:540px;color:#d7e0d9;background:rgba(16,43,36,.48);border-top-color:rgba(217,175,104,.6);border-bottom-color:rgba(217,175,104,.38);backdrop-filter:blur(8px)}
+.family-view .vitrine-game button{border-color:var(--gold);color:var(--gold)}
+.family-view .vitrine-game button:hover,.family-view .vitrine-game button.done{background:var(--gold);color:var(--green)}
+.family-view .vitrine-game span{color:#d7e0d9}
+.gallery-view .gallery-intro{max-width:680px;margin-bottom:16px}
+.gallery-view:before{height:310px}
+@media(max-width:800px){.gallery-view:before{height:300px}}
 </style>
 </body></html>
