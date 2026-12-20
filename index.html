@@ -99,6 +99,9 @@
 .passion-shelf img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;opacity:.7;transition:.3s}.passion-shelf button:hover img{transform:scale(1.05);opacity:.9}
 .passion-shelf span{position:absolute;inset:auto 0 0;padding:25px 14px 12px;color:#fff;font:20px Georgia,serif;background:linear-gradient(transparent,rgba(16,43,36,.9))}
 .album-feature{background-image:url('assets/art/album-aperto.webp');background-size:cover;background-blend-mode:multiply}
+.map-view .rail-ticket{position:relative;left:auto;bottom:auto;width:min(310px,100%);margin-top:16px;padding:18px 22px;filter:drop-shadow(0 14px 18px rgba(16,43,36,.2));transform:rotate(-2deg)}
+.map-view .rail-ticket h3{margin:8px 0 5px;font-size:26px}.map-view .rail-ticket .ticket-route{margin-top:10px;font-size:9px}
+.map-view .view-content .rail-ticket{z-index:3}
 @media(max-width:800px){.gift-box{right:calc(50% - 110px);bottom:8%;width:220px;height:150px}.home-hub .view-content{padding-top:100px;padding-bottom:80px}.home-hub .view-content:after{width:42vw;height:20vh;right:-5%;bottom:18%;opacity:.18}.memory-shelf{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.memory-shelf button{min-height:63px;padding:9px}.memory-shelf strong{font-size:15px}.passion-shelf{gap:7px}.passion-shelf button{min-height:92px}.passion-shelf span{font-size:15px;padding:20px 8px 8px}}
 </style>
 </head>
@@ -223,6 +226,9 @@ if(mapView&&!mapView.querySelector('.rail-ticket')){
   ticket.innerHTML='<strong>Biglietto di famiglia · 01</strong><h3>Prima Firenze.<br>Poi Figline.</h3><p>Un viaggio di lavoro diventato il viaggio verso casa.</p><div class="ticket-route">Ardore Marina · Gerace · Firenze · Figline</div>';
   mapView.prepend(ticket);
 }
+const ticketInMap=mapView?.querySelector('.rail-ticket');
+const mapContent=mapView?.querySelector('.view-content');
+if(ticketInMap&&mapContent&&!mapContent.contains(ticketInMap)) mapContent.insertBefore(ticketInMap,mapContent.querySelector('.map-instruction'));
 const intro=document.querySelector('#intro');
 const introCard=intro?.querySelector('.intro-card');
 if(introCard&&!introCard.querySelector('.gift-box')){
