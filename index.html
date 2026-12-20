@@ -231,11 +231,11 @@ const mapContent=mapView?.querySelector('.view-content');
 if(ticketInMap&&mapContent&&!mapContent.contains(ticketInMap)) mapContent.insertBefore(ticketInMap,mapContent.querySelector('.map-instruction'));
 const intro=document.querySelector('#intro');
 const introCard=intro?.querySelector('.intro-card');
-if(introCard&&!introCard.querySelector('.gift-box')){
+if(introCard&&!introCard.querySelector('.gift-box-image-wrap')){
   const gift=document.createElement('div');
-  gift.className='gift-box';
+  gift.className='gift-box-image-wrap';
   gift.setAttribute('aria-label','Pacco regalo da aprire');
-  gift.innerHTML='<div class="gift-lid"></div><div class="gift-body"></div><div class="ribbon-v"></div><div class="ribbon-h"></div><div class="bow"></div>';
+  gift.innerHTML='<img src="assets/art/pacco-regalo.png" alt="Pacco regalo rosso con nastro dorato">';
   introCard.append(gift);
 }
 document.querySelector('.intro-copy p').textContent='Mimmo e Ada, questa vetrina è per voi: apritela con calma e scegliete da quale ricordo tornare a casa.';
@@ -248,14 +248,15 @@ const home=document.querySelector('[data-view="0"]');
 if(home){
   home.classList.add('home-hub');
   const homeContent=home.querySelector('.view-content');
-  homeContent.querySelector('h2').innerHTML='Mimmo e Ada,<br>aprite il pacco.';
-  homeContent.querySelector('p').textContent='Non è una presentazione da guardare tutta d’un fiato. È una vetrina: scegliete un oggetto, aprite un ricordo, tornate quando volete.';
+  homeContent.querySelector('.kicker').textContent='Per Ada e Mimmo · scegliete da dove cominciare';
+  homeContent.querySelector('h2').innerHTML='Una casa piena<br>di storie.';
+  homeContent.querySelector('p').textContent='Non dovete seguire un percorso obbligato. Aprite una delle tre vetrine e lasciate che sia un ricordo a portarvi al successivo.';
   homeContent.querySelector('[data-next]').textContent='Segui il filo consigliato →';
-  const shelf=document.createElement('div');
-  shelf.className='memory-shelf';
-  shelf.innerHTML='<button data-open="1"><small>Il biglietto</small><strong>Il viaggio</strong></button><button data-open="2"><small>La scatola</small><strong>Quello che avete dato</strong></button><button data-open="3"><small>La casa</small><strong>Le radici</strong></button><button data-open="4"><small>L’album</small><strong>Le fotografie</strong></button><button data-open="5"><small>Le etichette</small><strong>I nomi di casa</strong></button><button data-open="6"><small>Il gioco</small><strong>Quanto ricordate?</strong></button><button data-open="7"><small>La squadra</small><strong>Boris e Astro</strong></button><button data-open="8"><small>La busta</small><strong>La dedica</strong></button>';
-  homeContent.insertBefore(shelf,homeContent.querySelector('[data-next]'));
-  shelf.querySelectorAll('[data-open]').forEach(button=>button.onclick=()=>go(Number(button.dataset.open)));
+  const vitrine=document.createElement('div');
+  vitrine.className='home-vitrine';
+  vitrine.innerHTML='<button class="window-card" data-open="1"><img src="assets/art/biglietto-ferrovia.webp" alt="Biglietto ferroviario"><span><small>01 · La strada</small><strong>Prima Firenze.<br>Poi Figline.</strong></span></button><button class="window-card" data-open="3"><img src="assets/art/album-aperto.webp" alt="Album di famiglia"><span><small>02 · La casa</small><strong>Quello che avete<br>costruito.</strong></span></button><button class="window-card" data-open="5"><img src="assets/art/carta-ricordo.webp" alt="Carta dei ricordi"><span><small>03 · Le voci</small><strong>I nomi che fanno<br>famiglia.</strong></span></button><div class="home-links"><button data-open="6">Giocate insieme</button><button data-open="7">Boris e Astro</button><button data-open="8">La dedica</button></div></div>';
+  homeContent.insertBefore(vitrine,homeContent.querySelector('[data-next]'));
+  vitrine.querySelectorAll('[data-open]').forEach(button=>button.onclick=()=>go(Number(button.dataset.open)));
 }
 const memoryContent=document.querySelector('[data-view="5"] .view-content');
 if(memoryContent&&!memoryContent.querySelector('.passion-shelf')){
@@ -286,6 +287,24 @@ document.querySelector('.brand')?.addEventListener('click',()=>go(0));
 .photo-view .vitrine-game button,.dogs-view .vitrine-game button{border-color:var(--gold);color:var(--gold)}
 .photo-view .vitrine-game button:hover,.photo-view .vitrine-game button.done,.dogs-view .vitrine-game button:hover,.dogs-view .vitrine-game button.done{background:var(--gold);color:var(--green)}
 .photo-view .vitrine-game span,.dogs-view .vitrine-game span{color:#d7e0d9}
+.gift-box-image-wrap{position:absolute;z-index:5;right:7%;bottom:7%;width:min(290px,25vw);filter:drop-shadow(0 24px 26px rgba(0,0,0,.42));transition:transform .95s cubic-bezier(.2,.8,.2,1),opacity .7s ease}
+.gift-box-image-wrap img{display:block;width:100%;height:auto}.intro.opening .gift-box-image-wrap{transform:translateY(-28px) scale(.94);opacity:.2}
+.home-hub .view-content{display:grid;grid-template-columns:minmax(320px,.78fr) minmax(560px,1.22fr);grid-template-rows:auto auto auto auto;column-gap:clamp(35px,6vw,92px);align-content:center;align-items:start;padding-top:115px;padding-bottom:105px}
+.home-hub .view-content:after,.home-hub .memory-shelf{display:none!important}
+.home-hub .view-content>.kicker{grid-column:1;grid-row:1;margin-top:8px}
+.home-hub .view-content>h2{grid-column:1;grid-row:2;margin:13px 0 15px}
+.home-hub .view-content>p{grid-column:1;grid-row:3;margin:0;max-width:470px}
+.home-hub .view-content>[data-next]{grid-column:1;grid-row:4;justify-self:start;margin-top:25px}
+.home-vitrine{grid-column:2;grid-row:1/5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-self:center;align-items:stretch}
+.window-card{position:relative;min-width:0;aspect-ratio:.73;border:1px solid rgba(217,175,104,.72);padding:0;overflow:hidden;background:#17382d;box-shadow:0 20px 50px rgba(0,0,0,.24);cursor:pointer;transition:transform .3s ease,box-shadow .3s ease}
+.window-card:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(0,0,0,.34)}
+.window-card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s ease,filter .45s ease}.window-card:hover img{transform:scale(1.05);filter:saturate(1.12)}
+.window-card:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,28,21,.05) 32%,rgba(8,28,21,.9) 100%);pointer-events:none}
+.window-card span{position:absolute;z-index:2;left:16px;right:12px;bottom:15px;text-align:left;color:#fff}
+.window-card small{display:block;margin-bottom:8px;color:var(--gold);font:800 9px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase}.window-card strong{display:block;font:400 clamp(18px,2vw,27px)/1.02 Georgia,serif}
+.home-links{grid-column:1/-1;display:flex;gap:25px;margin-top:6px;padding-top:17px;border-top:1px solid rgba(217,175,104,.42)}
+.home-links button{border:0;border-bottom:1px solid rgba(217,175,104,.65);background:transparent;padding:5px 0;color:#e8dfcf;font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}.home-links button:hover{color:var(--gold)}
+@media(max-width:800px){.home-hub .view-content{display:flex;align-items:flex-start;justify-content:flex-start;gap:0;padding-top:95px;padding-bottom:90px;overflow-y:auto}.home-hub .view-content>.kicker,.home-hub .view-content>h2,.home-hub .view-content>p,.home-hub .view-content>[data-next]{width:100%}.home-vitrine{width:100%;grid-column:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:25px}.window-card{aspect-ratio:.68}.window-card span{left:8px;bottom:9px}.window-card strong{font-size:15px}.window-card small{font-size:7px;margin-bottom:5px}.home-links{gap:13px;flex-wrap:wrap}.gift-box-image-wrap{right:5%;bottom:7%;width:43vw}}
 @media(max-width:800px){.gallery-view:before{left:6vw;top:78px;width:88vw;height:245px}.gallery-view .view-content{z-index:2}}
 </style>
 </body></html>
