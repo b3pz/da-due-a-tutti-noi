@@ -1,4 +1,4 @@
-const CACHE = 'mimmo-ada-v4';
+const CACHE = 'mimmo-ada-v5';
 const FILES = [
   './', './index.html', './manifest.json',
   './assets/wedding.webp', './assets/birthday-71.webp', './assets/three-generations.webp',
@@ -17,6 +17,8 @@ const FILES = [
   './assets/photos/dog-duo-new.webp', './assets/photos/boris-bench-new.webp',
   './assets/photos/giuseppe-dogs-new.webp', './assets/photos/christmas-family-boris.webp',
   './assets/photos/duccio-laurea.webp', './assets/photos/battesimo-caterina.webp'
+  , './assets/art/vetrina-fondale.webp', './assets/art/biglietto-ferrovia.webp'
+  , './assets/art/carta-ricordo.webp', './assets/art/fascia-vetrina.webp'
 ];
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES))));
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))));
