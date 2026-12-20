@@ -1,7 +1,7 @@
 [
   {"id":"ardore","place":"Ardore Marina","region":"Calabria","year":1955,"title":"Da qui comincia Mimmo","text":"Il 1 agosto 1955 nasce Domenico, che per tutti diventerà Mimmo.","photo":null,"kind":"origin"},
   {"id":"locri","place":"Locri","region":"Calabria","year":1960,"title":"E qui comincia Ada","text":"Il 26 agosto 1960 nasce Ada. Due storie calabresi che ancora non sanno di stare andando verso la stessa casa.","photo":null,"kind":"origin"},
-  {"id":"gerace","place":"Gerace","region":"Calabria","year":1988,"title":"La scelta di partire insieme","text":"L'8 dicembre 1988 Mimmo e Ada si sposano a Gerace.","photo":"photos/wedding.webp","kind":"milestone"},
+  {"id":"gerace","place":"Gerace","region":"Calabria","year":1988,"title":"La scelta di partire insieme","text":"L'8 dicembre 1988 Mimmo e Ada si sposano a Gerace. La fotografia storica del loro matrimonio, con loro due soltanto, verrà inserita qui.","photo":null,"kind":"milestone"},
   {"id":"firenze","place":"Firenze","region":"Toscana","year":1980,"title":"Il concorso in ferrovia","text":"Mimmo vince il concorso in ferrovia e si trasferisce in Toscana. Il lavoro diventa il primo binario della nuova vita.","photo":null,"kind":"journey"},
   {"id":"figline","place":"Figline Valdarno","region":"Toscana","year":1991,"title":"La casa prende forma","text":"Qui nascono Giuseppe e Armando. Dopo tre anni dal matrimonio arriva il primo figlio; nel 1997 arriva Duccio.","photo":"photos/birthday-71.webp","kind":"home"},
   {"id":"oggi","place":"La famiglia Milano","region":"Oggi","year":2026,"title":"Da due a tutti noi","text":"Federica, Caterina, Kiko, Boris e Astro: la strada continua e la casa si riempie ancora.","photo":"photos/playroom.webp","kind":"now"}
