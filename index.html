@@ -72,6 +72,35 @@
 .final-view{background:var(--green) url('assets/art/fascia-vetrina.webp') center bottom/cover no-repeat}
 @media(max-width:800px){.intro-back{background-image:linear-gradient(0deg,rgba(16,43,36,.95),rgba(16,43,36,.36)),url('assets/art/vetrina-fondale.webp')}.intro-card{min-height:650px;padding:34px 28px;align-items:flex-end}.intro-photo{right:7%;top:10%;width:40vw;height:34vh;opacity:.72}.rail-ticket{left:10vw;bottom:9vh;width:72vw;opacity:.96}.gallery-view{background-size:auto 155px}.memory-view{background-size:260px auto;background-position:right bottom}}
 </style>
+<style>
+/* La homepage è un tavolo da esplorare: il racconto non obbliga più a seguire una sola strada. */
+.gift-box{position:absolute;z-index:5;right:9%;bottom:9%;width:245px;height:176px;filter:drop-shadow(0 22px 24px rgba(0,0,0,.4));transition:transform .35s ease}
+.gift-box .gift-body{position:absolute;left:8px;right:8px;bottom:0;height:125px;background:linear-gradient(135deg,#7d2838,#a13e4e 48%,#5e202e);border:1px solid #d9af68;border-radius:4px 4px 10px 10px}
+.gift-box .gift-lid{position:absolute;z-index:3;left:-4px;right:-4px;top:31px;height:38px;background:linear-gradient(135deg,#963948,#b9525e,#702431);border:1px solid #d9af68;border-radius:5px;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.gift-box .ribbon-v{position:absolute;z-index:4;left:calc(50% - 13px);top:30px;bottom:0;width:26px;background:#d9af68;opacity:.95}
+.gift-box .ribbon-h{position:absolute;z-index:4;left:0;right:0;top:76px;height:19px;background:#d9af68}
+.gift-box .bow{position:absolute;z-index:5;top:3px;left:calc(50% - 34px);width:68px;height:42px}
+.gift-box .bow:before,.gift-box .bow:after{content:'';position:absolute;top:0;width:37px;height:28px;border:9px solid #d9af68;border-radius:50% 50% 8px 50%;transform:rotate(24deg)}
+.gift-box .bow:before{left:0}.gift-box .bow:after{right:0;transform:scaleX(-1) rotate(24deg)}
+.intro.opening .gift-box{transform:translateY(15px) scale(.92)}
+.intro.opening .gift-box .gift-lid{transform:translate(-28px,-95px) rotate(-17deg)}
+.intro.opening .gift-box .bow{transform:translateY(-92px) rotate(-12deg);transition:.9s ease}
+.home-hub .view-content{padding-top:120px;padding-bottom:90px}
+.home-hub .view-bg{filter:saturate(.72) brightness(.75)}
+.home-hub .view-content:after{content:'';position:absolute;right:4%;bottom:12%;width:min(23vw,300px);height:31vh;background:url('assets/art/album-aperto.webp') center/cover;opacity:.3;transform:rotate(4deg);box-shadow:0 20px 50px rgba(0,0,0,.3);pointer-events:none}
+.home-hub .hub-lead{max-width:570px}
+.memory-shelf{position:relative;z-index:4;display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:10px;width:min(760px,70vw);margin-top:24px}
+.memory-shelf button{min-height:74px;padding:13px 15px;text-align:left;border:1px solid rgba(217,175,104,.58);background:rgba(9,30,22,.72);color:var(--cream);box-shadow:0 14px 28px rgba(0,0,0,.16);transition:.25s}
+.memory-shelf button:hover{background:var(--gold);color:var(--green);transform:translateY(-5px)}
+.memory-shelf small{display:block;color:var(--gold);font:800 9px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase}.memory-shelf button:hover small{color:var(--wine)}
+.memory-shelf strong{display:block;margin-top:8px;font:18px Georgia,serif}
+.passion-shelf{position:relative;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;margin-top:24px}
+.passion-shelf button{position:relative;min-height:125px;border:0;padding:0;overflow:hidden;text-align:left;background:#17382d;box-shadow:0 15px 35px rgba(16,43,36,.18)}
+.passion-shelf img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;opacity:.7;transition:.3s}.passion-shelf button:hover img{transform:scale(1.05);opacity:.9}
+.passion-shelf span{position:absolute;inset:auto 0 0;padding:25px 14px 12px;color:#fff;font:20px Georgia,serif;background:linear-gradient(transparent,rgba(16,43,36,.9))}
+.album-feature{background-image:url('assets/art/album-aperto.webp');background-size:cover;background-blend-mode:multiply}
+@media(max-width:800px){.gift-box{right:calc(50% - 110px);bottom:8%;width:220px;height:150px}.home-hub .view-content{padding-top:100px;padding-bottom:80px}.home-hub .view-content:after{width:42vw;height:20vh;right:-5%;bottom:18%;opacity:.18}.memory-shelf{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.memory-shelf button{min-height:63px;padding:9px}.memory-shelf strong{font-size:15px}.passion-shelf{gap:7px}.passion-shelf button{min-height:92px}.passion-shelf span{font-size:15px;padding:20px 8px 8px}}
+</style>
 </head>
 <body><div id="app"><div class="grain"></div><div class="snow" id="snow"></div>
 <section class="intro" id="intro"><div class="intro-back"></div><div class="intro-card"><div class="intro-copy"><div class="eyebrow">Una vetrina di ricordi · Natale</div><h1>Da due a tutti noi</h1><p>La storia della famiglia Milano. Una casa da aprire piano piano: il viaggio di Mimmo e Ada, i figli, i nipoti, gli animali e tutte le cose che sono diventate famiglia.</p><button class="start" id="start">Apri la vetrina →</button></div><figure class="intro-photo"><img src="assets/photos/birthday-71-new.webp" alt="Mimmo e Ada con la famiglia al compleanno"></figure><div class="intro-badge">Per Mimmo<br>&amp; Ada</div><div class="hint">Clicca gli oggetti · segui i ricordi</div></div></section>
@@ -194,4 +223,46 @@ if(mapView&&!mapView.querySelector('.rail-ticket')){
   ticket.innerHTML='<strong>Biglietto di famiglia · 01</strong><h3>Prima Firenze.<br>Poi Figline.</h3><p>Un viaggio di lavoro diventato il viaggio verso casa.</p><div class="ticket-route">Ardore Marina · Gerace · Firenze · Figline</div>';
   mapView.prepend(ticket);
 }
+const intro=document.querySelector('#intro');
+const introCard=intro?.querySelector('.intro-card');
+if(introCard&&!introCard.querySelector('.gift-box')){
+  const gift=document.createElement('div');
+  gift.className='gift-box';
+  gift.setAttribute('aria-label','Pacco regalo da aprire');
+  gift.innerHTML='<div class="gift-lid"></div><div class="gift-body"></div><div class="ribbon-v"></div><div class="ribbon-h"></div><div class="bow"></div>';
+  introCard.append(gift);
+}
+document.querySelector('.intro-copy p').textContent='Mimmo e Ada, questa vetrina è per voi: apritela con calma e scegliete da quale ricordo tornare a casa.';
+const startButton=document.querySelector('#start');
+if(startButton){
+  startButton.textContent='Apri il pacco →';
+  startButton.onclick=()=>{intro.classList.add('opening');setTimeout(()=>intro.classList.add('gone'),1050);};
+}
+const home=document.querySelector('[data-view="0"]');
+if(home){
+  home.classList.add('home-hub');
+  const homeContent=home.querySelector('.view-content');
+  homeContent.querySelector('h2').innerHTML='Mimmo e Ada,<br>aprite il pacco.';
+  homeContent.querySelector('p').textContent='Non è una presentazione da guardare tutta d’un fiato. È una vetrina: scegliete un oggetto, aprite un ricordo, tornate quando volete.';
+  homeContent.querySelector('[data-next]').textContent='Segui il filo consigliato →';
+  const shelf=document.createElement('div');
+  shelf.className='memory-shelf';
+  shelf.innerHTML='<button data-open="1"><small>Il biglietto</small><strong>Il viaggio</strong></button><button data-open="2"><small>La scatola</small><strong>Quello che avete dato</strong></button><button data-open="3"><small>La casa</small><strong>Le radici</strong></button><button data-open="4"><small>L’album</small><strong>Le fotografie</strong></button><button data-open="5"><small>Le etichette</small><strong>I nomi di casa</strong></button><button data-open="6"><small>Il gioco</small><strong>Quanto ricordate?</strong></button><button data-open="7"><small>La squadra</small><strong>Boris e Astro</strong></button><button data-open="8"><small>La busta</small><strong>La dedica</strong></button>';
+  homeContent.insertBefore(shelf,homeContent.querySelector('[data-next]'));
+  shelf.querySelectorAll('[data-open]').forEach(button=>button.onclick=()=>go(Number(button.dataset.open)));
+}
+const memoryContent=document.querySelector('[data-view="5"] .view-content');
+if(memoryContent&&!memoryContent.querySelector('.passion-shelf')){
+  const shelf=document.createElement('div');
+  shelf.className='passion-shelf';
+  shelf.innerHTML='<button data-passion="presepe"><img src="assets/art/presepe-scena.webp" alt="Presepe artigianale"><span>Il presepe</span></button><button data-passion="fai-da-te"><img src="assets/art/banco-fai-da-te.webp" alt="Banco da fai da te"><span>Il fai-da-te</span></button><button data-passion="cucina"><img src="assets/art/angolo-cucina.webp" alt="Angolo cucina e televisione"><span>Cucina e televisione</span></button>';
+  memoryContent.insertBefore(shelf,memoryContent.querySelector('[data-next]'));
+  const passionText={
+    presepe:['Una passione fatta di piccoli dettagli','Il presepe non è una fotografia da inventare: è un riferimento che appartiene a Mimmo. Ogni anno, tra statuine, luci e paesaggi, c’era un altro modo per costruire casa.','“Un pezzo alla volta.”'],
+    'fai-da-te':['Il laboratorio di casa','Il fai-da-te è il suo modo di prendersi cura delle cose: aggiustare, costruire, trovare una soluzione anche quando nessuno l’aveva prevista.','“Aspetta, lo sistemo io.”'],
+    cucina:['La televisione accesa','Programmi di cucina, talk show e indagini del pomeriggio: nella vostra casa anche la televisione è diventata una presenza di famiglia.','“Questo lo rifanno stasera.”']
+  };
+  shelf.querySelectorAll('[data-passion]').forEach(button=>button.onclick=()=>{const p=passionText[button.dataset.passion];document.querySelector('#personRole').textContent='Le cose che vi somigliano';document.querySelector('#personName').textContent=p[0];document.querySelector('#personText').textContent=p[1];document.querySelector('#personQuote').textContent=p[2];});
+}
+document.querySelector('.brand')?.addEventListener('click',()=>go(0));
 </script></body></html>
