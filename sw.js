@@ -1,4 +1,4 @@
-const CACHE = 'mimmo-ada-v3';
+const CACHE = 'mimmo-ada-v4';
 const FILES = [
   './', './index.html', './manifest.json',
   './assets/wedding.webp', './assets/birthday-71.webp', './assets/three-generations.webp',
@@ -7,8 +7,25 @@ const FILES = [
   './assets/kids-seats.webp', './assets/kids-eating.webp', './assets/playroom.webp',
   './assets/hay-kids.webp', './assets/giuseppe-kids.webp', './assets/kids-couch.webp',
   './assets/mimmo-kiko.webp', './assets/ada-kiko.webp', './assets/ada-caterina.webp',
-  './assets/mimmo-caterina.webp'
+  './assets/mimmo-caterina.webp',
+  './assets/photos/wedding-mimmo-ada.webp', './assets/photos/childhood-ada-boys.webp',
+  './assets/photos/childhood-brothers.webp', './assets/photos/childhood-mimmo-boys.webp',
+  './assets/photos/childhood-baby-portraits-wall.webp', './assets/photos/duccio-tricycle.webp',
+  './assets/photos/onomastico-1993-ada-mimmo.webp', './assets/photos/onomastico-1993-mimmo-child.webp',
+  './assets/photos/birthday-71-new.webp', './assets/photos/caterina-birthday-family.webp',
+  './assets/photos/family-boris-astro-outside.webp', './assets/photos/kiko-astro-room.webp',
+  './assets/photos/dog-duo-new.webp', './assets/photos/boris-bench-new.webp',
+  './assets/photos/giuseppe-dogs-new.webp', './assets/photos/christmas-family-boris.webp',
+  './assets/photos/duccio-laurea.webp', './assets/photos/battesimo-caterina.webp'
 ];
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES))));
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))));
-self.addEventListener('fetch', event => event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request))));
+self.addEventListener('fetch', event => {
+  const requestUrl = new URL(event.request.url);
+  const isDocument = event.request.mode === 'navigate' || requestUrl.pathname.endsWith('/index.html');
+  if (isDocument) {
+    event.respondWith(fetch(event.request, {cache:'no-store'}).catch(() => caches.match('./index.html')));
+    return;
+  }
+  event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request)));
+});

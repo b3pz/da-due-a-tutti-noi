@@ -19,5 +19,21 @@
   {"file":"kids-couch.webp","caption":"Caterina e Kiko: due generazioni della famiglia Milano che si incontrano.","people":["Caterina","Kiko"],"confirmed":true},
   {"file":"mimmo-caterina.webp","caption":"Mimmo e Caterina.","people":["Mimmo","Caterina"],"confirmed":true},
   {"file":"duccio-laurea.webp","caption":"La laurea di Duccio alla stazione: la famiglia, il treno e Boris riuniti per festeggiare.","people":["Duccio","Mimmo","Boris"],"confirmed":true},
-  {"file":"battesimo-caterina.webp","caption":"Il battesimo di Caterina: una tappa importante per la prima nipote.","people":["Caterina","Giuseppe","Federica","Ada","Mimmo","Duccio"],"confirmed":true}
+  {"file":"battesimo-caterina.webp","caption":"Il battesimo di Caterina: una tappa importante per la prima nipote.","people":["Caterina","Giuseppe","Federica","Ada","Mimmo","Duccio"],"confirmed":true},
+  {"file":"wedding-mimmo-ada.webp","caption":"Il matrimonio di Ada e Mimmo, celebrato a Gerace l'8 dicembre 1988.","people":["Ada","Mimmo"],"confirmed":true},
+  {"file":"childhood-ada-boys.webp","caption":"Ada con i suoi due ragazzi, in una fotografia di casa degli anni Novanta.","people":["Ada","Giuseppe","Duccio"],"confirmed":true},
+  {"file":"childhood-brothers.webp","caption":"Giuseppe e Duccio da piccoli, insieme davanti al seggiolone.","people":["Giuseppe","Duccio"],"confirmed":true},
+  {"file":"childhood-mimmo-boys.webp","caption":"Mimmo con Giuseppe e Duccio: babbo e i suoi due figli.","people":["Mimmo","Giuseppe","Duccio"],"confirmed":true},
+  {"file":"childhood-baby-portraits-wall.webp","caption":"I primi ritratti dei bambini appesi alla parete di casa.","people":["Giuseppe","Duccio"],"confirmed":false},
+  {"file":"duccio-tricycle.webp","caption":"Duccio piccolo, sul balcone di casa nei primi anni Duemila.","people":["Duccio"],"confirmed":true},
+  {"file":"onomastico-1993-ada-mimmo.webp","caption":"L'onomastico del 1993: Ada, Mimmo e la famiglia attorno alla tavola.","people":["Ada","Mimmo","Giuseppe"],"confirmed":true},
+  {"file":"onomastico-1993-mimmo-child.webp","caption":"Un dettaglio dell'onomastico del 1993, con Mimmo e uno dei suoi ragazzi.","people":["Mimmo","Giuseppe"],"confirmed":true},
+  {"file":"birthday-71-new.webp","caption":"Il 71º compleanno di Mimmo, festeggiato con tutta la famiglia.","people":["Federica","Giuseppe","Ada","Caterina","Mimmo","Duccio","Kiko"],"confirmed":true},
+  {"file":"caterina-birthday-family.webp","caption":"Il compleanno di Caterina: Giuseppe, Federica, Kiko e una torta tutta per lei.","people":["Giuseppe","Federica","Caterina","Kiko"],"confirmed":true},
+  {"file":"family-boris-astro-outside.webp","caption":"Mimmo, Ada, Kiko, Boris e Astro: la famiglia oggi, fuori casa.","people":["Mimmo","Ada","Kiko","Boris","Astro"],"confirmed":true},
+  {"file":"kiko-astro-room.webp","caption":"Kiko e Astro nella stessa stanza, nel cuore della casa.","people":["Kiko","Astro"],"confirmed":true},
+  {"file":"dog-duo-new.webp","caption":"Boris e Astro: due cani, due storie, una famiglia.","people":["Boris","Astro"],"confirmed":true},
+  {"file":"boris-bench-new.webp","caption":"Boris, il veterano della casa, sempre pronto a conquistare la scena.","people":["Boris"],"confirmed":true},
+  {"file":"giuseppe-dogs-new.webp","caption":"Giuseppe con Boris e Astro: anche loro sono parte della storia.","people":["Giuseppe","Boris","Astro"],"confirmed":true},
+  {"file":"christmas-family-boris.webp","caption":"Natale con Giuseppe, Federica e Boris davanti all'albero.","people":["Giuseppe","Federica","Boris"],"confirmed":true}
 ]
