@@ -28,13 +28,31 @@
 .italy-shape{fill:rgba(16,43,36,.07);stroke:rgba(16,43,36,.18);stroke-width:2}
 .map-canvas .route{stroke-width:4}
 .map-canvas .pin text{font-size:13px}
+.view:before{content:'';position:absolute;inset:22px;border:1px solid rgba(217,175,104,.28);z-index:3;pointer-events:none;box-shadow:inset 0 0 0 8px rgba(255,253,248,.025)}
+.intro-card{background:linear-gradient(135deg,rgba(16,43,36,.12),rgba(16,43,36,.28));border:0;box-shadow:none}
+.intro-card:before{content:'';position:absolute;inset:18px;border:1px solid rgba(217,175,104,.38);pointer-events:none}
+.map-canvas{z-index:4;pointer-events:auto}
+.map-view .view-content{z-index:3;pointer-events:none}
+.map-view .view-content>*{pointer-events:auto}
+.gallery-view .view-content{justify-content:flex-start}
+.gallery-intro:after{content:'Scegli una fotografia: non è un carosello, è una parete di ricordi.';display:block;margin-top:8px;color:var(--wine);font-size:12px;letter-spacing:.04em}
+.gallery-side{overflow:hidden}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;overflow:auto;max-height:210px}
+.thumbs button{width:auto;height:58px;flex-basis:auto}
+.vitrine-game{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;padding:12px 15px;border-top:1px solid rgba(217,175,104,.5);border-bottom:1px solid rgba(217,175,104,.25);color:var(--green);font-size:13px}
+.vitrine-game button{border:1px solid var(--wine);background:transparent;color:var(--wine);padding:9px 12px;font-weight:800}
+.vitrine-game button:hover,.vitrine-game button.done{background:var(--wine);color:var(--cream)}
+.vitrine-game span{color:#607267;line-height:1.35}
+.warm-line{display:block;margin-top:12px;color:var(--wine);font:20px Georgia,serif}
+.memory-view .person-button small{font-size:10px}
+@media(max-width:800px){.view:before{inset:12px}.thumbs{grid-template-columns:repeat(5,minmax(45px,1fr));max-height:145px}.thumbs button{height:48px}.vitrine-game{margin-top:12px}}
 </style>
 </head>
 <body><div id="app"><div class="grain"></div><div class="snow" id="snow"></div>
-<section class="intro" id="intro"><div class="intro-back"></div><div class="intro-card"><div class="intro-copy"><div class="eyebrow">Un regalo interattivo · Natale</div><h1>Da due a tutti noi</h1><p>La storia della famiglia Milano. Un viaggio da aprire insieme, dalla Calabria alla casa che Mimmo e Ada hanno costruito.</p><button class="start" id="start">Inizia il viaggio →</button></div><div class="intro-badge">Per Mimmo<br>&amp; Ada</div><div class="hint">Tocca per entrare nella storia</div></div></section>
+<section class="intro" id="intro"><div class="intro-back"></div><div class="intro-card"><div class="intro-copy"><div class="eyebrow">Una vetrina di ricordi · Natale</div><h1>Da due a tutti noi</h1><p>La storia della famiglia Milano. Una casa da aprire piano piano: il viaggio di Mimmo e Ada, i figli, i nipoti, gli animali e tutte le cose che sono diventate famiglia.</p><button class="start" id="start">Apri la vetrina →</button></div><div class="intro-badge">Per Mimmo<br>&amp; Ada</div><div class="hint">Clicca gli oggetti · segui i ricordi</div></div></section>
 <header class="top"><div class="brand">Mimmo &amp; Ada<small>Da due a tutti noi</small></div><button class="menu" id="menu" aria-label="Apri capitoli">☰</button><nav class="chapter-menu" id="chapterMenu"><button data-go="0">Il regalo</button><button data-go="1">La partenza</button><button data-go="2">I sacrifici</button><button data-go="3">La casa</button><button data-go="4">Le prove</button><button data-go="5">I nomi di casa</button><button data-go="6">Il gioco</button><button data-go="7">La casa piena</button><button data-go="8">La dedica</button></nav></header>
 <main class="stage">
-<section class="view active" data-view="0"><img class="view-bg" src="assets/family-giuseppe-wedding.webp" alt="Ada e Mimmo con la famiglia riunita"><div class="view-content"><div class="kicker">Per Ada e Mimmo · Natale</div><h2>Una storia vera.<br>Una famiglia intera.</h2><p>Questa è la vostra storia: due persone partite dalla Calabria, tutto quello che avete attraversato e la famiglia che avete fatto nascere strada facendo.</p><button class="next" data-next>Scopri da dove parte tutto</button></div><div class="scene-number"><strong>01</strong>IL REGALO</div></section>
+<section class="view active" data-view="0"><img class="view-bg" src="assets/photos/birthday-71-new.webp" alt="Mimmo e Ada con i nipoti al compleanno"><div class="view-content"><div class="kicker">Per Ada e Mimmo · Natale</div><h2>Una storia vera.<br>Una famiglia intera.</h2><p>Prima di tornare indietro, guardate dove siete arrivati: Mimmo e Ada, insieme, con i nipoti e tutta la famiglia intorno.</p><button class="next" data-next>Apri il primo ricordo</button></div><div class="scene-number"><strong>01</strong>LA VETRINA</div></section>
 <section class="view map-view" data-view="1"><div class="map-canvas"><svg viewBox="0 0 560 720" aria-label="Mappa del viaggio dalla Calabria alla Toscana"><path class="italy-shape" d="M255 54 C300 37 353 53 375 91 C391 120 374 148 390 176 C408 207 391 239 375 269 C360 296 378 319 362 348 C346 376 363 402 345 430 C328 456 342 480 324 508 C305 537 314 560 296 586 C280 611 272 649 245 690 L218 671 C238 636 242 604 233 575 C225 547 247 521 238 490 C228 459 247 430 235 400 C223 370 241 338 229 309 C217 278 239 247 229 216 C218 183 242 154 235 125 C229 96 242 72 255 54 Z M196 681 C167 677 144 693 116 704 C143 716 177 713 211 700 Z"></path><path class="route-glow" d="M210 625 C220 581 201 526 170 475 C207 407 240 328 275 238 C286 215 290 191 290 170"></path><path class="route" d="M210 625 C220 581 201 526 170 475 C207 407 240 328 275 238 C286 215 290 191 290 170"></path><g class="pin active" data-place="Ardore Marina" data-copy="Qui comincia la storia di Mimmo: il paese, il mare e una famiglia lasciata alle spalle."><circle cx="210" cy="625" r="10"></circle><text x="235" y="630">Ardore Marina</text></g><g class="pin" data-place="Locri" data-copy="Qui nasce Ada. Due vite calabresi che ancora non sanno di avere la stessa direzione."><circle cx="222" cy="548" r="10"></circle><text x="247" y="553">Locri</text></g><g class="pin" data-place="Gerace" data-copy="L’8 dicembre 1988 Mimmo e Ada si sposano. La loro storia diventa una scelta comune."><circle cx="170" cy="475" r="10"></circle><text x="195" y="480">Gerace</text></g><g class="pin" data-place="Firenze" data-copy="Mimmo vince il concorso in ferrovia. Il lavoro diventa il primo passo verso una vita nuova."><circle cx="275" cy="238" r="10"></circle><text x="300" y="243">Firenze</text></g><g class="pin" data-place="Figline Valdarno" data-copy="Qui arrivano Giuseppe, Armando e la casa che, anno dopo anno, diventa il centro di tutto."><circle cx="290" cy="170" r="10"></circle><text x="315" y="175">Figline</text></g></svg></div><div class="view-content"><div class="kicker">Capitolo 01 · la strada</div><h2>Prima di tutto,<br>una partenza.</h2><p>Due paesi calabresi, una promessa, un treno e una casa ancora da inventare.</p><div class="map-note"><strong id="place">Ardore Marina</strong><span id="placeCopy">Qui comincia la storia di Mimmo: il paese, il mare e una famiglia lasciata alle spalle.</span></div><div class="map-instruction">Tocca i luoghi · segui la strada · ascolta la storia</div><button class="next" data-next>Scopri cosa è costato arrivare fin qui</button></div><div class="scene-number"><strong>02</strong>LA PARTENZA</div></section>
 <section class="view photo-view archive-view sacrifice-view" data-view="2"><div class="archive-card sacrifice-card" aria-label="Le rinunce dietro alla storia"><div class="archive-card-inner"><strong>Quello che non si vede</strong><span>lavoro<br>notti<br>rinunce</span><small>Ogni “no” detto allora era un modo per dire sì a noi.</small></div></div><div class="view-content"><div class="photo-panel"><div class="kicker">Capitolo 02 · quello che avete dato</div><h2>Dietro ogni sì,<br>c’erano tanti no.</h2><p>Un frigo non sempre pieno. I vestiti tenuti più a lungo. Babbo con i soldi appena per un caffè e un panino. Le feste saltate per le notti in ferrovia.</p><p class="fine">Allora vedevamo soltanto i no. Crescendo abbiamo capito che erano il modo in cui ci avete detto sì.</p></div><button class="next" data-next>E poi la casa ha iniziato a riempirsi</button></div><div class="photo-credit"><b>Fotogramma 03</b> · la parte che allora non vedevamo</div><div class="scene-number"><strong>03</strong>I SACRIFICI</div></section>
 <section class="view family-view" data-view="3"><div class="family-collage"><img src="assets/birthday-71.webp" alt="Mimmo con Kiko al suo settantunesimo compleanno"><img src="assets/family-giuseppe-wedding.webp" alt="La famiglia riunita al matrimonio di Giuseppe e Federica"><img src="assets/playroom.webp" alt="La casa oggi, con bambini e Astro"></div><div class="view-content"><div class="kicker">Capitolo 03 · la casa cresce</div><h2>Ogni sacrificio<br>ha messo radici.</h2><p>Prima Giuseppe. Poi Duccio. Poi Federica. Poi Caterina e Kiko. La famiglia che avete tenuto insieme è diventata la famiglia che oggi vi tiene al centro.</p><p class="fine">Non avete costruito soltanto una casa. Avete costruito il posto in cui tutti noi sappiamo di poter tornare.</p><button class="next" data-next>Guardate cosa avete costruito</button></div><div class="scene-number"><strong>04</strong>LA CASA</div></section>
@@ -55,10 +73,10 @@ const dogs={boris:['assets/boris-bench.webp','Boris','il primo padrone di casa',
 </script>
 <script>
 // La foto già disponibile è il matrimonio di Giuseppe e Federica, mai quello di Mimmo e Ada.
-const familyWedding='assets/family-giuseppe-wedding.webp';
+const familyWedding='assets/photos/birthday-71-new.webp';
 document.querySelector('.intro-back').style.backgroundImage=`linear-gradient(90deg,rgba(16,43,36,.95),rgba(16,43,36,.68) 43%,rgba(16,43,36,.08)),url('${familyWedding}')`;
 document.querySelector('[data-view="0"] .view-bg').src=familyWedding;
-album[0]=[familyWedding,'Il matrimonio di Giuseppe e Federica','Un altro sì, la stessa famiglia','Duccio, Federica, Giuseppe, Ada con Caterina e Mimmo con Boris: una fotografia della famiglia riunita.'];
+album[0]=[familyWedding,'Mimmo e Ada oggi','La famiglia intorno a voi','Mimmo e Ada con Caterina e Kiko: il punto da cui guardare indietro a tutta la vostra storia.'];
 showPhoto(0);
 </script>
 <script>
@@ -97,4 +115,45 @@ const newMemories=[
 ['assets/photos/duccio-laurea.webp','La laurea di Duccio','Una stazione piena di orgoglio','Duccio festeggiato da Mimmo e dalla famiglia, con Boris in braccio: il lavoro di una vita che diventa il traguardo di un figlio.'],
 ['assets/photos/battesimo-caterina.webp','Il battesimo di Caterina','La prima nipote al centro','Una giornata importante per Caterina e per tutti voi: la famiglia riunita attorno alla prima nipote.']
 ];album.splice(1,0,...newMemories);$('#thumbs').innerHTML='';album.forEach((x,i)=>{const b=document.createElement('button');b.innerHTML=`<img src="${x[0]}" alt="${x[2]}">`;b.onclick=()=>showPhoto(i);$('#thumbs').appendChild(b)});showPhoto(0);
+</script>
+<script>
+// Rifinitura narrativa: qui le immagini vengono selezionate per contenuto, non per nome file.
+const coverPhoto='assets/photos/birthday-71-new.webp';
+document.querySelector('.intro-back').style.backgroundImage=`linear-gradient(90deg,rgba(16,43,36,.94),rgba(16,43,36,.62) 43%,rgba(16,43,36,.12)),url('${coverPhoto}')`;
+document.querySelector('[data-view="0"] .view-bg').src=coverPhoto;
+const collage=document.querySelectorAll('.family-collage img');
+if(collage.length===3){
+  collage[0].src='assets/photos/birthday-71-new.webp';collage[0].alt='Mimmo e Ada con la famiglia al compleanno';
+  collage[1].src='assets/photos/family-wedding-group.webp';collage[1].alt='La famiglia riunita al matrimonio di Giuseppe e Federica';
+  collage[2].src='assets/photos/playroom.webp';collage[2].alt='Caterina e Kiko nella casa di oggi';
+}
+const firenze=document.querySelector('[data-place="Firenze"] circle'),figline=document.querySelector('[data-place="Figline Valdarno"] circle');
+if(firenze&&figline){firenze.setAttribute('cy','220');figline.setAttribute('cy','286');document.querySelector('[data-place="Firenze"] text').setAttribute('y','225');document.querySelector('[data-place="Figline Valdarno"] text').setAttribute('y','291');}
+$$('.route,.route-glow').forEach(path=>path.setAttribute('d','M210 625 C220 581 201 526 170 475 C207 407 240 328 275 220 C282 244 287 262 290 286'));
+
+people.mimmo=['Babbo · ferroviere · nonno','Mimmo','Per i nipoti è nonno Mimmo o nonno Ovetto. Per noi è il babbo che partiva anche quando era notte.','“Nonno Mimmo” · “Nonno Ovetto”'];
+people.ada=['Mamma · casa · nonna','Ada','Ha dedicato la vita alla famiglia, agli animali e a una casa dove c’è sempre posto per qualcuno. Dolce con i nipoti, ma pronta a commentare ogni talk show e ogni indagine del pomeriggio.','“Nonna Ada” · “Amore di nonna”'];
+people.giuseppe=['Figlio · papà · marito','Giuseppe','Per Duccio sei Peppe. Per i tuoi ti chiami Giu. Per Caterina sei Babbo, Babbu o Babbo JJ: un nome diverso per ogni pezzo della famiglia.','“Peppe” · “Giu” · “Babbo JJ”'];
+people.duccio=['Armando Vincenzo · fratello · zio','Duccio','Duccio è già il nome di casa. Per Caterina sei zio Dudù, quello che da piccolo era il fratello minore e oggi è lo zio della nuova generazione.','“Zio Dudù”'];
+people.federica=['Kika · mamma · famiglia scelta','Federica','Kika: il nome con cui sei entrata nella famiglia e con cui sei rimasta.','“Kika”'];
+people.caterina=['Prima nipote · Caty · Stella','Caterina','Per tutti è Caty. Per Giuseppe ogni tanto è Stella. Per Ada è, prima di tutto, amore di nonna.','“Caty” · “Stella” · “Amore di nonna”'];
+people.kiko=['Secondo nipote · Squalotto · Pasqualotto','Domenico Sirio','Il piccolo Squalotto, o Pasqualotto: mangio, bevo e me ne fotto. Il secondo Domenico della famiglia.','“Squalotto” · “Pasqualotto”'];
+const personLabels={mimmo:'Nonno Mimmo · Nonno Ovetto',ada:'Nonna Ada',giuseppe:'Peppe · Giu · Babbo JJ',duccio:'Zio Dudù',federica:'Kika',caterina:'Caty · Stella',kiko:'Squalotto · Pasqualotto'};
+$$('[data-person]').forEach(button=>{const small=button.querySelector('small');if(small)small.textContent=personLabels[button.dataset.person]});
+quiz[1]=['Chi dice “Babbo JJ”?',['Mimmo','Caterina','Kiko'],'Caterina'];
+quiz[4]=['Chi è lo “zio Dudù”?',['Giuseppe','Duccio','Kiko'],'Duccio'];
+
+// La parete principale contiene solo ricordi unici e utili alla storia.
+const curatedPaths=['assets/photos/birthday-71-new.webp','assets/photos/wedding-mimmo-ada.webp','assets/photos/childhood-ada-boys.webp','assets/photos/childhood-brothers.webp','assets/photos/childhood-mimmo-boys.webp','assets/photos/childhood-baby-portraits-wall.webp','assets/photos/duccio-tricycle.webp','assets/photos/onomastico-1993-ada-mimmo.webp','assets/photos/onomastico-1993-mimmo-child.webp','assets/photos/family-boris-astro-outside.webp','assets/photos/kiko-astro-room.webp','assets/photos/duccio-laurea.webp','assets/photos/battesimo-caterina.webp','assets/photos/caterina-birthday-family.webp','assets/photos/kids-eating.webp','assets/photos/playroom.webp','assets/photos/christmas-family-boris.webp','assets/photos/giuseppe-federica.webp'];
+const curated=curatedPaths.map(path=>album.find(item=>item[0]===path)).filter(Boolean);album.splice(0,album.length,...curated);$('#thumbs').innerHTML='';album.forEach((item,i)=>{const b=document.createElement('button');b.innerHTML=`<img src="${item[0]}" alt="${item[2]}">`;b.onclick=()=>showPhoto(i);$('#thumbs').appendChild(b)});showPhoto(0);
+
+function addGame(viewSelector,html,setup){const view=$(viewSelector);if(!view)return;const box=document.createElement('div');box.className='vitrine-game';box.innerHTML=html;view.querySelector('.view-content').appendChild(box);setup(box)}
+addGame('[data-view="1"]','<button type="button">Fai partire il treno</button><span>Il viaggio non è una linea astratta: prima Firenze, poi Figline.</span>',box=>{let step=0;const b=box.querySelector('button'),s=box.querySelector('span');b.onclick=()=>{step++;if(step===1){b.textContent='Portalo a Figline →';s.textContent='Firenze raggiunta. Ora il treno torna verso sud, verso casa.'}else{b.textContent='Viaggio completato ✓';b.classList.add('done');s.textContent='Prima il lavoro. Poi la casa. Poi tutto il resto.'}}});
+addGame('[data-view="2"]','<button type="button">Scopri il sì nascosto</button><span>Dietro ogni rinuncia c’era qualcosa che stavate costruendo.</span>',box=>{const b=box.querySelector('button'),s=box.querySelector('span');b.onclick=()=>{b.textContent='Il sì era la famiglia ✓';b.classList.add('done');s.textContent='Il frigo vuoto, i vestiti tenuti, le notti in ferrovia: non erano solo rinunce. Erano il vostro modo di dire sì.'}});
+addGame('[data-view="3"]','<button type="button">Apri il confronto</button><span>Eravamo noi. Poi siete arrivati voi.</span>',box=>{box.querySelector('button').onclick=()=>{showPhoto(album.findIndex(item=>item[0]==='assets/photos/childhood-brothers.webp'));go(4)}});
+addGame('[data-view="4"]','<button type="button">Confronta ieri e oggi</button><span>Voi fratelli da piccoli, Caterina e Kiko adesso.</span>',box=>{const b=box.querySelector('button'),s=box.querySelector('span');let old=true;b.onclick=()=>{const target=old?'assets/photos/kids-eating.webp':'assets/photos/childhood-brothers.webp';showPhoto(album.findIndex(item=>item[0]===target));old=!old;s.textContent=old?'Voi fratelli da piccoli, Caterina e Kiko adesso.':'Adesso loro. La famiglia cambia faccia, non direzione.'}});
+addGame('[data-view="5"]','<button type="button">Apri tutti i nomi</button><span>Ogni nome racconta una relazione diversa.</span>',box=>{box.querySelector('button').onclick=()=>{$$('.person-button').forEach((b,i)=>setTimeout(()=>b.click(),i*170));box.querySelector('span').textContent='Non esiste un solo nome giusto: esiste il nome con cui ti chiama chi ti vuole bene.'}});
+addGame('[data-view="7"]','<button type="button">Trova la squadra</button><span>Boris e Astro hanno sempre trovato un posto dentro casa.</span>',box=>{box.querySelector('button').onclick=()=>{document.querySelector('[data-dog="tutti"]').click();box.querySelector('span').textContent='Squadra trovata: due cani, due storie, una sola famiglia.'}});
+
+const originalRestart=$('#restart').onclick;$('#restart').onclick=()=>{quizIndex=0;quizScore=0;quizAnswered=false;renderQuiz();go(0)};
 </script></body></html>
