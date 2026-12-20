@@ -271,4 +271,14 @@ if(memoryContent&&!memoryContent.querySelector('.passion-shelf')){
   shelf.querySelectorAll('[data-passion]').forEach(button=>button.onclick=()=>{const p=passionText[button.dataset.passion];document.querySelector('#personRole').textContent='Le cose che vi somigliano';document.querySelector('#personName').textContent=p[0];document.querySelector('#personText').textContent=p[1];document.querySelector('#personQuote').textContent=p[2];});
 }
 document.querySelector('.brand')?.addEventListener('click',()=>go(0));
-</script></body></html>
+</script>
+<style>
+/* La parete delle fotografie ha un cartiglio in carta: l'illustrazione resta ricca,
+   ma il titolo non si perde nel verde del fondale. */
+.gallery-view:before{content:'';position:absolute;z-index:1;left:3vw;top:93px;width:min(760px,58vw);height:255px;background:linear-gradient(135deg,rgba(246,238,223,.96),rgba(246,238,223,.82));border:1px solid rgba(217,175,104,.72);box-shadow:0 18px 45px rgba(16,43,36,.16),inset 0 0 0 10px rgba(246,238,223,.18),inset 0 0 0 11px rgba(91,37,45,.14);transform:rotate(-.6deg);pointer-events:none}
+.gallery-view .view-content{z-index:2}
+.gallery-view h2{position:relative;z-index:3}
+.gallery-view .gallery-intro{position:relative;z-index:3;color:#53675d}
+@media(max-width:800px){.gallery-view:before{left:6vw;top:78px;width:88vw;height:245px}.gallery-view .view-content{z-index:2}}
+</style>
+</body></html>
