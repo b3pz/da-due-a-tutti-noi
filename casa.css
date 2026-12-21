@@ -152,7 +152,7 @@ header{padding-right:104px}
 .letter em{font:36px Vibes}
 @keyframes reveal{from{opacity:0}}
 @keyframes fade{to{opacity:0}}
-.finished .ending *{animation-duration:0s;animation-delay:0s}
+.finished .ending .years img,.finished .ending .letter p{animation-duration:0s;animation-delay:0s}
 @media(max-width:850px){
  .house h1{margin:65px 16px 8px;font-size:40px}
  .house p{padding:0 16px}
