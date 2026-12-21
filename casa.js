@@ -53,11 +53,21 @@ function place(i){
  main.querySelectorAll('[data-place]').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
  document.querySelector('#stop').innerHTML=`<h2>${stops[i][0]}</h2>${stops[i][5]}`
 }
-let tiles,selected,moves
+const subjects=[[12,'Giuseppe e Duccio',1172/1600],[0,'Le nozze a Gerace',1040/1030],[4,'Duccio sul triciclo',1206/1596],[5,'La laurea di Duccio',4/3],[6,'Natale con Boris',.75],[10,'Caty e Kiko',4/3],[7,'La torta di Caty',.75],[13,'I 71 anni di Mimmo',1200/1599]]
+const matches=new Map()
+let subject=0,size=3,tiles,selected,moves
 function board(){
  const won=tiles.every((t,i)=>t===i)
- document.querySelector('.board').innerHTML=tiles.map((t,i)=>`<button aria-label="Tessera ${i+1}" aria-pressed="${selected===i}" data-tile="${i}" style="background-position:${t%3*50}% ${Math.floor(t/3)*50}%" ${won?'disabled':''}></button>`).join('')
- document.querySelector('#moves').textContent='Mosse: '+moves+(won?' · Bravissimi! Eccoci di nuovo insieme.':'')
+ const [id,title,ratio]=subjects[subject]
+ const grid=main.querySelector('.board')
+ matches.set(subject+'-'+size,{tiles,moves})
+ grid.style.setProperty('--count',size)
+ grid.style.setProperty('--ratio',ratio)
+ grid.style.setProperty('--picture','url("'+src(id)+'")')
+ grid.innerHTML=won?img(id):tiles.map((t,i)=>`<button aria-label="Tessera ${i+1}" aria-pressed="${selected===i}" data-tile="${i}" style="background-position:${t%size*100/(size-1)}% ${Math.floor(t/size)*100/(size-1)}%"></button>`).join('')
+ main.querySelector('#moves').textContent='Mosse: '+moves+(won?' · Bravissimi! '+title+' è di nuovo in cornice.':'')
+ main.querySelector('#reference').dataset.photo=id
+ main.querySelector('#nextPicture').hidden=!won
 }
 const views=[
  ()=>`<p>Toccate una cornice per guardare da vicino.</p><div class="wall">${[0,1,5,14,7,15].map(i=>photo(i)).join('')}</div><article class="then"><h2>Ieri e oggi</h2><div class="pair">${photo(12,'Giuseppe e Duccio ＋')}${photo(10,'Caty e Kiko ＋')}</div><p>Prima tenevate in braccio noi. Oggi tenete in braccio i nostri figli.</p></article>`,
@@ -68,10 +78,16 @@ const views=[
  ()=>'<div id="play"></div>',
  ()=>`<div class="ending"><div class="years">${img(0)}${img(13)}</div><article class="letter"><h2>Cari mamma e babbo,</h2>${['L’8 dicembre 1988 eravate in due.','Non potevate sapere quanta vita sarebbe nata da quel giorno.','Quante risate, quanti sacrifici, quanti abbracci.','Oggi, quando ci guardate tutti insieme, ricordatevi una cosa.','<strong>Tutto questo siete voi.</strong>','Grazie per la casa che ci avete dato. Vi vogliamo bene.','<em>Buon Natale, Ada e Mimmo!</em>','Giuseppe, Federica, Duccio, Caterina e Kiko'].map((t,j)=>`<p style="--delay:${1+j*1.65}s">${t}</p>`).join('')}</article></div><button id="skip">Leggete subito tutto</button>`
 ]
-function reset(){
- tiles=[0,1,2,3,4,5,6,7,8]
- do{for(let i=8;i;i--){let j=Math.floor(Math.random()*(i+1));[tiles[i],tiles[j]]=[tiles[j],tiles[i]]}}while(tiles.every((t,i)=>t===i))
- moves=0;selected=null;board()
+function reset(resume=false){
+ const saved=resume&&matches.get(subject+'-'+size)
+ selected=null
+ if(saved){tiles=saved.tiles;moves=saved.moves}
+ else{
+  const ordered=Array.from({length:size*size},(_,i)=>i)
+  do{tiles=shuffle(ordered)}while(tiles.every((t,i)=>t===i))
+  moves=0
+ }
+ board()
 }
 function show(k){
  const i=rooms.indexOf(k)
@@ -120,7 +136,10 @@ main.onclick=e=>{
    if(i!==selected){[tiles[i],tiles[selected]]=[tiles[selected],tiles[i]];moves++}
    selected=null
   }
-  board();main.querySelectorAll('[data-tile]')[i].focus()
+  board()
+  const tile=main.querySelectorAll('[data-tile]')[i]
+  if(tile)tile.focus({preventScroll:true})
+  else{chime();main.querySelector('#nextPicture').focus({preventScroll:true})}
  }
 }
 let lastStop=null
@@ -181,8 +200,22 @@ function music(){
  else{clearInterval(timer);audio.suspend()}
  soundLabel()
 }
-const puzzleHTML= ()=>`<p>Scambiate due tessere alla volta e ricomponete la fotografia.</p><div class="board"></div><p id="moves" aria-live="polite"></p><button data-reset>Mescolate di nuovo</button>`
-const games=['Trova le differenze','Le coppie di famiglia','Chi sono?','Il puzzle dei fratelli']
+function puzzleHTML(){
+ return `<p>Scambiate due tessere alla volta e ricomponete la fotografia.</p>
+ <div class="puzzleOptions"><label>Foto <select id="subject">${subjects.map(([,name],i)=>`<option value="${i}" ${subject===i?'selected':''}>${name}</option>`).join('')}</select></label>
+ <label>Livello <select id="size">${['Facile · 2 × 2','Medio · 3 × 3','Difficile · 4 × 4'].map((name,i)=>`<option value="${i+2}" ${size===i+2?'selected':''}>${name}</option>`).join('')}</select></label></div>
+ <div class="board"></div><p id="moves" aria-live="polite"></p>
+ <div class="puzzleOptions"><button id="reference">Guarda la foto</button><button data-reset>Rimescola</button><button id="nextPicture">Foto successiva →</button></div>`
+}
+function mountPuzzle(round){
+ round.innerHTML=puzzleHTML()
+ const picker=round.querySelector('#subject')
+ picker.onchange=()=>{subject=+picker.value;reset(true)}
+ round.querySelector('#size').onchange=e=>{size=+e.target.value;reset(true)}
+ round.querySelector('#nextPicture').onclick=()=>{picker.value=(subject+1)%subjects.length;picker.onchange()}
+ reset(true)
+}
+const games=['Trova le differenze','Le coppie di famiglia','Chi sono?','I puzzle di famiglia']
 function shuffle(values){
  const a=values.slice()
  for(let i=a.length-1;i>0;i--){
@@ -195,7 +228,7 @@ function play(i){
  area.innerHTML='<div class="choices">'+games.map((name,j)=>`<button data-game="${j}" aria-pressed="${i===j}">${name}</button>`).join('')+'</div><section id="round"></section>'
  area.querySelectorAll('[data-game]').forEach(btn=>btn.onclick=()=>{if(+btn.dataset.game!==i)play(+btn.dataset.game)})
  const round=area.querySelector('#round')
- if(i===3){round.innerHTML=puzzleHTML();reset()}
+ if(i===3)mountPuzzle(round)
  else [differences,memory,riddles][i](round)
  const again=document.createElement('button')
  again.textContent='Giochiamo ancora';again.onclick=()=>{play(i);main.querySelector(".choices").scrollIntoView({block:"start"})}
