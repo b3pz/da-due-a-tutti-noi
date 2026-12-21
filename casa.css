@@ -42,6 +42,7 @@ dialog{border:none;width:min(94vw,800px);max-height:92svh;padding:15px 20px}
 dialog::backdrop{background:#090502ec}
 dialog form{text-align:right;position:sticky;top:0}
 dialog img{width:100%;height:62svh;margin-top:8px}
+dialog img[alt^="Giuseppe con Lucky"]{height:auto;max-height:55svh;width:auto;margin:12px auto}
 body:has(dialog[open]){overflow:hidden}
 .book{display:flex;margin:22px auto;max-width:880px;border:10px solid #672718;border-radius:14px;background:#562516;perspective:1200px}
 .book article{width:50%;border-radius:8% 2% 2% 5%;box-shadow:inset -16px 0 22px -16px #381807}
