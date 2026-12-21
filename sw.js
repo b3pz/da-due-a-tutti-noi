@@ -1,4 +1,4 @@
-const CACHE = 'mimmo-ada-v25';
+const CACHE = 'mimmo-ada-v26';
 const FILES = [
   './', './index.html', './manifest.json',
   './assets/wedding.webp', './assets/birthday-71.webp', './assets/three-generations.webp',
