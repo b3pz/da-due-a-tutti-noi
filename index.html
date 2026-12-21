@@ -957,4 +957,39 @@ body.room-experience .bottom{display:none!important}
   }));
 })();
 </script>
+<style>
+/* Ultimo pass: le scene devono avere un ambiente vero, non un rettangolo vuoto. */
+.map-canvas{
+  width:min(64vw,940px);
+  height:auto;
+  aspect-ratio:1672 / 941;
+  max-height:84vh;
+  top:12vh;
+  background:none!important;
+}
+.map-canvas .map-art{
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover;
+}
+.gallery-view h2{color:var(--cream)!important;text-shadow:0 2px 12px rgba(5,20,15,.55)}
+.gallery-view .gallery-intro{color:#eef2e9!important;text-shadow:0 1px 8px rgba(5,20,15,.6)}
+.gallery-view:after{background:linear-gradient(90deg,rgba(16,43,36,.9),rgba(16,43,36,.54) 52%,rgba(16,43,36,.2))!important}
+.quiz-view{
+  background:linear-gradient(90deg,rgba(16,43,36,.82),rgba(16,43,36,.36) 54%,rgba(16,43,36,.1)),url('assets/art/tavolo-quiz-natalizio.png') center/cover no-repeat!important;
+}
+.quiz-view:after{background:linear-gradient(90deg,rgba(16,43,36,.22),rgba(16,43,36,.02))!important}
+.quiz-card{
+  border:1px solid rgba(217,175,104,.58);
+  border-left:4px solid var(--gold);
+  background:rgba(255,253,248,.91);
+  backdrop-filter:blur(4px);
+  transform:rotate(-.7deg);
+}
+@media(max-width:800px){
+  .map-canvas{top:43vh;width:94vw;height:auto;aspect-ratio:1672 / 941;max-height:none}
+  .quiz-view{background-position:58% center!important}
+  .quiz-card{transform:none}
+}
+</style>
 </body></html>
