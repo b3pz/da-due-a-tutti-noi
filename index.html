@@ -392,6 +392,13 @@ document.querySelector('.brand')?.addEventListener('click',()=>go(0));
 @media(max-width:800px){.view-bg{object-fit:contain!important}.map-steps{gap:2px}.map-stop{font-size:8px;padding-left:1px;padding-right:1px}.match-grid,.photo-round{grid-template-columns:1fr}.photo-choice img{height:150px}.game-modal{padding:10px}.game-modal-card{max-height:94vh;padding:22px 16px}.game-modal h3,.game-modal-lead{margin-left:8px;margin-right:8px}.game-modal h3{font-size:36px}.game-modal-lead{margin-bottom:15px}.final-photo{right:3vw;width:48vw;height:34vh}.gallery-feature img{background:#eadfce}.vitrine-game{width:100%}}
 .gift-box-image-wrap{position:absolute;z-index:3;right:7%;top:13%;width:min(330px,28vw);height:min(330px,40vh);display:grid;place-items:center;filter:drop-shadow(0 26px 26px rgba(0,0,0,.34));pointer-events:none}.gift-box-image-wrap:before{content:'';position:absolute;inset:10% 7% 7%;border-radius:8px;background:linear-gradient(145deg,#9c2735,#5b1722 78%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.12),inset -18px -24px 35px rgba(0,0,0,.28)}.gift-box-image-wrap:after{content:'';position:absolute;inset:10% 43% 7% 43%;border-radius:3px;background:linear-gradient(90deg,#f0c66f,#b87b2b 48%,#f0c66f);box-shadow:0 0 0 1px rgba(255,240,181,.24)}.gift-box-fallback{position:absolute;z-index:4;top:3%;left:18%;width:64%;height:34%;border-radius:50% 50% 42% 42%;background:radial-gradient(ellipse at 40% 25%,#ffe4a0 0 8%,transparent 9%),linear-gradient(145deg,#f0c66f,#b87b2b 56%,#f6d990);transform:rotate(-5deg);box-shadow:0 6px 12px rgba(0,0,0,.22)}.gift-box-fallback:after{content:'';position:absolute;left:45%;top:0;width:10%;height:170%;background:linear-gradient(90deg,#f0c66f,#a66d21,#f0c66f);transform:rotate(12deg);transform-origin:top}.gift-box-image-wrap:global{isolation:isolate}@media(max-width:800px){.gift-box-image-wrap{right:5%;top:7%;width:43vw;height:31vh}.intro-copy{position:relative;z-index:4}.intro .hint{display:none}}
 </style>
+<style>
+/* La vecchia maschera dei capitoli non deve coprire la stanza esplorabile. */
+.room-view:after{display:none!important}
+.room-view .room-home{z-index:4}
+.room-view .room-letter p{color:#624a3b!important}
+.room-view .room-letter h2{color:#49251f!important}
+</style>
 <script>
 // Interazioni progettate come piccoli ricordi da aprire, non come decorazioni.
 (function(){
