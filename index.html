@@ -663,6 +663,7 @@ document.querySelector('.brand')?.addEventListener('click',()=>go(0));
 @media(max-width:800px){.room-home:before{background:linear-gradient(180deg,rgba(31,20,15,.55),rgba(31,20,15,.84)),url('assets/art/angolo-cucina.webp') center/cover no-repeat}.room-home .room-curtain{opacity:.42}.room-home .room-letter{left:7vw;right:7vw;top:13vh;width:auto;padding:21px 24px 25px;transform:rotate(-1deg)}.room-letter h2{font-size:42px}.room-letter p{font-size:15px}.room-letter .letter-sign{font-size:19px;margin-top:12px}.room-home .room-instruction{left:7vw;bottom:3%;font-size:9px}.room-home .room-hint{display:none}.room-object .object-label{font-size:8px;max-width:115px;padding:5px 7px}.obj-wall{right:7%;top:52%;width:27vw;height:18vh}.obj-album{left:8%;right:auto;bottom:11%;width:35vw;height:18vh}.obj-tree{right:7%;bottom:10%;width:25vw;height:22vh}.obj-train{right:7%;top:35%;width:31vw;height:12vh}.obj-workshop{left:7%;bottom:33%;width:30vw;height:14vh}.obj-ada{left:38%;bottom:10%;width:22vw;height:19vh}.experience-overlay{padding:0}.experience-scene{width:100vw;height:100vh;border:0}.experience-scene:after{inset:10px}.experience-close{right:21px;top:18px}.experience-content{padding:70px 23px 30px}.experience-title{font-size:45px}.experience-lead{font-size:16px}.wall-board{inset:25% 4% 8%;border-width:7px}.wall-board:before{left:13px;top:-34px;font-size:8px}.wall-photo{width:25vw;height:17vh;padding:5px 5px 19px}.wall-photo:after{font-size:8px;left:4px;right:4px;bottom:3px}.wall-pin{width:9px;height:9px}.album-shell{left:4%;right:4%;top:24%;bottom:16%;gap:2%}.album-page{padding:11px}.album-page img{height:60%;border-width:3px}.album-page h3{font-size:17px;margin-top:9px}.album-page p{font-size:10px}.album-controls{bottom:6%;left:5%;right:5%}.album-controls button,.room-action{padding:10px 11px;font-size:11px}.tree-note{left:7%;right:7%;top:16%;max-width:none;padding:17px}.tree-note h3{font-size:29px}.tree-note p{font-size:13px}.tree-ornament{width:23vw;height:17vh;padding:4px 4px 18px}.tree-ornament:after{font-size:7px;bottom:2px}.tree-ornament:before{height:16px;top:-16px}.puzzle-board{left:7%;right:7%;top:47%;width:auto}.puzzle-copy{left:7%;right:7%;top:15%}.puzzle-copy p{font-size:15px}.wish-paper{left:5%;right:5%;top:12%;bottom:9%;padding:30px 18px}.wish-paper h2{font-size:51px}.wish-paper p{font-size:17px}.experience-lightbox img{max-width:94%;max-height:65%;border-width:7px}.experience-lightbox .lightbox-caption{bottom:8%;font-size:20px;max-width:88%}}
 /* Audit finale: la home deve leggere come una vetrina, senza sovrapposizioni accidentali. */
 .room-bottom{display:none!important}
+body.room-experience .bottom{display:none!important}
 .room-home .room-letter{width:min(390px,32vw);padding:27px 30px 29px}
 .room-letter h2{font-size:clamp(34px,3.8vw,56px)}
 .room-letter p{font-size:16px;line-height:1.38}
@@ -720,7 +721,8 @@ document.querySelector('.brand')?.addEventListener('click',()=>go(0));
   const oldBg=home.querySelector('.view-bg'); if(oldBg)oldBg.remove();
   const oldScene=home.querySelector('.scene-number'); if(oldScene)oldScene.remove();
   home.classList.add('room-view');
-  document.querySelectorAll('.bottom').forEach(x=>x.classList.add('room-bottom')); 
+  document.body.classList.add('room-experience');
+  document.querySelectorAll('.bottom').forEach(x=>{x.classList.add('room-bottom');x.style.display='none';x.setAttribute('aria-hidden','true')});
 
   const photos={
     wall:[
