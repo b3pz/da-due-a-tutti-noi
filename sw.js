@@ -1,4 +1,4 @@
-const CACHE = 'mimmo-ada-v21';
+const CACHE = 'mimmo-ada-v22';
 const FILES = [
   './', './index.html', './manifest.json',
   './assets/wedding.webp', './assets/birthday-71.webp', './assets/three-generations.webp',
@@ -26,8 +26,8 @@ const FILES = [
   , './assets/art/tavolo-quiz-natalizio.webp'
   , './assets/art/stanza-sacrifici-natalizia.webp'
 ];
-self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES))));
-self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))));
+self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting())));
+self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', event => {
   const requestUrl = new URL(event.request.url);
   const isDocument = event.request.mode === 'navigate' || requestUrl.pathname.endsWith('/index.html');
