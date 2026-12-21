@@ -1,6 +1,6 @@
 const luckyPhoto='', voices=[]
 const main=document.querySelector('main'), modal=document.querySelector('dialog')
-const names=['Le fotografie','Il nostro album','L’albero dei ricordi','Per te, Ada','Il viaggio di Mimmo','Il puzzle dei fratelli','Gli auguri']
+const names=['Le fotografie','Il nostro album','L’albero dei ricordi','Per te, Ada','Il viaggio di Mimmo','I giochi di famiglia','Gli auguri']
 const rooms=['wall','album','tree','ada','journey','puzzle','wish']
 const photos=[
  ['wedding-mimmo-ada','Gerace, 8 dicembre 1988. In questa foto ci siete già tutti e due. Noi eravamo ancora un desiderio.'],
@@ -65,7 +65,7 @@ const views=[
  ()=>`<p>Toccate una pallina per scoprire un ricordo.</p><div class="tree">${art('albero.png')}${[6,8,9,10,11,15].map((i,j)=>photo(i,['Natale','Ada','Mimmo','I fratelli','Merenda','Insieme'][j]+' ＋')).join('')}<button id="lucky">★ Lucky ＋</button></div>`,
  ()=>`<div class="duet"><div class="pair">${photo(2)}${photo(8)}</div><article><h2>Cara mamma,</h2>quando dici «amore di nonna» a Caterina, nella tua voce riconosciamo quella di quando eravamo piccoli noi. E basta guardare come tieni Kiko per capire che quel posto in braccio a te è ancora lì.<p>Tra un talk show del pomeriggio e un’indagine in televisione, c’è sempre una carezza anche per Boris e Astro. Con te ogni animale trova casa.</p>Grazie per la dolcezza con cui ci tieni tutti insieme, anche adesso che siamo diventati così tanti.</article></div>`,
  journey,
- ()=>`<p>Scambiate due tessere alla volta e ricomponete la fotografia.</p><div class="board"></div><p id="moves" aria-live="polite"></p><button data-reset>Mescolate di nuovo</button>`,
+ ()=>'<div id="play"></div>',
  ()=>`<div class="ending"><div class="years">${img(0)}${img(13)}</div><article class="letter"><h2>Cari mamma e babbo,</h2>${['L’8 dicembre 1988 eravate in due.','Non potevate sapere quanta vita sarebbe nata da quel giorno.','Quante risate, quanti sacrifici, quanti abbracci.','Oggi, quando ci guardate tutti insieme, ricordatevi una cosa.','<strong>Tutto questo siete voi.</strong>','Grazie per la casa che ci avete dato. Vi vogliamo bene.','<em>Buon Natale, Ada e Mimmo!</em>','Giuseppe, Federica, Duccio, Caterina e Kiko'].map((t,j)=>`<p style="--delay:${1+j*1.65}s">${t}</p>`).join('')}</article></div><button id="skip">Leggete subito tutto</button>`
 ]
 function reset(){
@@ -79,7 +79,7 @@ function show(k){
  main.className=k
  main.innerHTML=k==='intro'?intro():k==='room'?room():`<header><button class="back">← Torna alla stanza</button></header><h1>${names[i]}</h1>${views[i]()}<footer>${i<6?link(i+1):'<button class="back">Vi vogliamo bene. Riapriamo i ricordi?</button>'}</footer>`
  if(i===4)place(0)
- if(i===5)reset()
+ if(i===5)play(0)
  if(k!=='intro')main.insertAdjacentHTML('afterbegin','<button id="sound"></button>')
  if(voices.length&&(k==='ada'||k==='wish')){
   const track=voices[k==='ada'?0:1]
@@ -181,4 +181,124 @@ function music(){
  else{clearInterval(timer);audio.suspend()}
  soundLabel()
 }
+const puzzleHTML= ()=>`<p>Scambiate due tessere alla volta e ricomponete la fotografia.</p><div class="board"></div><p id="moves" aria-live="polite"></p><button data-reset>Mescolate di nuovo</button>`
+const games=['Trova le differenze','Le coppie di famiglia','Chi sono?','Il puzzle dei fratelli']
+function shuffle(values){
+ const a=values.slice()
+ for(let i=a.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]
+ }
+ return a
+}
+function play(i){
+ const area=main.querySelector('#play')
+ area.innerHTML='<div class="choices">'+games.map((name,j)=>`<button data-game="${j}" aria-pressed="${i===j}">${name}</button>`).join('')+'</div><section id="round"></section>'
+ area.querySelectorAll('[data-game]').forEach(btn=>btn.onclick=()=>{if(+btn.dataset.game!==i)play(+btn.dataset.game)})
+ const round=area.querySelector('#round')
+ if(i===3){round.innerHTML=puzzleHTML();reset()}
+ else [differences,memory,riddles][i](round)
+ const again=document.createElement('button')
+ again.textContent='Giochiamo ancora';again.onclick=()=>{play(i);main.querySelector(".choices").scrollIntoView({block:"start"})}
+ if(i!==3)area.append(again)
+}
+function differences(el){
+ const details=[
+  [72,65,'La luna nel cielo','<circle r="31" fill="#fff3bc"/>'],
+  [235,60,'La stella in cima all’abete','<path fill="#ffcc57" d="M0 -29L8 -9L30 -8L13 6L18 28L0 15L-18 28L-13 6L-30 -8L-8 -9Z"/>'],
+  [485,57,'Il fumo sopra il comignolo','<path d="M0 29Q-31 6 0 -7T-10 -40" stroke="#bfdde4" stroke-width="14" fill="none" stroke-linecap="round"/>'],
+  [88,190,'Il cappello del pupazzo','<path fill="#9c2735" d="M-39 6H-23V-32H23V6H39V16H-39Z"/><path stroke="#e9b64d" stroke-width="8" d="M-23 0H23"/>'],
+  [235,199,'La pallina rossa sull’abete','<circle r="19" fill="#d6343b" stroke="#ffd693" stroke-width="3"/><circle cx="-6" cy="-6" r="5" fill="#fff"/>'],
+  [435,177,'La finestra tonda sotto il tetto','<circle r="21" fill="#ffdc80" stroke="#542f25" stroke-width="6"/><path stroke="#75432e" stroke-width="4" d="M-20 0H20M0 -20V20"/>'],
+  [303,306,'Il regalo nella neve','<rect x="-32" y="-25" width="64" height="50" fill="#b62332"/><path stroke="#ffce62" stroke-width="10" d="M0 -25V25M-32 -11H32"/>'],
+  [534,283,'La ghirlanda alla porta','<circle r="20" fill="none" stroke="#1b6142" stroke-width="12"/><path fill="#ff5341" d="M-15 -28L15 -12V-28L-15 -12Z"/>']
+ ]
+ const changes=shuffle(details.map((_,j)=>j)).slice(0,5)
+ const found=new Set()
+ function scene(side){
+  return `<div class="village"><svg viewBox="0 0 600 360" aria-hidden="true">
+  <rect width="600" height="360" fill="#193853"/>
+  ${Array.from({length:72},(_,j)=>`<circle cx="${(j*157)%600}" cy="${(j*j*29+11)%255}" r="${2+j%3}" fill="#d7efff"/>`).join('')}
+  <path fill="#527793" d="M0 201L130 82 247 195 372 76 600 221V360H0Z"/>
+  <path fill="#d2e8ef" d="M82 126L130 82 181 131 138 114 125 129 116 113ZM321 125L372 76 425 110 372 99 354 118Z"/>
+  <path fill="#fff6e2" d="M0 270Q200 220 600 265V360H0Z"/>
+  <ellipse cx="92" cy="324" rx="76" ry="12" fill="#bdd5e1"/>
+  <g fill="#fff" stroke="#bdd5e1" stroke-width="3"><circle cx="88" cy="283" r="48"/><circle cx="88" cy="222" r="33"/></g>
+  <path d="M55 247Q90 263 120 247" stroke="#ab2637" stroke-width="13" fill="none"/>
+  <path d="M88 225L124 231 88 235" fill="#ed832c"/>
+  <circle cx="78" cy="219" r="4"/><circle cx="98" cy="219" r="4"/>
+  <path fill="#75432e" d="M226 200h18v102h-18Z"/>
+  ${[0,1,2].map(j=>`<path transform="translate(235 ${75+j*49})" fill="#105044" stroke="#e3f2ef" stroke-width="6" d="M0 0L-${48+j*16} 90Q0 110 ${48+j*16} 90Z"/>`).join('')}
+  <path fill="#bf6241" d="M470 86H500V190H470ZM351 207L435 116 580 207V316H351Z"/>
+  <path fill="#773328" stroke="#fff4e3" stroke-width="13" stroke-linejoin="round" d="M327 211L435 99 546 134 598 211H552L435 135 360 211Z"/>
+  <rect x="375" y="235" width="79" height="55" fill="#ffdb83" stroke="#663219" stroke-width="8"/>
+  <path stroke="#663219" stroke-width="5" d="M414 235V290M375 262H454"/>
+  <rect x="497" y="228" width="74" height="88" fill="#653722"/>
+  ${details.map(([x,y,,shape],j)=>side&&changes.includes(j)?'':`<g transform="translate(${x} ${y})">${shape}</g>`).join('')}
+  </svg>${details.map(([x,y,h],j)=>`<button data-detail="${j}" aria-label="${h}" style="left:${x/6}%;top:${y/3.6}%"></button>`).join('')}</div>`
+ }
+ el.innerHTML=`<p>Toccate le 5 differenze in una delle due cartoline.</p><div class="scenes">${scene(0)}${scene(1)}</div><p role="status">0 su 5</p><button id="hint">Un indizio</button>`
+ const status=el.querySelector('[role=status]'),hint=el.querySelector('#hint')
+ hint.onclick=()=>{status.textContent=details[changes.find(j=>!found.has(j))][2]}
+ el.querySelector('.scenes').onclick=e=>{
+  const j=Number(e.target.dataset.detail)
+  if(found.size===5||found.has(j))return
+  if(!changes.includes(j)){status.textContent=found.size+' su 5 · Qui è tutto uguale. Riprovate!';return}
+  found.add(j);chime()
+  el.querySelectorAll('[data-detail="'+j+'"]').forEach(b=>b.disabled=true)
+  hint.hidden=found.size===5
+  status.textContent=hint.hidden?'5 su 5 · Che occhio! Avete trovato tutto.':found.size+' su 5 · '+details[j][2]
+ }
+}
+function memory(el){
+ const pairs=shuffle([0,2,3,4,6,7,8,9,10,12,13,15]).slice(0,6)
+ const deck=shuffle([...pairs,...pairs])
+ pairs.forEach(id=>{const preload=new Image();preload.src=src(id)})
+ el.innerHTML='<p>Girate due fotografie alla volta e ritrovate le sei coppie.</p><div class="deck">'+deck.map((id,j)=>`<button data-index="${j}" aria-label="Carta ${j+1}">✦</button>`).join('')+'</div><p role="status">0 coppie su 6</p>'
+ let first=null,busy=false,matches=0,tries=0
+ const status=el.querySelector('[role=status]')
+ el.querySelectorAll('[data-index]').forEach((btn,j)=>btn.onclick=()=>{
+  if(busy||btn===first||btn.disabled)return
+  btn.innerHTML=img(deck[j]);btn.removeAttribute('aria-label')
+  if(!first){first=btn;return}
+  const a=first;first=null;tries++
+  if(deck[a.dataset.index]===deck[j]){
+   a.disabled=btn.disabled=true;matches++;chime()
+  }else{
+   busy=true
+   setTimeout(()=>{
+    for(const card of [a,btn]){
+     card.textContent='✦';card.setAttribute('aria-label','Carta '+(+card.dataset.index+1))
+    }
+    busy=false
+   },1400)
+  }
+  status.textContent=(matches===6?'Tutte insieme, come nelle foto di famiglia!':matches+' coppie su 6')+' · Tentativi: '+tries
+ })
+}
+function riddles(el){
+ const people=['Duccio','Giuseppe','Caterina','Kiko','Ada','Mimmo']
+ const clues=shuffle([
+  ['Sono oculista, ma per Caty sono lo zio Dudù.',0,5],
+  ['Per Duccio sono Peppe. Qualcuno mi chiama anche «babbo JJ».',1,12],
+  ['A volte il babbo mi chiama Stella. Per la nonna sono «amore di nonna».',2,7],
+  ['Per nonno Mimmo sono il Giudice Foti. In casa mi chiamano anche squalotto.',3,8],
+  ['Non mi perdo le indagini in TV e ho sempre una carezza per Boris e Astro.',4,2],
+  ['Ho lavorato sui treni e a Natale preparo il presepe. Sono anche nonno ovetto.',5,3]
+ ])
+ function ask(n){
+  const [text,id,pic]=clues[n]
+  const options=shuffle([id,...shuffle([0,1,2,3,4,5].filter(x=>x!==id)).slice(0,2)])
+  el.innerHTML=`<article><small>Indovinello ${n+1} di 6</small><p>${text}</p>${options.map(x=>`<button data-person="${x}">${people[x]}</button>`).join('')}<div role="status"></div></article>`
+  const status=el.querySelector('[role=status]')
+  el.querySelectorAll('[data-person]').forEach(b=>b.onclick=()=>{
+   if(+b.dataset.person!==id){b.disabled=true;status.textContent='Provate con un altro nome.';return}
+   chime()
+   el.querySelectorAll('[data-person]').forEach(x=>x.hidden=true)
+   status.innerHTML=`<p>È proprio ${people[id]}!</p>${img(pic)}<p>${photos[pic][1]}</p>`+(n<5?'<button>Prossimo indizio →</button>':'<p>Sei su sei! Vi conoscete proprio bene.</p>')
+   if(n<5)status.querySelector('button').onclick=()=>ask(n+1)
+  })
+ }
+ ask(0)
+}
+
 show('intro')
