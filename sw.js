@@ -21,7 +21,6 @@ const FILES = [
   , './assets/art/carta-ricordo.webp', './assets/art/fascia-vetrina.webp'
   , './assets/art/presepe-scena.webp', './assets/art/banco-fai-da-te.webp'
   , './assets/art/angolo-cucina.webp', './assets/art/album-aperto.webp'
-  , './assets/art/pacco-regalo.png'
 ];
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES))));
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))));
