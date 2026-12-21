@@ -561,4 +561,206 @@ document.querySelector('.brand')?.addEventListener('click',()=>go(0));
   if(typeof quiz!=='undefined'){quiz[0]=['Chi è “Nonno Ovetto”?',['Mimmo','Duccio','Giuseppe'],'Mimmo'];quiz[1]=['Chi viene chiamata “Amore di nonna”?',['Ada','Caterina','Federica'],'Caterina'];quiz[2]=['Che lavoro faceva Mimmo?',['Ferroviere','Cuoco','Oculista'],'Ferroviere'];quiz[3]=['Dove si sono sposati Mimmo e Ada?',['Figline','Gerace','Locri'],'Gerace'];quiz[4]=['Chi è lo “zio Dudù”?',['Giuseppe','Duccio','Kiko'],'Duccio'];renderQuiz()}
 })();
 </script>
+<style>
+/* Esperienza vetrina: la home è una stanza, non una griglia di schede. */
+:root{--room-ink:#2b211b;--room-paper:#f8efd9;--room-red:#8f2f3b;--room-brass:#e1b866}
+.room-home{position:absolute;inset:0;overflow:hidden;background:#3a281f;color:var(--room-paper);isolation:isolate}
+.room-home:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,18,14,.86) 0%,rgba(44,26,18,.48) 38%,rgba(33,22,17,.15) 70%),url('assets/art/angolo-cucina.webp') center/cover no-repeat;z-index:-3;filter:saturate(.95) contrast(1.02)}
+.room-home:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 20%,rgba(255,215,132,.18),transparent 25%),linear-gradient(180deg,rgba(0,0,0,.08),transparent 28%,rgba(0,0,0,.35));z-index:-2;pointer-events:none}
+.room-home .room-curtain{position:absolute;inset:0;pointer-events:none;background:url('assets/art/fascia-vetrina.webp') center top/100% auto no-repeat;opacity:.76;mix-blend-mode:screen;z-index:-1}
+.room-home .room-letter{position:absolute;left:clamp(7vw,10vw,150px);top:clamp(17vh,19vh,190px);width:min(410px,34vw);padding:30px 34px 33px;background:linear-gradient(145deg,rgba(255,248,226,.96),rgba(224,195,139,.93));color:var(--room-ink);box-shadow:0 24px 60px rgba(0,0,0,.35),inset 0 0 0 9px rgba(255,255,255,.16);transform:rotate(-2deg);z-index:3}
+.room-letter:before{content:"";position:absolute;inset:14px;border:1px solid rgba(113,64,35,.28);pointer-events:none}
+.room-letter .letter-kicker{position:relative;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--room-red);font-weight:900}
+.room-letter h2{position:relative;margin:12px 0 13px;font:400 clamp(36px,4.2vw,64px)/.88 Georgia,serif;letter-spacing:-.05em;color:#49251f}
+.room-letter p{position:relative;margin:0;color:#624a3b;font:17px/1.48 Georgia,serif}
+.room-letter .letter-sign{position:relative;display:block;margin-top:18px;color:var(--room-red);font:italic 23px Georgia,serif}
+.room-letter .letter-seal{position:absolute;right:24px;bottom:-19px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--room-red);color:#f6d990;border:3px double #f6d990;font:18px Georgia,serif;box-shadow:0 7px 12px rgba(0,0,0,.22)}
+.room-object{position:absolute;z-index:5;border:0;background:none;color:var(--room-paper);padding:0;text-align:center;filter:drop-shadow(0 13px 15px rgba(0,0,0,.34));transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s;cursor:pointer}
+.room-object:hover,.room-object:focus-visible{transform:translateY(-8px) rotate(0deg) scale(1.04);filter:drop-shadow(0 18px 22px rgba(0,0,0,.42)) drop-shadow(0 0 16px rgba(225,184,102,.48));outline:none}
+.room-object .object-photo{display:block;width:100%;height:100%;padding:7px;background:#fff9ed;border:5px solid #d6b36c;box-shadow:0 2px 0 #74422d,0 12px 25px rgba(0,0,0,.3);object-fit:contain}
+.room-object .object-label{display:block;margin:10px auto 0;width:max-content;max-width:170px;padding:7px 11px;background:rgba(41,24,18,.88);border:1px solid rgba(225,184,102,.65);font:800 10px/1.2 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff4d7}
+.room-object .object-label:after{content:" · apri";color:var(--room-brass);font-weight:400}
+.obj-wall{right:7%;top:20%;width:min(210px,17vw);height:min(170px,19vh);transform:rotate(4deg)}
+.obj-wall .object-photo{width:100%;height:100%}
+.obj-album{right:28%;bottom:10%;width:min(245px,21vw);height:min(165px,19vh);transform:rotate(-7deg)}
+.obj-album .object-photo{background:url('assets/art/album-aperto.webp') center/cover no-repeat;padding:10px;border-width:4px}
+.obj-tree{right:5%;bottom:9%;width:min(180px,16vw);height:min(210px,25vh);transform:rotate(3deg)}
+.obj-tree .object-photo{border-radius:50% 50% 8px 8px;background:#173c2b;padding:8px}
+.obj-train{right:39%;top:18%;width:min(220px,19vw);height:min(115px,15vh);transform:rotate(2deg)}
+.obj-train .object-photo{background:url('assets/art/biglietto-ferrovia.webp') center/cover;padding:5px;border-width:3px}
+.obj-workshop{left:18%;bottom:9%;width:min(190px,16vw);height:min(135px,16vh);transform:rotate(-5deg)}
+.obj-workshop .object-photo{background:url('assets/art/banco-fai-da-te.webp') center/cover;padding:5px;border-width:4px}
+.obj-ada{left:37%;bottom:12%;width:min(145px,13vw);height:min(175px,20vh);transform:rotate(6deg)}
+.obj-ada .object-photo{background:url('assets/art/angolo-cucina.webp') center/cover;padding:6px;border-width:4px}
+.room-home .room-instruction{position:absolute;left:clamp(7vw,10vw,150px);bottom:8%;color:rgba(255,246,220,.76);font:800 11px/1.4 Inter,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.room-home .room-instruction span{display:inline-block;margin-right:12px;color:var(--room-brass)}
+.room-home .room-hint{position:absolute;right:4.7%;bottom:4.7%;font:italic 15px Georgia,serif;color:#f6e8c9;opacity:.76;transform:rotate(-3deg)}
+.experience-overlay{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:clamp(14px,3vw,42px);background:rgba(24,13,10,.88);opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s}
+.experience-overlay.is-open{opacity:1;visibility:visible}
+.experience-scene{position:relative;width:min(1240px,94vw);height:min(820px,91vh);overflow:hidden;background:#4b3026;box-shadow:0 30px 100px rgba(0,0,0,.55);transform:translateY(25px) scale(.96);transition:transform .6s cubic-bezier(.2,.8,.2,1);border:1px solid rgba(225,184,102,.65)}
+.experience-overlay.is-open .experience-scene{transform:none}
+.experience-scene:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(34,20,16,.72),rgba(34,20,16,.1)),var(--scene-bg) center/cover no-repeat}
+.experience-scene:after{content:"";position:absolute;inset:15px;border:1px solid rgba(225,184,102,.45);pointer-events:none}
+.experience-content{position:relative;z-index:2;height:100%;padding:clamp(28px,5vw,70px);overflow:auto}
+.experience-kicker{font:900 10px/1.2 Inter,sans-serif;letter-spacing:.21em;text-transform:uppercase;color:var(--room-brass)}
+.experience-title{margin:11px 0 8px;font:400 clamp(38px,5vw,72px)/.9 Georgia,serif;color:#fff8e9;letter-spacing:-.05em}
+.experience-lead{max-width:540px;margin:0;color:#f4e8d0;font:18px/1.45 Georgia,serif}
+.experience-close{position:absolute;z-index:9;right:26px;top:24px;width:46px;height:46px;border:1px solid rgba(255,240,191,.65);border-radius:50%;background:rgba(47,25,20,.75);color:#fff3d3;font-size:25px;line-height:1}
+.experience-close:hover{background:var(--room-red)}
+.wall-room .experience-scene{--scene-bg:url('assets/art/fascia-vetrina.webp');background:#c9a677}
+.wall-room .experience-scene:before{background:linear-gradient(90deg,rgba(93,56,35,.12),rgba(49,31,20,.12)),url('assets/art/angolo-cucina.webp') center/cover no-repeat;opacity:.2}
+.wall-board{position:absolute;z-index:2;inset:18% 5% 7%;background:radial-gradient(circle at 20% 30%,rgba(255,246,212,.18),transparent 23%),linear-gradient(135deg,#a8754d,#805236 50%,#65402e);box-shadow:inset 0 0 0 10px rgba(67,37,23,.32),0 25px 55px rgba(0,0,0,.3);border:12px solid #5e3827}
+.wall-board:before{content:"CASA MILANO · RICORDI APPESI";position:absolute;left:30px;top:-50px;color:#fff0d0;font:900 11px Inter,sans-serif;letter-spacing:.16em}
+.wall-photo{position:absolute;width:clamp(100px,12vw,160px);height:clamp(115px,17vh,180px);padding:8px 8px 26px;background:#fff9ec;border:0;box-shadow:0 10px 24px rgba(0,0,0,.3);transform:rotate(var(--r));transition:transform .32s,box-shadow .32s;cursor:pointer}
+.wall-photo:hover{z-index:5;transform:rotate(0) scale(1.12);box-shadow:0 18px 35px rgba(0,0,0,.45)}
+.wall-photo img{width:100%;height:100%;display:block;object-fit:contain;background:#eadfce}
+.wall-photo:after{content:attr(data-caption);position:absolute;left:8px;right:8px;bottom:6px;overflow:hidden;white-space:nowrap;color:#503527;font:11px Georgia,serif;text-align:center}
+.wall-pin{position:absolute;top:-6px;left:50%;width:13px;height:13px;border-radius:50%;background:#c92d3e;box-shadow:0 2px 5px rgba(0,0,0,.35);transform:translateX(-50%)}
+.album-room .experience-scene{--scene-bg:url('assets/art/album-aperto.webp');background:#9e6d44}
+.album-room .experience-scene:before{background:linear-gradient(90deg,rgba(54,27,17,.72),rgba(54,27,17,.12)),url('assets/art/album-aperto.webp') center/cover no-repeat}
+.album-shell{position:absolute;z-index:2;left:5%;right:5%;top:18%;bottom:8%;display:grid;grid-template-columns:1fr 1fr;gap:3%;perspective:1500px}
+.album-page{position:relative;padding:clamp(18px,2.2vw,32px);background:linear-gradient(145deg,#fff8e7,#ead3a6);box-shadow:0 20px 50px rgba(0,0,0,.35);transform-origin:center left;transition:transform .55s;overflow:hidden}
+.album-page:before{content:"";position:absolute;inset:12px;border:1px solid rgba(121,64,35,.22);pointer-events:none}
+.album-page img{position:relative;width:100%;height:70%;display:block;object-fit:contain;background:#eee1c6;border:6px solid #fffaf0;box-shadow:0 8px 17px rgba(74,38,22,.2)}
+.album-page h3{position:relative;margin:14px 0 3px;color:#66362a;font:400 27px/1 Georgia,serif}
+.album-page p{position:relative;margin:0;color:#765443;font:14px/1.35 Georgia,serif}
+.album-controls{position:absolute;z-index:4;bottom:4%;left:5%;right:5%;display:flex;justify-content:space-between;align-items:center;color:#fff2d5;font:14px Georgia,serif}
+.album-controls button,.room-action{border:1px solid rgba(255,239,190,.7);background:rgba(59,30,22,.72);padding:12px 17px;color:#fff4d9;font-weight:800}
+.album-controls button:hover,.room-action:hover{background:var(--room-red)}
+.album-page.turning{animation:pageTurn .65s ease}@keyframes pageTurn{0%{transform:rotateY(0)}45%{transform:rotateY(-87deg)}100%{transform:rotateY(0)}}
+.tree-room .experience-scene{--scene-bg:url('assets/art/vetrina-fondale.webp');background:#183b2c}
+.tree-room .experience-scene:before{background:linear-gradient(90deg,rgba(10,36,26,.68),rgba(10,36,26,.12)),url('assets/art/vetrina-fondale.webp') center/cover no-repeat}
+.tree-note{position:absolute;z-index:2;left:6%;top:18%;max-width:330px;padding:22px;background:rgba(255,248,223,.9);color:#4b3127;box-shadow:0 15px 40px rgba(0,0,0,.3);transform:rotate(-2deg)}
+.tree-note strong{display:block;color:var(--room-red);font:900 10px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase}.tree-note h3{margin:9px 0;font:400 36px/.95 Georgia,serif}.tree-note p{margin:0;font:15px/1.45 Georgia,serif}
+.tree-ornament{position:absolute;z-index:3;width:clamp(95px,10vw,135px);height:clamp(115px,16vh,160px);padding:6px 6px 22px;background:#fff9e8;border:3px solid #dfb966;box-shadow:0 10px 22px rgba(0,0,0,.35);transform:rotate(var(--r));cursor:pointer;transition:transform .3s,filter .3s}
+.tree-ornament:hover{z-index:5;transform:rotate(0) scale(1.15);filter:drop-shadow(0 0 15px #f4cb70)}
+.tree-ornament img{width:100%;height:100%;object-fit:contain;background:#eee0c4}.tree-ornament:after{content:attr(data-caption);position:absolute;bottom:3px;left:5px;right:5px;white-space:nowrap;overflow:hidden;color:#5a3627;font:10px Georgia,serif;text-align:center}.tree-ornament:before{content:"";position:absolute;top:-25px;left:50%;height:25px;border-left:1px solid #f1d38b}
+.puzzle-room .experience-scene{--scene-bg:url('assets/art/banco-fai-da-te.webp');background:#6e4930}.puzzle-room .experience-scene:before{background:linear-gradient(90deg,rgba(30,17,12,.85),rgba(30,17,12,.22)),url('assets/art/banco-fai-da-te.webp') center/cover no-repeat}
+.puzzle-board{position:absolute;z-index:2;right:7%;top:18%;width:min(470px,43vw);aspect-ratio:1;background:#f5e8c9;padding:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;box-shadow:0 20px 50px rgba(0,0,0,.42);transform:rotate(2deg)}
+.puzzle-tile{border:0;background-image:url('assets/photos/childhood-brothers.webp');background-size:300% 300%;cursor:pointer;transition:transform .2s,filter .2s}.puzzle-tile:hover{filter:brightness(1.2);transform:scale(.97)}.puzzle-tile.selected{outline:4px solid var(--room-red);filter:brightness(1.22)}
+.puzzle-copy{position:absolute;z-index:2;left:7%;top:21%;max-width:390px}.puzzle-copy p{color:#f5e8d0;font:18px/1.45 Georgia,serif}.puzzle-status{margin-top:17px;color:#f7d58d;font-weight:800}
+.wish-room .experience-scene{--scene-bg:url('assets/art/carta-ricordo.webp');background:#be8b59}.wish-room .experience-scene:before{background:linear-gradient(90deg,rgba(58,29,20,.72),rgba(58,29,20,.2)),url('assets/art/carta-ricordo.webp') center/cover no-repeat}
+.wish-paper{position:absolute;z-index:2;left:10%;right:10%;top:10%;bottom:10%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:clamp(28px,6vw,75px);text-align:center;background:linear-gradient(145deg,rgba(255,249,230,.98),rgba(244,219,168,.96));color:#4d2d23;box-shadow:0 24px 60px rgba(0,0,0,.38)}
+.wish-paper:before{content:"";position:absolute;inset:18px;border:1px solid rgba(124,67,35,.3)}.wish-paper .experience-kicker,.wish-paper h2,.wish-paper p,.wish-paper .wish-sign{position:relative}.wish-paper h2{margin:13px 0 20px;font:400 clamp(48px,7vw,94px)/.86 Georgia,serif;letter-spacing:-.06em;color:#6c2631}.wish-paper p{max-width:710px;margin:0;color:#634a3c;font:clamp(17px,2vw,24px)/1.45 Georgia,serif}.wish-sign{margin-top:28px;color:#8f2f3b;font:italic 25px Georgia,serif}
+.experience-lightbox{position:absolute;z-index:30;inset:0;display:grid;place-items:center;padding:6%;background:rgba(22,12,9,.86);opacity:0;visibility:hidden;transition:.3s}.experience-lightbox.open{opacity:1;visibility:visible}.experience-lightbox img{max-width:88%;max-height:76%;object-fit:contain;background:#f5e7cc;border:12px solid #fff9eb;box-shadow:0 20px 65px rgba(0,0,0,.55)}.experience-lightbox .lightbox-caption{position:absolute;bottom:7%;color:#fff1d2;text-align:center;font:26px Georgia,serif}.experience-lightbox button{position:absolute;right:30px;top:25px;border:1px solid #efd18d;background:rgba(49,25,18,.8);color:#fff4d9;border-radius:50%;width:44px;height:44px;font-size:23px}
+.room-cursor{position:fixed;z-index:250;width:27px;height:27px;border:1px solid #f3cf82;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);mix-blend-mode:screen;opacity:.8;transition:width .18s,height .18s,background .18s;display:none}.room-cursor:after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:#fff1be;transform:translate(-50%,-50%)}.room-cursor.active{width:42px;height:42px;background:rgba(225,184,102,.2)}
+@media(pointer:fine){.room-cursor{display:block}}
+@media(max-width:800px){.room-home:before{background:linear-gradient(180deg,rgba(31,20,15,.55),rgba(31,20,15,.84)),url('assets/art/angolo-cucina.webp') center/cover no-repeat}.room-home .room-curtain{opacity:.42}.room-home .room-letter{left:7vw;right:7vw;top:13vh;width:auto;padding:21px 24px 25px;transform:rotate(-1deg)}.room-letter h2{font-size:42px}.room-letter p{font-size:15px}.room-letter .letter-sign{font-size:19px;margin-top:12px}.room-home .room-instruction{left:7vw;bottom:3%;font-size:9px}.room-home .room-hint{display:none}.room-object .object-label{font-size:8px;max-width:115px;padding:5px 7px}.obj-wall{right:7%;top:52%;width:27vw;height:18vh}.obj-album{left:8%;right:auto;bottom:11%;width:35vw;height:18vh}.obj-tree{right:7%;bottom:10%;width:25vw;height:22vh}.obj-train{right:7%;top:35%;width:31vw;height:12vh}.obj-workshop{left:7%;bottom:33%;width:30vw;height:14vh}.obj-ada{left:38%;bottom:10%;width:22vw;height:19vh}.experience-overlay{padding:0}.experience-scene{width:100vw;height:100vh;border:0}.experience-scene:after{inset:10px}.experience-close{right:21px;top:18px}.experience-content{padding:70px 23px 30px}.experience-title{font-size:45px}.experience-lead{font-size:16px}.wall-board{inset:25% 4% 8%;border-width:7px}.wall-board:before{left:13px;top:-34px;font-size:8px}.wall-photo{width:25vw;height:17vh;padding:5px 5px 19px}.wall-photo:after{font-size:8px;left:4px;right:4px;bottom:3px}.wall-pin{width:9px;height:9px}.album-shell{left:4%;right:4%;top:24%;bottom:16%;gap:2%}.album-page{padding:11px}.album-page img{height:60%;border-width:3px}.album-page h3{font-size:17px;margin-top:9px}.album-page p{font-size:10px}.album-controls{bottom:6%;left:5%;right:5%}.album-controls button,.room-action{padding:10px 11px;font-size:11px}.tree-note{left:7%;right:7%;top:16%;max-width:none;padding:17px}.tree-note h3{font-size:29px}.tree-note p{font-size:13px}.tree-ornament{width:23vw;height:17vh;padding:4px 4px 18px}.tree-ornament:after{font-size:7px;bottom:2px}.tree-ornament:before{height:16px;top:-16px}.puzzle-board{left:7%;right:7%;top:47%;width:auto}.puzzle-copy{left:7%;right:7%;top:15%}.puzzle-copy p{font-size:15px}.wish-paper{left:5%;right:5%;top:12%;bottom:9%;padding:30px 18px}.wish-paper h2{font-size:51px}.wish-paper p{font-size:17px}.experience-lightbox img{max-width:94%;max-height:65%;border-width:7px}.experience-lightbox .lightbox-caption{bottom:8%;font-size:20px;max-width:88%}}
+</style>
+<script>
+/* La nuova regia della vetrina. I capitoli esistenti restano raggiungibili dal menu. */
+(function(){
+  const home=document.querySelector('[data-view="0"]');
+  if(!home)return;
+  const room=document.createElement('div'); room.className='room-home'; room.setAttribute('aria-label','Stanza natalizia dei ricordi');
+  room.innerHTML=`
+    <div class="room-curtain"></div>
+    <div class="room-letter">
+      <div class="letter-kicker">Un Natale per voi · Ada e Mimmo</div>
+      <h2>Buon Natale,<br>mamma e babbo.</h2>
+      <p>Questa casa è fatta di fotografie, voci, animali, bambini e ricordi. Entrate dove vi va: ogni oggetto apre un pezzo della famiglia che avete fatto crescere.</p>
+      <span class="letter-sign">Con tutto il nostro amore</span><span class="letter-seal">♥</span>
+    </div>
+    <button class="room-object obj-wall" data-room="wall" aria-label="Apri la parete delle fotografie"><img class="object-photo" src="assets/photos/childhood-baby-portraits-wall.webp" alt="Parete di fotografie della famiglia"><span class="object-label">Parete di casa</span></button>
+    <button class="room-object obj-album" data-room="album" aria-label="Apri l'album fotografico"><span class="object-photo" aria-hidden="true"></span><span class="object-label">Album da sfogliare</span></button>
+    <button class="room-object obj-tree" data-room="tree" aria-label="Apri l'albero dei ricordi"><img class="object-photo" src="assets/photos/christmas-family-boris.webp" alt="Natale in famiglia"><span class="object-label">Albero dei ricordi</span></button>
+    <button class="room-object obj-train" data-room="journey" aria-label="Apri il viaggio di Mimmo e Ada"><span class="object-photo" aria-hidden="true"></span><span class="object-label">Prima Firenze, poi Figline</span></button>
+    <button class="room-object obj-workshop" data-room="puzzle" aria-label="Apri il puzzle dei fratelli"><span class="object-photo" aria-hidden="true"></span><span class="object-label">Puzzle di famiglia</span></button>
+    <button class="room-object obj-ada" data-room="ada" aria-label="Apri il ricordo di Ada"><img class="object-photo" src="assets/photos/childhood-ada-boys.webp" alt="Ada con i suoi ragazzi"><span class="object-label">Il cuore di Ada</span></button>
+    <div class="room-instruction"><span>Esplorate la stanza</span> · aprite gli oggetti · tornate quando volete</div><div class="room-hint">Non c’è un ordine giusto.</div>`;
+  const oldContent=home.querySelector('.view-content'); if(oldContent)oldContent.replaceWith(room);
+  const oldBg=home.querySelector('.view-bg'); if(oldBg)oldBg.remove();
+  const oldScene=home.querySelector('.scene-number'); if(oldScene)oldScene.remove();
+  home.classList.add('room-view');
+  document.querySelectorAll('.bottom').forEach(x=>x.classList.add('room-bottom')); 
+
+  const photos={
+    wall:[
+      ['assets/photos/wedding-mimmo-ada.webp','Mimmo e Ada · il primo sì','Da due a tutti noi.'],
+      ['assets/photos/childhood-mimmo-boys.webp','Mimmo con i suoi ragazzi','Prima ancora dei nipoti, c’erano i figli.'],
+      ['assets/photos/childhood-ada-boys.webp','Ada con Giuseppe e Duccio','Il cuore della casa.'],
+      ['assets/photos/childhood-brothers.webp','Giuseppe e Duccio','Fratelli dall’inizio.'],
+      ['assets/photos/childhood-baby-portraits-wall.webp','I ritratti di casa','Le fotografie che restano sul muro.'],
+      ['assets/photos/duccio-tricycle.webp','Duccio sul balcone','Ogni età ha avuto il suo modo di fare rumore.'],
+      ['assets/photos/onomastico-1993-ada-mimmo.webp','Una festa di famiglia','Le occasioni diventano ricordi.'],
+      ['assets/photos/onomastico-1993-mimmo-child.webp','Mimmo e un piccolo Duccio','Babbo, allora come oggi.'],
+      ['assets/photos/duccio-laurea.webp','Il traguardo di Duccio','L’orgoglio di una famiglia.'],
+      ['assets/photos/battesimo-caterina.webp','Il battesimo di Caterina','La prima nipote al centro.'],
+      ['assets/photos/caterina-birthday-family.webp','Caterina e la sua festa','La casa cambia voce.'],
+      ['assets/photos/family-boris-astro-outside.webp','La famiglia fuori casa','Boris, Astro e tutti voi.'],
+      ['assets/photos/kids-couch.webp','Caterina e Kiko','La nuova generazione.'],
+      ['assets/photos/christmas-family-boris.webp','Natale insieme','Una casa che sa ridere.'],
+      ['assets/photos/image(10).webp','Tutti in una fotografia','Il risultato di una vita.']
+    ],
+    album:[
+      ['assets/photos/wedding-mimmo-ada.webp','Il primo capitolo','Mimmo e Ada: da due a tutti noi.'],
+      ['assets/photos/childhood-brothers.webp','Fratelli dall’inizio','Giuseppe e Duccio, prima che arrivassero i nipoti.'],
+      ['assets/photos/duccio-laurea.webp','Un orgoglio grande','Ogni traguardo dei figli è anche vostro.'],
+      ['assets/photos/birthday-71-new.webp','Il compleanno di Mimmo','Tutti i vostri traguardi, insieme.'],
+      ['assets/photos/family-boris-astro-outside.webp','La casa oggi','Bambini, cani e voci in più.'],
+      ['assets/photos/christmas-family-boris.webp','Un Natale qualsiasi','Proprio quelli che diventano preziosi.'],
+      ['assets/photos/kids-couch.webp','Caterina e Kiko','La storia continua.'],
+      ['assets/photos/image(10).webp','La famiglia intera','Il regalo siete voi, tutti insieme.']
+    ],
+    tree:[
+      ['assets/photos/christmas-family-boris.webp','Natale insieme','Una casa che sa ridere.'],
+      ['assets/photos/birthday-71-new.webp','71 anni','Mimmo e tutta la famiglia.'],
+      ['assets/photos/duccio-laurea.webp','Duccio','Un orgoglio di famiglia.'],
+      ['assets/photos/caterina-birthday-family.webp','Caterina','La prima nipote.'],
+      ['assets/photos/kids-couch.webp','Caterina e Kiko','La nuova generazione.'],
+      ['assets/photos/family-boris-astro-outside.webp','Cani e nipoti','Casa piena.']
+    ]
+  };
+  const overlay=document.createElement('div'); overlay.className='experience-overlay'; overlay.innerHTML='<div class="experience-scene"><button class="experience-close" aria-label="Chiudi">×</button><div class="experience-content"></div><div class="experience-lightbox"><button aria-label="Chiudi fotografia">×</button><img alt=""><div class="lightbox-caption"></div></div></div>'; document.body.append(overlay);
+  const scene=overlay.querySelector('.experience-scene'), content=overlay.querySelector('.experience-content');
+  const esc=x=>String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+  const showLightbox=(path,title,text)=>{const lb=overlay.querySelector('.experience-lightbox');lb.querySelector('img').src=path;lb.querySelector('img').alt=title;lb.querySelector('.lightbox-caption').textContent=title+' · '+text;lb.classList.add('open')};
+  const closeLightbox=()=>overlay.querySelector('.experience-lightbox').classList.remove('open');
+  overlay.querySelector('.experience-close').onclick=()=>{closeLightbox();overlay.classList.remove('is-open');setTimeout(()=>content.innerHTML='',450)};
+  overlay.querySelector('.experience-lightbox>button').onclick=closeLightbox;
+  overlay.addEventListener('click',e=>{if(e.target===overlay){overlay.querySelector('.experience-close').click()}});
+  function openPanel(kind){
+    closeLightbox(); let html=''; scene.className='experience-scene '+kind+'-room';
+    if(kind==='wall'){
+      html='<div class="experience-kicker">La parete della casa</div><h2 class="experience-title">Le fotografie che<br>non avete mai tolto.</h2><p class="experience-lead">Cliccate una fotografia: dietro ogni immagine c’è una voce, una stanza, una parte della famiglia.</p><div class="wall-board">';
+      const spots=[[5,8,-5],[25,3,4],[47,7,-2],[70,4,6],[9,39,3],[29,34,-6],[51,38,5],[74,36,-4],[17,67,-5],[39,64,3],[61,67,-3],[82,63,5],[29,79,-2],[53,78,5],[74,78,-6]];
+      photos.wall.forEach((p,i)=>{const s=spots[i]||[5+(i%5)*19,8+Math.floor(i/5)*28,(i%2?4:-4)];html+=`<button class="wall-photo" style="left:${s[0]}%;top:${s[1]}%;--r:${s[2]}deg" data-path="${p[0]}" data-title="${esc(p[1])}" data-text="${esc(p[2])}" data-caption="${esc(p[1])}"><span class="wall-pin"></span><img src="${p[0]}" alt="${esc(p[1])}"></button>`}); html+='</div>';
+    }else if(kind==='album'){
+      html='<div class="experience-kicker">Album di casa</div><h2 class="experience-title">Sfogliate piano.</h2><p class="experience-lead">Non è un carosello: è un album. Due pagine alla volta, come quando si racconta una fotografia a tavola.</p><div class="album-shell" id="xpAlbumPages"></div><div class="album-controls"><button id="xpAlbumPrev">← Pagina precedente</button><span id="xpAlbumCount"></span><button id="xpAlbumNext">Pagina successiva →</button></div>';
+    }else if(kind==='tree'){
+      html='<div class="tree-note"><strong>Albero dei ricordi</strong><h3>Ogni pallina<br>tiene una storia.</h3><p>Apritene una alla volta. Il Natale non è lo sfondo: è il modo in cui ci ritroviamo.</p></div>';
+      const pos=[[58,18,-5],[73,27,5],[52,42,3],[80,48,-4],[61,63,-5],[78,70,4]];photos.tree.forEach((p,i)=>{html+=`<button class="tree-ornament" style="left:${pos[i][0]}%;top:${pos[i][1]}%;--r:${pos[i][2]}deg" data-path="${p[0]}" data-title="${esc(p[1])}" data-text="${esc(p[2])}" data-caption="${esc(p[1])}"><img src="${p[0]}" alt="${esc(p[1])}"></button>`});
+    }else if(kind==='puzzle'){
+      html='<div class="puzzle-copy"><div class="experience-kicker">Un gioco da fare insieme</div><h2 class="experience-title">Rimettete<br>insieme la famiglia.</h2><p>Le tessere partono mescolate. Toccate due pezzi per scambiarli e ricomponete Giuseppe e Duccio da piccoli.</p><div class="puzzle-status" id="xpPuzzleStatus">0 mosse · manca ancora un pezzo.</div></div><div class="puzzle-board" id="xpPuzzleBoard"></div>';
+    }else if(kind==='journey'){
+      html='<div class="experience-kicker">Il viaggio verso casa</div><h2 class="experience-title">Prima Firenze.<br>Poi Figline.</h2><p class="experience-lead">Mimmo è arrivato prima a Firenze per il lavoro in ferrovia. Solo dopo la famiglia si è stabilita a Figline: prima la strada, poi la casa.</p><div style="position:absolute;z-index:2;right:8%;bottom:12%;width:min(420px,40%);transform:rotate(3deg)"><img src="assets/art/biglietto-ferrovia.webp" alt="Biglietto ferroviario" style="display:block;width:100%;border:10px solid #fff9e8;box-shadow:0 20px 40px rgba(0,0,0,.38)"><div style="margin-top:14px;color:#fff1d2;font:italic 20px Georgia,serif;text-align:center">Un viaggio di lavoro diventato il viaggio verso casa.</div></div><button class="room-action" id="xpOpenMap" style="position:absolute;z-index:3;left:7%;bottom:16%">Apri la mappa del viaggio →</button>';
+    }else if(kind==='ada'){
+      html='<div class="experience-kicker">Una pagina per Ada</div><h2 class="experience-title">Il cuore<br>di casa.</h2><p class="experience-lead">Ada, questa parte è per te: la famiglia, gli animali, i nipoti, la dolcezza e anche quei pomeriggi tra talk show e indagini che ormai hanno una loro colonna sonora.</p><div style="position:absolute;z-index:2;right:8%;top:16%;width:min(330px,32%);transform:rotate(4deg)"><img src="assets/photos/childhood-ada-boys.webp" alt="Ada con i suoi ragazzi" style="display:block;width:100%;height:50vh;object-fit:contain;background:#fff9e8;border:10px solid #fff9e8;box-shadow:0 20px 40px rgba(0,0,0,.35)"></div><button class="room-action" id="xpAdaPeople" style="position:absolute;z-index:3;left:7%;bottom:16%">Apri tutte le voci di casa →</button>';
+    }else if(kind==='wishes'){
+      html='<div class="wish-paper"><div class="experience-kicker">Il nostro biglietto di Natale</div><h2>Buon Natale,<br>Ada e Mimmo.</h2><p>Siete partiti dalla Calabria, avete attraversato il lavoro, le notti, le rinunce e la vita vera. Da tutto questo avete fatto nascere una famiglia, una casa dove si torna, due figli, due nuore e due nipoti che vi chiamano nonno e nonna. Grazie per quello che avete costruito e per tutto l’amore che continuate a tenere acceso.</p><div class="wish-sign">Con amore · Giuseppe, Duccio, Federica, Caterina e Kiko</div></div>';
+    }
+    content.innerHTML=html; overlay.classList.add('is-open'); bindPanel(kind);
+  }
+  function bindPanel(kind){
+    content.querySelectorAll('[data-path]').forEach(b=>b.onclick=()=>showLightbox(b.dataset.path,b.dataset.title,b.dataset.text));
+    if(kind==='album'){
+      let page=0; const pages=content.querySelector('#xpAlbumPages'), count=content.querySelector('#xpAlbumCount');
+      const render=()=>{pages.classList.remove('turning');pages.innerHTML=photos.album.slice(page,page+2).map(p=>`<article class="album-page"><img src="${p[0]}" alt="${esc(p[1])}"><h3>${esc(p[1])}</h3><p>${esc(p[2])}</p></article>`).join('');count.textContent=`${page+1}–${Math.min(page+2,photos.album.length)} / ${photos.album.length}`};
+      const flip=dir=>{page=(page+dir+photos.album.length)%photos.album.length;if(page%2)page--;pages.classList.add('turning');setTimeout(render,240)};content.querySelector('#xpAlbumPrev').onclick=()=>flip(-2);content.querySelector('#xpAlbumNext').onclick=()=>flip(2);render();
+    }
+    if(kind==='puzzle'){
+      const board=content.querySelector('#xpPuzzleBoard'), status=content.querySelector('#xpPuzzleStatus'); let order=[...Array(9).keys()];let selected=-1,moves=0;const solution=[...order];for(let i=8;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}if(order.every((x,i)=>x===i))[order[0],order[1]]=[order[1],order[0]];
+      const render=()=>{board.innerHTML=order.map((n,i)=>`<button class="puzzle-tile ${selected===i?'selected':''}" style="background-position:${(n%3)*50}% ${Math.floor(n/3)*50}%" aria-label="Tessera ${i+1}"></button>`).join('');board.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(selected<0){selected=i}else if(selected===i){selected=-1}else{[order[selected],order[i]]=[order[i],order[selected]];selected=-1;moves++;if(order.every((x,j)=>x===j)){status.textContent=`Puzzle completato in ${moves} mosse. Anche da piccoli eravate già una squadra.`}else status.textContent=`${moves} mosse · ancora qualche pezzo da rimettere al posto giusto.`}render()})};render();
+    }
+    content.querySelector('#xpOpenMap')?.addEventListener('click',()=>{overlay.querySelector('.experience-close').click();go(1)});
+    content.querySelector('#xpAdaPeople')?.addEventListener('click',()=>{overlay.querySelector('.experience-close').click();go(5)});
+  }
+  room.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>openPanel(b.dataset.room));
+  const wishes=document.createElement('button'); wishes.className='room-object room-wish'; wishes.setAttribute('aria-label','Apri gli auguri di Natale'); wishes.innerHTML='<span class="object-label">Leggete gli auguri</span>'; wishes.style.cssText='left:clamp(7vw,10vw,150px);top:57%;transform:rotate(2deg);width:170px;height:45px;background:#8f2f3b;border:2px solid #e4bb6e;box-shadow:0 10px 22px rgba(0,0,0,.32);padding:8px'; room.append(wishes); wishes.onclick=()=>openPanel('wishes');
+  const cursor=document.createElement('div');cursor.className='room-cursor';document.body.append(cursor);document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px'});document.addEventListener('mouseover',e=>{if(e.target.closest('button'))cursor.classList.add('active')});document.addEventListener('mouseout',e=>{if(e.target.closest('button'))cursor.classList.remove('active')});
+  /* L'immagine grande locale è il fallback affidabile del pacco: nessun testo alternativo rotto in apertura. */
+  const gift=document.querySelector('.gift-box-image-wrap img');if(gift)gift.src='assets/art/pacco-regalo-mini.png';
+  const homeNext=home.querySelector('[data-next]'); if(homeNext)homeNext.remove();
+})();
+</script>
 </body></html>
