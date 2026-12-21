@@ -357,7 +357,7 @@ people.giuseppe=['Figlio · papà · marito','Giuseppe','Per Duccio sei Peppe. P
 people.duccio=['Armando Vincenzo · fratello · zio','Duccio','Duccio è già il nome di casa. Per Caterina sei zio Dudù, quello che da piccolo era il fratello minore e oggi è lo zio della nuova generazione.','“Zio Dudù”'];
 people.federica=['Kika · mamma · famiglia scelta','Federica','Kika: il nome con cui sei entrata nella famiglia e con cui sei rimasta.','“Kika”'];
 people.caterina=['Prima nipote · Caty · Stella','Caterina','Per tutti è Caty. Per Giuseppe ogni tanto è Stella. Per Ada è, prima di tutto, amore di nonna.','“Caty” · “Stella” · “Amore di nonna”'];
-people.kiko=['Secondo nipote · Squalotto · Pasqualotto','Kiko','Il piccolo Squalotto, o Pasqualotto: “mangio, bevo e me ne fotto”.','“Squalotto” · “Pasqualotto”'];
+people.kiko=['Secondo nipote · Squalotto · Pasqualotto','Kiko','Il piccolo Squalotto, o Pasqualotto. Per Mimmo è anche Montalbano o Giudice Foti; la sua frase è già entrata nella famiglia: “mangio, bevo e me ne fotto”.','“Squalotto” · “Pasqualotto” · “Montalbano” · “Giudice Foti” · “mangio, bevo e me ne fotto”'];
 const personLabels={mimmo:'Nonno Mimmo · Nonno Ovetto',ada:'Nonna Ada',giuseppe:'Peppe · Giu · Babbo JJ',duccio:'Zio Dudù',federica:'Kika',caterina:'Caty · Stella',kiko:'Squalotto · Pasqualotto'};
 $$('[data-person]').forEach(button=>{const small=button.querySelector('small');if(small)small.textContent=personLabels[button.dataset.person]});
 document.querySelector('[data-person="mimmo"]')?.click();
@@ -665,7 +665,7 @@ document.querySelector('.brand')?.addEventListener('click',()=>go(0));
     people.duccio=['Armando Vincenzo · fratello · zio','Duccio','Duccio è già il nome di casa. Per Caterina sei zio Dudù: il fratello minore diventato lo zio della nuova generazione.','“Duccio” · “Zio Dudù”'];
     people.federica=['Kika · mamma · famiglia','Federica','Kika: il nome con cui sei amata e riconosciuta dentro questa famiglia.','“Kika”'];
     people.caterina=['Prima nipote · Caty · Stella','Caterina','Per tutti è Caty. Per Giuseppe ogni tanto è Stella. Per Ada è, prima di tutto, amore di nonna.','“Caty” · “Stella” · “Amore di nonna”'];
-    people.kiko=['Secondo nipote · Squalotto · Pasqualotto','Kiko','Il piccolo Squalotto, o Pasqualotto: “mangio, bevo e me ne fotto”. Il secondo nipote della famiglia.','“Squalotto” · “Pasqualotto”'];
+    people.kiko=['Secondo nipote · Squalotto · Pasqualotto','Kiko','Il piccolo Squalotto, o Pasqualotto. Per Mimmo è anche Montalbano o Giudice Foti; la sua frase è già entrata nella famiglia: “mangio, bevo e me ne fotto”. Il secondo nipote della famiglia.','“Squalotto” · “Pasqualotto” · “Montalbano” · “Giudice Foti” · “mangio, bevo e me ne fotto”'];
     document.querySelector('[data-person="mimmo"]')?.click();
   }
   if(typeof quiz!=='undefined'){
