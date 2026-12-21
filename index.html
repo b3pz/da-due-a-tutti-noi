@@ -296,7 +296,7 @@ album.forEach((x,i)=>{const b=document.createElement('button');b.innerHTML=`<img
 const dogs={boris:['assets/boris-bench.webp','Boris','il primo padrone di casa','Boris è con voi dal 2019 ed è uno Yorkshire.'],astro:['assets/kiko-astro.webp','Astro','il piccolo bianco e nero','Astro, il vostro Biewer Terrier, arrivato nel 2025.'],tutti:['assets/dog-duo.webp','Boris','e Astro','Due cani diversi, dentro la stessa famiglia.']};$$('[data-dog]').forEach(b=>b.onclick=()=>{const d=dogs[b.dataset.dog];$('#dogImg').src=d[0];$('#dogName').innerHTML=`${d[1]}<span>${d[2]}</span>`;$('#dogText').textContent=d[3];$$('[data-dog]').forEach(x=>x.classList.toggle('active',x===b))});for(let i=0;i<24;i++){const f=document.createElement('span');f.className='flake';f.textContent='•';f.style.left=`${Math.random()*100}%`;f.style.fontSize=`${7+Math.random()*10}px`;f.style.animationDuration=`${8+Math.random()*12}s`;f.style.animationDelay=`${Math.random()*8}s`;$('#snow').appendChild(f)}if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=26'));
 </script>
 <script>
-// La foto già disponibile è il matrimonio di Giuseppe e Federica, mai quello di Mimmo e Ada.
+// La foto di apertura mostra Mimmo e Ada oggi con Caterina e Kiko.
 const familyTodayPhoto='assets/photos/birthday-71-new.webp';
 document.querySelector('.intro-back').style.backgroundImage="linear-gradient(90deg,rgba(16,43,36,.9),rgba(16,43,36,.56) 43%,rgba(16,43,36,.08)),url('assets/art/vetrina-fondale.webp')";
 document.querySelector('[data-view="0"] .view-bg').src=familyTodayPhoto;
