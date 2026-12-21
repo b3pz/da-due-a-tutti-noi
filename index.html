@@ -907,6 +907,7 @@ body.room-experience .bottom{display:none!important}
 .map-canvas{
   right:1.5vw;top:8vh;width:min(64vw,940px);height:84vh;padding:0;background:url('assets/art/mappa-viaggio-natalizia.png') center/cover no-repeat!important;border:0;box-shadow:0 24px 55px rgba(70,43,24,.18);overflow:visible;z-index:4;
 }
+.map-canvas .map-art{position:absolute;z-index:0;inset:0;width:100%;height:100%;display:block;object-fit:cover}
 .map-canvas:before{content:'IL VIAGGIO DI MIMMO';left:5%;top:5%;color:#762f36;font:800 12px Inter,sans-serif;letter-spacing:.22em;text-shadow:0 1px #fff4d9}
 .map-canvas:after{content:'prima il lavoro  ·  poi la casa';right:5%;bottom:5%;color:#762f36;font:italic 18px Georgia,serif;letter-spacing:.02em}
 .map-canvas svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -934,7 +935,7 @@ body.room-experience .bottom{display:none!important}
 (function(){
   const canvas=document.querySelector('.map-canvas');
   if(!canvas)return;
-  canvas.innerHTML=`
+  canvas.innerHTML=`<img class="map-art" src="assets/art/mappa-viaggio-natalizia.png" alt="Tavola illustrata del viaggio in treno dalla Calabria alla Toscana">
     <svg viewBox="0 0 1000 562" role="img" aria-label="Mappa illustrata del viaggio da Ardore Marina a Firenze e poi Figline Valdarno">
       <path class="map-arrow" d="M630 453 C645 410 625 355 570 305 C520 260 492 225 475 195 C454 155 430 130 408 112"/>
       <text class="map-caption" x="65" y="98">CALABRIA</text>
