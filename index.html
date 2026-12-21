@@ -886,4 +886,73 @@ body.room-experience .bottom{display:none!important}
   }
 })();
 </script>
+<style>
+/* La cartina finale è un'illustrazione vera: il codice aggiunge soltanto i punti interattivi. */
+.map-view{
+  background:#e9dfcc url('assets/art/carta-ricordo.webp') center/cover no-repeat!important;
+}
+.map-view:after{
+  background:linear-gradient(90deg,rgba(246,238,223,.98) 0%,rgba(246,238,223,.91) 27%,rgba(246,238,223,.28) 51%,rgba(246,238,223,.02) 79%)!important;
+}
+.map-view .view-content{
+  width:min(455px,34vw);margin-left:6vw;padding-top:18vh;padding-bottom:0;justify-content:flex-start;z-index:7;
+}
+.map-view .view-content h2{max-width:455px;font-size:clamp(43px,5vw,75px);line-height:.96;margin:10px 0 18px}
+.map-view .view-content>p{max-width:390px;font-size:18px;line-height:1.45}
+.map-view .map-note{width:auto;margin-top:24px;padding:13px 0 13px 18px;background:transparent;border-left:3px solid #8b3042;box-shadow:none}
+.map-view .map-note strong{font-size:28px}.map-view .map-note span{max-width:390px}
+.map-view .map-instruction{max-width:400px;margin-top:18px}
+.map-view .vitrine-game{width:auto;margin-top:14px;padding:14px 0;background:transparent;border:0;border-top:1px solid rgba(116,44,53,.38);box-shadow:none}
+.map-view .vitrine-game .map-game-head{padding-top:10px}.map-view .map-steps{gap:5px}
+.map-canvas{
+  right:1.5vw;top:8vh;width:min(64vw,940px);height:84vh;padding:0;background:url('assets/art/mappa-viaggio-natalizia.png') center/cover no-repeat!important;border:0;box-shadow:0 24px 55px rgba(70,43,24,.18);overflow:visible;z-index:4;
+}
+.map-canvas:before{content:'IL VIAGGIO DI MIMMO';left:5%;top:5%;color:#762f36;font:800 12px Inter,sans-serif;letter-spacing:.22em;text-shadow:0 1px #fff4d9}
+.map-canvas:after{content:'prima il lavoro  ·  poi la casa';right:5%;bottom:5%;color:#762f36;font:italic 18px Georgia,serif;letter-spacing:.02em}
+.map-canvas svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.map-canvas .pin{cursor:pointer;transition:transform .25s;transform-box:fill-box;transform-origin:center}
+.map-canvas .pin:hover{transform:scale(1.12)}
+.map-canvas .pin circle{fill:#8b3042;stroke:#fff8e9;stroke-width:4;filter:drop-shadow(0 3px 3px rgba(55,30,18,.38))}
+.map-canvas .pin.active circle{fill:#d9af68;stroke:#742c35;stroke-width:5}
+.map-canvas .pin text{font:800 15px Inter,sans-serif;fill:#173b31;paint-order:stroke;stroke:#fff4d9;stroke-width:7px;stroke-linejoin:round}
+.map-canvas .map-caption{font:800 11px Inter,sans-serif;letter-spacing:.2em;fill:#762f36;paint-order:stroke;stroke:#fff4d9;stroke-width:5px}
+.map-canvas .map-small{font:italic 19px Georgia,serif;fill:#173b31;paint-order:stroke;stroke:#fff4d9;stroke-width:5px}
+.map-canvas .map-arrow{fill:none;stroke:#762f36;stroke-width:2;stroke-dasharray:3 7;opacity:.72}
+@media(max-width:800px){
+  .map-view:after{background:linear-gradient(180deg,rgba(246,238,223,.96) 0%,rgba(246,238,223,.84) 38%,rgba(246,238,223,.18) 68%,rgba(246,238,223,.02))!important}
+  .map-view .view-content{width:88vw;margin-left:6vw;padding-top:78px;padding-bottom:0}
+  .map-view .view-content h2{font-size:45px}.map-view .view-content>p{font-size:15px;max-width:320px}
+  .map-view .map-note{margin-top:10px;padding-left:13px}.map-view .map-note strong{font-size:23px}.map-view .map-note span{font-size:12px}
+  .map-view .map-instruction{margin-top:10px;font-size:9px!important}.map-view .vitrine-game{margin-top:9px;padding-top:9px}
+  .map-canvas{right:3vw;top:43vh;width:94vw;height:53vh;box-shadow:0 16px 35px rgba(70,43,24,.2)}
+  .map-canvas:before{left:5%;top:4%;font-size:8px}.map-canvas:after{right:5%;bottom:4%;font-size:13px}
+  .map-canvas .pin text{font-size:11px;stroke-width:5px}.map-canvas .map-small{font-size:14px}
+}
+</style>
+<script>
+/* Illustrazione generata + hotspot verificati. La mappa non viene più disegnata come una sagoma CSS. */
+(function(){
+  const canvas=document.querySelector('.map-canvas');
+  if(!canvas)return;
+  canvas.innerHTML=`
+    <svg viewBox="0 0 1000 562" role="img" aria-label="Mappa illustrata del viaggio da Ardore Marina a Firenze e poi Figline Valdarno">
+      <path class="map-arrow" d="M630 453 C645 410 625 355 570 305 C520 260 492 225 475 195 C454 155 430 130 408 112"/>
+      <text class="map-caption" x="65" y="98">CALABRIA</text>
+      <text class="map-caption" x="360" y="74">TOSCANA</text>
+      <text class="map-small" x="76" y="126">da dove tutto è cominciato</text>
+      <text class="map-small" x="675" y="150">prima la ferrovia</text>
+      <text class="map-small" x="682" y="177">poi la casa</text>
+      <g class="pin active" data-place="Ardore Marina" data-copy="Qui comincia la storia di Mimmo e Ada: due famiglie, due paesi e una direzione che ancora non conoscete."><circle cx="630" cy="453" r="11"/><text x="650" y="459">Ardore Marina</text></g>
+      <g class="pin" data-place="Locri" data-copy="Qui c’è Ada. La sua storia non è un’appendice: è una delle due radici da cui nasce tutto."><circle cx="641" cy="414" r="10"/><text x="662" y="420">Locri</text></g>
+      <g class="pin" data-place="Gerace" data-copy="L’8 dicembre 1988 Mimmo e Ada si sposano. Da quel giorno la strada diventa una strada condivisa."><circle cx="606" cy="360" r="10"/><text x="627" y="366">Gerace · 1988</text></g>
+      <g class="pin" data-place="Firenze" data-copy="Mimmo arriva prima a Firenze per il lavoro in ferrovia. È il primo passo verso la vita nuova."><circle cx="408" cy="112" r="11"/><text x="430" y="118">Firenze</text></g>
+      <g class="pin" data-place="Figline Valdarno" data-copy="Poi la famiglia si stabilisce a Figline: qui arrivano Giuseppe, Armando e il centro di tutto."><circle cx="475" cy="195" r="11"/><text x="497" y="201">Figline Valdarno</text></g>
+    </svg>`;
+  const place=document.getElementById('place'),copy=document.getElementById('placeCopy');
+  canvas.querySelectorAll('.pin').forEach(pin=>pin.addEventListener('click',()=>{
+    canvas.querySelectorAll('.pin').forEach(x=>x.classList.remove('active'));pin.classList.add('active');
+    if(place)place.textContent=pin.dataset.place;if(copy)copy.textContent=pin.dataset.copy;
+  }));
+})();
+</script>
 </body></html>
