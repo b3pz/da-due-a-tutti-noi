@@ -14,8 +14,8 @@
 </style>
 <style>
 /* Il capitolo di Gerace non usa mai la foto del matrimonio di Giuseppe e Federica. */
-.archive-view{background:radial-gradient(circle at 74% 44%,#3b4d42 0,#1d342c 34%,#102b24 70%)}
-.archive-view:after{background:linear-gradient(90deg,rgba(16,43,36,.94),rgba(16,43,36,.62) 53%,rgba(16,43,36,.18))}
+.archive-view{background:#1b201a url('assets/art/stanza-sacrifici-natalizia.webp') center/cover no-repeat}
+.archive-view:after{background:linear-gradient(90deg,rgba(16,25,18,.92),rgba(16,25,18,.58) 45%,rgba(16,25,18,.08) 78%)}
 .archive-view .archive-card{position:absolute;z-index:2;right:9vw;top:17vh;width:min(34vw,420px);height:min(58vh,560px);border:1px solid rgba(217,175,104,.55);display:grid;place-items:center;transform:rotate(3deg);background:linear-gradient(145deg,rgba(217,175,104,.18),rgba(255,253,248,.04));box-shadow:0 28px 90px rgba(5,20,15,.35)}
 .archive-view .archive-card:before{content:'';position:absolute;inset:18px;border:1px solid rgba(255,253,248,.2)}
 .archive-card-inner{position:relative;text-align:center;padding:35px;color:var(--cream)}
@@ -62,11 +62,12 @@
 .rail-ticket h3{margin:12px 0 7px;font:400 clamp(24px,2.4vw,36px)/.95 Georgia,serif}
 .rail-ticket p{margin:0;color:#6b463c;font:14px Georgia,serif;line-height:1.35}
 .rail-ticket .ticket-route{margin-top:19px;color:#3e5844;font:800 10px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase}
-.sacrifice-view .archive-card{background-image:linear-gradient(rgba(16,43,36,.58),rgba(16,43,36,.82)),url('assets/photos/childhood-mimmo-boys.webp');background-size:cover;background-position:center;border:0;box-shadow:0 28px 80px rgba(5,20,15,.38)}
-.sacrifice-view .archive-card:before{border-color:rgba(116,44,53,.28)}
-.sacrifice-view .archive-card-inner{color:var(--green)}
-.sacrifice-view .archive-card-inner strong{color:var(--wine)}
-.sacrifice-view .archive-card-inner small{color:#53675d}
+.sacrifice-view .archive-card{right:8vw;top:auto;bottom:15vh;width:min(300px,24vw);height:auto;min-height:0;border:0;border-left:2px solid var(--gold);display:block;transform:rotate(-2deg);background:rgba(16,25,18,.56);box-shadow:none;backdrop-filter:blur(4px)}
+.sacrifice-view .archive-card:before{display:none}
+.sacrifice-view .archive-card-inner{color:var(--cream);padding:20px 24px}
+.sacrifice-view .archive-card-inner strong{color:var(--gold)}
+.sacrifice-view .archive-card-inner span{font-size:clamp(31px,3.8vw,52px)}
+.sacrifice-view .archive-card-inner small{color:#e1e6dd}
 .gallery-view{background:var(--cream) url('assets/art/fascia-vetrina.webp') center top/100% auto no-repeat}
 .gallery-view .gallery-feature{border:10px solid #fffdf8;box-shadow:0 22px 65px rgba(16,43,36,.22)}
 .memory-view{background:var(--cream)}
@@ -366,6 +367,7 @@ document.querySelector('.brand')?.addEventListener('click',()=>go(0));
 .family-view .vitrine-game button:hover,.family-view .vitrine-game button.done{background:var(--gold);color:var(--green)}
 .family-view .vitrine-game span{color:#d7e0d9}
 .gallery-view .gallery-intro{max-width:680px;margin-bottom:16px}
+.gallery-view .gallery-intro:after{display:inline-block;margin-top:10px;padding:7px 10px;border-left:2px solid var(--wine);background:rgba(16,43,36,.72);color:#fff3dc!important;font-size:12px;letter-spacing:.04em}
 .gallery-view:before{height:310px}
 @media(max-width:800px){.gallery-view:before{height:300px}}
 .final-view .view-content{padding-right:min(36vw,450px)}
