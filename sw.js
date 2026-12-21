@@ -1,4 +1,4 @@
-const CACHE = 'mimmo-ada-v24';
+const CACHE = 'mimmo-ada-v25';
 const FILES = [
   './', './index.html', './manifest.json',
   './assets/wedding.webp', './assets/birthday-71.webp', './assets/three-generations.webp',
@@ -30,9 +30,19 @@ self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).the
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', event => {
   const requestUrl = new URL(event.request.url);
-  const isDocument = event.request.mode === 'navigate' || requestUrl.pathname.endsWith('/index.html');
+  const isDocument = event.request.mode === 'navigate' || requestUrl.pathname.endsWith('/index.html') || requestUrl.pathname.endsWith('/');
   if (isDocument) {
-    event.respondWith(fetch(event.request, {cache:'no-store'}).catch(() => caches.match('./index.html')));
+    event.respondWith(
+      fetch(event.request.url, {cache:'reload'})
+        .then(response => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE).then(cache => cache.put(event.request, copy)).catch(() => {});
+          }
+          return response;
+        })
+        .catch(() => caches.match(event.request).then(cached => cached || caches.match('./index.html')))
+    );
     return;
   }
   event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request)));
