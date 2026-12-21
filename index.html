@@ -344,4 +344,158 @@ document.querySelector('.brand')?.addEventListener('click',()=>go(0));
 .final-view .signature{max-width:660px}
 @media(max-width:800px){.final-view .view-content{padding-right:0}}
 </style>
+<style>
+/* Revisione finale: le fotografie importanti restano sempre intere. */
+.intro-photo img,.view-bg,.family-collage img,.gallery-feature img,.final-photo,.window-card img,.passion-shelf img,.thumbs img{object-fit:contain!important;object-position:center;background:#eadfce}
+.window-card img,.passion-shelf img{background:#17382d}
+.gallery-feature{background:#fffdf8}
+.home-hub .view-content:after{display:none!important}
+.view-content,.gallery-side,.person-detail,.photo-panel,.dog-panel,.quiz-card{min-width:0}
+.view h2,.view p,.gallery-side h3,.gallery-side p,.person-detail p,.quiz-card h3,.final-line,.signature,.vitrine-game span{overflow-wrap:anywhere}
+.gallery-caption{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gallery-side p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.game-modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:22px;background:rgba(7,23,17,.86);opacity:0;visibility:hidden;transition:.3s}
+.game-modal.open{opacity:1;visibility:visible}.game-modal-card{position:relative;width:min(920px,94vw);max-height:90vh;overflow:auto;padding:clamp(23px,4vw,48px);background:#fffdf8;color:var(--green);box-shadow:0 30px 100px rgba(0,0,0,.4);border:1px solid rgba(217,175,104,.8)}
+.game-modal-card:before{content:'';position:absolute;inset:12px;border:1px solid rgba(116,44,53,.17);pointer-events:none}.game-modal-inner{position:relative;z-index:1}.game-modal h3{margin:0 48px 8px;font:400 clamp(32px,5vw,58px)/.95 Georgia,serif;color:var(--wine)}.game-modal-lead{margin:0 48px 24px;color:#53675d;max-width:650px;line-height:1.5}.game-close{position:absolute;z-index:3;right:18px;top:18px;width:40px;height:40px;border:1px solid rgba(16,43,36,.25);border-radius:50%;background:#fff;color:var(--green);font-size:23px}
+.game-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.game-action{border:1px solid var(--wine);background:transparent;color:var(--wine);padding:11px 15px;font-weight:800}.game-action:hover,.game-action.selected{background:var(--wine);color:var(--cream)}.game-status{min-height:24px;margin-top:16px;color:var(--wine);font-weight:700}.game-muted{color:#607267;font-size:13px}
+.map-game{display:block;width:min(610px,100%);background:rgba(246,238,223,.78);border:1px solid rgba(116,44,53,.2);color:var(--green);backdrop-filter:blur(8px)}.map-game-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.map-game b{display:block;color:var(--wine);font:800 10px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase}.map-game h3{margin:5px 0 0;font:400 27px/1 Georgia,serif}.map-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:17px 0 12px}.map-stop{border:0;border-top:3px solid rgba(116,44,53,.25);background:transparent;color:#607267;padding:8px 4px 3px;text-align:left;font-size:10px;line-height:1.2}.map-stop.active{border-color:var(--wine);color:var(--wine);font-weight:800}.map-stop.done{border-color:var(--gold);color:var(--green)}.map-game-copy{display:block;color:#53675d;line-height:1.4}.map-game .game-action{margin-top:13px}
+.match-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}.match-column{display:grid;gap:8px}.match-button{border:1px solid rgba(16,43,36,.2);background:#f6eedf;padding:13px;text-align:left;color:var(--green)}.match-button:hover,.match-button.selected{border-color:var(--wine);background:#f1dfe0}.match-button.matched{border-color:#628669;background:#dce9d9;color:#315b3b}.match-button:disabled{cursor:default}.match-label{display:block;color:#607267;font-size:10px;letter-spacing:.1em;text-transform:uppercase}.match-name{display:block;margin-top:5px;font:22px Georgia,serif}.photo-round{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.photo-choice{border:1px solid rgba(16,43,36,.2);background:#f6eedf;padding:7px;text-align:left;color:var(--green)}.photo-choice img{display:block;width:100%;height:180px;object-fit:contain;background:#eadfce}.photo-choice span{display:block;padding:9px 5px 4px;font-weight:700}.photo-choice:hover{border-color:var(--wine);transform:translateY(-2px)}.photo-choice.correct{border-color:#628669;background:#dce9d9}.photo-choice.wrong{border-color:#a34b42;background:#f2d8d1}.timeline{display:grid;gap:10px;margin-top:18px}.timeline-item{display:flex;gap:15px;align-items:center;border:1px solid rgba(16,43,36,.18);background:#f6eedf;padding:13px;cursor:pointer}.timeline-item:hover{border-color:var(--wine)}.timeline-item .year{flex:0 0 64px;color:var(--wine);font:800 12px Inter,sans-serif;letter-spacing:.08em}.timeline-item .event{font:20px Georgia,serif}.timeline-item.correct{background:#dce9d9;border-color:#628669}.timeline-item.wrong{animation:shake .28s;background:#f2d8d1;border-color:#a34b42}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.detail-photo{position:relative;margin-top:18px;padding:8px;background:#fff;box-shadow:0 14px 35px rgba(16,43,36,.14)}.detail-photo img{display:block;width:100%;max-height:42vh;object-fit:contain;background:#eadfce}.detail-hotspot{position:absolute;width:34px;height:34px;border:2px solid #fff;border-radius:50%;background:var(--wine);color:#fff;font-weight:800;box-shadow:0 3px 12px rgba(0,0,0,.35);cursor:pointer}.detail-hotspot.found{background:#628669}.detail-label{margin:10px 0 0;color:#53675d;font-size:14px}
+@media(max-width:800px){.view-bg{object-fit:contain!important}.map-steps{gap:2px}.map-stop{font-size:8px;padding-left:1px;padding-right:1px}.match-grid,.photo-round{grid-template-columns:1fr}.photo-choice img{height:150px}.game-modal{padding:10px}.game-modal-card{max-height:94vh;padding:22px 16px}.game-modal h3,.game-modal-lead{margin-left:8px;margin-right:8px}.game-modal h3{font-size:36px}.game-modal-lead{margin-bottom:15px}.final-photo{right:3vw;width:48vw;height:34vh}.gallery-feature img{background:#eadfce}.vitrine-game{width:100%}}
+</style>
+<script>
+// Interazioni progettate come piccoli ricordi da aprire, non come decorazioni.
+(function(){
+  const mapView=document.querySelector('[data-view="1"]');
+  const gameModal=document.createElement('div');
+  gameModal.className='game-modal';
+  gameModal.innerHTML='<div class="game-modal-card" role="dialog" aria-modal="true"><button class="game-close" aria-label="Chiudi gioco">×</button><div class="game-modal-inner"></div></div>';
+  document.body.appendChild(gameModal);
+  const gameInner=gameModal.querySelector('.game-modal-inner');
+  const closeGame=()=>gameModal.classList.remove('open');
+  gameModal.querySelector('.game-close').onclick=closeGame;
+  gameModal.onclick=e=>{if(e.target===gameModal)closeGame()};
+  function openGame(title,lead,body,setup){
+    gameInner.innerHTML=`<h3>${title}</h3><p class="game-modal-lead">${lead}</p>${body}`;
+    gameModal.classList.add('open');
+    if(setup)setup(gameInner);
+  }
+  const boxes={
+    map:mapView?.querySelector('.vitrine-game'),
+    family:document.querySelector('[data-view="3"] .vitrine-game'),
+    gallery:document.querySelector('[data-view="4"] .vitrine-game'),
+    memory:document.querySelector('[data-view="5"] .vitrine-game'),
+    dogs:document.querySelector('[data-view="7"] .vitrine-game')
+  };
+
+  // La cartina diventa un viaggio selezionabile: Calabria, Gerace, Firenze e Figline.
+  if(boxes.map){
+    boxes.map.className='vitrine-game map-game';
+    boxes.map.innerHTML='<div class="map-game-head"><div><b>Fate il viaggio insieme</b><h3 id="mapGameTitle">Da dove si parte?</h3></div><span class="game-muted" id="mapGameCount">1 / 5</span></div><div class="map-steps" id="mapSteps"></div><span class="map-game-copy" id="mapGameCopy"></span><button class="game-action" id="mapGameNext">Segui la tappa →</button>';
+    const stops=[
+      ['Ardore Marina','La storia parte dalla Calabria: due radici che ancora non sanno quanto lontano arriveranno.'],
+      ['Locri','Ada porta con sé la sua famiglia, la sua dolcezza e il cuore che terrà insieme la casa.'],
+      ['Gerace','L’8 dicembre 1988 Mimmo e Ada si sposano. La strada diventa una strada condivisa.'],
+      ['Firenze','Mimmo arriva prima a Firenze per il lavoro in ferrovia: il primo passo verso la vita nuova.'],
+      ['Figline Valdarno','Poi la famiglia si stabilisce a Figline. Prima la stazione, poi la casa: da qui nasce tutto il resto.']
+    ];
+    let mapStep=0;
+    const steps=boxes.map.querySelector('#mapSteps'),title=boxes.map.querySelector('#mapGameTitle'),copy=boxes.map.querySelector('#mapGameCopy'),count=boxes.map.querySelector('#mapGameCount'),nextMap=boxes.map.querySelector('#mapGameNext');
+    stops.forEach((s,i)=>{const b=document.createElement('button');b.className='map-stop';b.textContent=s[0];b.onclick=()=>selectStop(i);steps.appendChild(b)});
+    function selectStop(i){mapStep=i;const s=stops[i];steps.querySelectorAll('button').forEach((b,j)=>b.className=`map-stop ${j===i?'active ':''}${j<i?'done':''}`);title.textContent=s[0];copy.textContent=s[1];count.textContent=`${i+1} / ${stops.length}`;nextMap.textContent=i===stops.length-1?'Viaggio completato ✓':'Segui la tappa →';if(i===stops.length-1)nextMap.classList.add('done');else nextMap.classList.remove('done');const pin=[...document.querySelectorAll('.pin')].find(p=>p.dataset.place===s[0]);if(pin)pin.click()}
+    nextMap.onclick=()=>selectStop(Math.min(mapStep+1,stops.length-1));
+    selectStop(0);
+  }
+
+  // Il capitolo della casa contiene un ordine narrativo, non solo un pulsante.
+  if(boxes.family){
+    boxes.family.innerHTML='<button type="button" class="game-action">Ricostruite il filo della famiglia</button><span>Prima i figli, poi gli incontri, poi i nipoti: mettete in ordine le tappe che vi hanno portato fin qui.</span>';
+    boxes.family.querySelector('button').onclick=()=>openTimeline();
+  }
+  function openTimeline(){
+    openGame('La famiglia nel tempo','Non servono date perfette: ricostruite insieme l’ordine dei passaggi che hanno fatto diventare la vostra casa quella di oggi.','<div class="timeline" id="timeline"></div><div class="game-status" id="timelineStatus"></div>',root=>{
+      const events=[
+        ['m','1988','Mimmo e Ada si sposano a Gerace'],
+        ['f','poi','La famiglia cresce con Giuseppe e Duccio'],
+        ['g','2020','Giuseppe e Federica diventano famiglia'],
+        ['c','poi','Arriva Caterina, la prima nipote'],
+        ['k','poi','Arriva Kiko: la casa si riempie ancora']
+      ];
+      // L’ordine viene mescolato solo per il gioco; i contenuti restano verificati.
+      const shuffled=[events[2],events[4],events[0],events[3],events[1]];
+      const target=events.map(x=>x[0]);let pos=0;
+      const list=root.querySelector('#timeline'),status=root.querySelector('#timelineStatus');
+      shuffled.forEach((ev)=>{const b=document.createElement('button');b.className='timeline-item';b.dataset.id=ev[0];b.innerHTML=`<span class="year">${ev[1]}</span><span class="event">${ev[2]}</span>`;b.onclick=()=>{if(b.classList.contains('correct'))return;if(ev[0]===target[pos]){b.classList.add('correct');b.disabled=true;pos++;status.textContent=pos===target.length?'Avete ricostruito la famiglia: ogni tappa porta alla stessa casa.':'Giusto. Cercate la tappa successiva.'}else{b.classList.add('wrong');status.textContent='Questa viene dopo: provate a ripartire dal primo sì.';setTimeout(()=>b.classList.remove('wrong'),400)}};list.appendChild(b)});
+    });
+  }
+
+  // Trova la fotografia: tre round, immagini intere e risposta verificabile.
+  if(boxes.gallery){
+    boxes.gallery.innerHTML='<button type="button" class="game-action">Giocate: trovate la foto giusta</button><span>Tre domande, tre immagini: osservate prima di scegliere.</span><button type="button" class="game-action">Cercate i dettagli nascosti</button>';
+    const buttons=boxes.gallery.querySelectorAll('button');
+    buttons[0].onclick=()=>openPhotoGame();
+    buttons[1].onclick=()=>openDetailGame();
+  }
+  const photoRounds=[
+    {q:'Quale foto mostra Giuseppe e Duccio da piccoli?',correct:'assets/photos/childhood-brothers.webp',choices:[['assets/photos/childhood-brothers.webp','Giuseppe e Duccio'],['assets/photos/childhood-ada-boys.webp','Ada con i suoi ragazzi'],['assets/photos/family-boris-astro-outside.webp','La famiglia di oggi']]},
+    {q:'Quale immagine mostra Ada con i suoi ragazzi?',correct:'assets/photos/childhood-ada-boys.webp',choices:[['assets/photos/childhood-mimmo-boys.webp','Mimmo con i suoi figli'],['assets/photos/childhood-ada-boys.webp','Ada con i suoi ragazzi'],['assets/photos/caterina-birthday-family.webp','Il compleanno di Caterina']]},
+    {q:'Quale foto mostra la famiglia di oggi insieme ai cani?',correct:'assets/photos/family-boris-astro-outside.webp',choices:[['assets/photos/duccio-tricycle.webp','Duccio piccolo'],['assets/photos/childhood-brothers.webp','I fratelli da piccoli'],['assets/photos/family-boris-astro-outside.webp','Tutti fuori casa']]}
+  ];
+  function openPhotoGame(){
+    let round=0,score=0;
+    openGame('Trovate la foto giusta','Le fotografie non sono intercambiabili: guardate chi c’è, non solo il colore dello sfondo.','<div class="game-muted" id="photoGameStep"></div><div class="photo-round" id="photoRound"></div><div class="game-status" id="photoGameStatus"></div>',root=>{
+      const step=root.querySelector('#photoGameStep'),roundEl=root.querySelector('#photoRound'),status=root.querySelector('#photoGameStatus');
+      function render(){const r=photoRounds[round];step.textContent=`Round ${round+1} di ${photoRounds.length} · ${r.q}`;status.textContent='';roundEl.innerHTML=r.choices.map(c=>`<button class="photo-choice" data-path="${c[0]}"><img src="${c[0]}" alt="${c[1]}"><span>${c[1]}</span></button>`).join('');roundEl.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.disabled)return;const ok=b.dataset.path===r.correct;b.classList.add(ok?'correct':'wrong');if(ok){score++;status.textContent=round===photoRounds.length-1?`Tutto giusto: ${score} su ${photoRounds.length}. Avete guardato davvero.`:'Esatto. La fotografia successiva vi aspetta.';round++;if(round<photoRounds.length)setTimeout(render,650)}else{status.textContent='Non è quella: osservate le persone e riprovate.'}b.disabled=true})}
+      render();
+    });
+  }
+  function openDetailGame(){
+    openGame('Caccia ai dettagli','In questa fotografia ci sono tre piccoli indizi della famiglia di oggi. Toccate il punto che riconoscete.','<div class="detail-photo"><img src="assets/photos/birthday-71-new.webp" alt="Mimmo e Ada con la famiglia al compleanno"><button class="detail-hotspot" style="left:51%;top:78%" data-detail="71 sulla torta">1</button><button class="detail-hotspot" style="left:50%;top:45%" data-detail="Kiko tra le braccia di Mimmo">2</button><button class="detail-hotspot" style="left:54%;top:30%" data-detail="Caterina accanto ad Ada">3</button></div><p class="detail-label" id="detailLabel">Trovati: 0 / 3</p>',root=>{let found=0;const label=root.querySelector('#detailLabel');root.querySelectorAll('.detail-hotspot').forEach(b=>b.onclick=()=>{if(b.classList.contains('found'))return;b.classList.add('found');found++;b.textContent='✓';label.textContent=found===3?'Avete trovato tutto: una torta, due nipoti e la famiglia intorno.':`Trovati: ${found} / 3 · ${b.dataset.detail}.`})});
+  }
+
+  // Abbinamento: una sola etichetta per persona nel gioco, tutti gli altri nomi restano nelle schede.
+  if(boxes.memory){
+    boxes.memory.innerHTML='<button type="button" class="game-action">Abbinate persone e soprannomi</button><span>Un nome per ogni relazione: quelli che non entrano qui sono nelle schede della famiglia.</span>';
+    boxes.memory.querySelector('button').onclick=()=>openMatchGame();
+  }
+  function openMatchGame(){
+    const pairs=[['Mimmo','Nonno Ovetto'],['Ada','Nonna Ada'],['Giuseppe','Babbo JJ'],['Duccio','Zio Dudù'],['Federica','Kika'],['Caterina','Stella'],['Kiko','Squalotto']];
+    openGame('Abbinate i nomi di casa','Scegliete una persona e il soprannome che le appartiene. Se sbagliate, nessun problema: in famiglia i nomi sono sempre più di uno.','<div class="match-grid"><div class="match-column" id="matchPeople"></div><div class="match-column" id="matchNames"></div></div><div class="game-status" id="matchStatus">0 abbinamenti su 7</div>',root=>{
+      const peopleEl=root.querySelector('#matchPeople'),namesEl=root.querySelector('#matchNames'),status=root.querySelector('#matchStatus');let selectedPerson=null,selectedName=null,done=0;
+      const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+      shuffle(pairs).forEach(p=>{const b=document.createElement('button');b.className='match-button';b.dataset.person=p[0];b.innerHTML=`<span class="match-label">Persona</span><span class="match-name">${p[0]}</span>`;b.onclick=()=>{if(!b.disabled){selectedPerson=p[0];root.querySelectorAll('#matchPeople .match-button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');tryPair()}};peopleEl.appendChild(b)});
+      shuffle(pairs).forEach(p=>{const b=document.createElement('button');b.className='match-button';b.dataset.name=p[1];b.innerHTML=`<span class="match-label">Soprannome</span><span class="match-name">${p[1]}</span>`;b.onclick=()=>{if(!b.disabled){selectedName=p[1];root.querySelectorAll('#matchNames .match-button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');tryPair()}};namesEl.appendChild(b)});
+      function tryPair(){if(!selectedPerson||!selectedName)return;const pair=pairs.find(p=>p[0]===selectedPerson&&p[1]===selectedName);const pb=[...peopleEl.children].find(x=>x.dataset.person===selectedPerson),nb=[...namesEl.children].find(x=>x.dataset.name===selectedName);if(pair){pb.classList.add('matched');nb.classList.add('matched');pb.disabled=nb.disabled=true;done++;status.textContent=done===pairs.length?'Tutti gli abbinamenti sono giusti: i nomi cambiano, l’affetto no.':`${done} abbinamenti su ${pairs.length}`;selectedPerson=selectedName=null}else{status.textContent='Questo nome appartiene a qualcun altro: provate ancora.';pb.classList.add('wrong');nb.classList.add('wrong');setTimeout(()=>{pb.classList.remove('wrong','selected');nb.classList.remove('wrong','selected')},350);selectedPerson=selectedName=null}}
+    });
+  }
+
+  // Il capitolo dei cani chiude il percorso con una piccola scelta affettiva.
+  if(boxes.dogs){
+    boxes.dogs.innerHTML='<button type="button" class="game-action">Ricostruite la squadra di casa</button><span>Boris e Astro hanno trovato posto nella stessa storia, proprio come tutti voi.</span>';
+    boxes.dogs.querySelector('button').onclick=()=>openGame('La squadra di casa','Scegliete le parole che descrivono davvero questa famiglia. Non c’è una risposta sbagliata, ma alcune fanno più sorridere.','<div class="game-actions" id="dogWords"><button class="game-action">Cani diversi</button><button class="game-action">Una casa sola</button><button class="game-action">Bambini e abbracci</button><button class="game-action">Tutto questo insieme</button></div><div class="game-status" id="dogStatus"></div>',root=>{root.querySelectorAll('#dogWords button').forEach(b=>b.onclick=()=>{b.classList.add('selected');root.querySelector('#dogStatus').textContent='Esatto: la squadra non è una posa, è il posto che ognuno trova dentro casa.'})});
+  }
+
+  // Testi definitivi: niente soprannomi inventati o rimasti dalle bozze precedenti.
+  if(typeof people!=='undefined'){
+    people.mimmo=['Babbo · ferroviere · nonno','Mimmo','Per i nipoti è nonno Mimmo o nonno Ovetto. È il babbo dei presepi, del fai-da-te e dei programmi di cucina guardati fino in fondo.','“Nonno Mimmo” · “Nonno Ovetto”'];
+    people.ada=['Mamma · casa · nonna','Ada','Ha dedicato la vita alla famiglia, agli animali e a una casa dove c’è sempre posto per qualcuno. Dolce con i nipoti, ma pronta a commentare talk show e indagini del pomeriggio.','“Nonna Ada” · “Amore di nonna”'];
+    people.giuseppe=['Figlio · papà · marito','Giuseppe','Per Duccio sei Peppe. Per i tuoi sei Giu. Per Caterina sei Babbo, Babbu o Babbo JJ: un nome diverso per ogni pezzo della famiglia.','“Peppe” · “Giu” · “Babbo JJ”'];
+    people.duccio=['Armando Vincenzo · fratello · zio','Duccio','Duccio è già il nome di casa. Per Caterina sei zio Dudù: il fratello minore diventato lo zio della nuova generazione.','“Duccio” · “Zio Dudù”'];
+    people.federica=['Kika · mamma · famiglia','Federica','Kika: il nome con cui sei amata e riconosciuta dentro questa famiglia.','“Kika”'];
+    people.caterina=['Prima nipote · Caty · Stella','Caterina','Per tutti è Caty. Per Giuseppe ogni tanto è Stella. Per Ada è, prima di tutto, amore di nonna.','“Caty” · “Stella” · “Amore di nonna”'];
+    people.kiko=['Secondo nipote · Squalotto · Pasqualotto','Kiko','Il piccolo Squalotto, o Pasqualotto: “mangio, bevo e me ne fotto”. Il secondo nipote della famiglia.','“Squalotto” · “Pasqualotto”'];
+    document.querySelector('[data-person="mimmo"]')?.click();
+  }
+  if(typeof quiz!=='undefined'){
+    quiz[0]=['Chi è “Nonno Ovetto”?',['Mimmo','Duccio','Giuseppe'],'Mimmo'];
+    quiz[1]=['Chi viene chiamata “Amore di nonna”?',['Ada','Caterina','Federica'],'Caterina'];
+    quiz[2]=['Che lavoro faceva Mimmo?',['Ferroviere','Cuoco','Oculista'],'Ferroviere'];
+    quiz[3]=['Dove si sono sposati Mimmo e Ada?',['Figline','Gerace','Locri'],'Gerace'];
+    quiz[4]=['Chi è lo “zio Dudù”?',['Giuseppe','Duccio','Kiko'],'Duccio'];
+    renderQuiz();
+  }
+  // I collage sono fotografie navigabili, non immagini appoggiate a caso.
+  document.querySelectorAll('.family-collage img,.intro-photo img,.final-photo').forEach(img=>img.addEventListener('click',()=>{$('#modalImg').src=img.src;$('#modalImg').alt=img.alt;$('#modalTitle').textContent=img.alt;$('#modalText').textContent='Una fotografia della vostra storia.';$('#modal').classList.add('open')}));
+})();
+</script>
 </body></html>
