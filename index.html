@@ -774,7 +774,7 @@ body.room-experience .bottom{display:none!important}
     clearTimeout(clearTimer); closeLightbox(); let html=''; scene.className='experience-scene '+kind+'-room';
     if(kind==='wall'){
       html='<div class="experience-kicker">La parete della casa</div><h2 class="experience-title">Le fotografie che<br>non avete mai tolto.</h2><p class="experience-lead">Cliccate una fotografia: dietro ogni immagine c’è una voce, una stanza, una parte della famiglia.</p><div class="wall-board">';
-      const spots=[[5,8,-5],[25,3,4],[47,7,-2],[70,4,6],[9,39,3],[29,34,-6],[51,38,5],[74,36,-4],[17,67,-5],[39,64,3],[61,67,-3],[82,63,5],[29,79,-2],[53,78,5],[74,78,-6]];
+      const spots=window.innerWidth<=800?[[4,3,-4],[36,3,3],[68,3,-2],[4,23,4],[36,23,-5],[68,23,3],[4,43,-3],[36,43,5],[68,43,-4],[4,63,4],[36,63,-2],[68,63,5],[4,83,-4],[36,83,3],[68,83,-3]]:[[3,5,-4],[23,4,3],[43,5,-2],[63,4,5],[82,5,-3],[3,36,3],[23,35,-5],[43,37,4],[63,35,-4],[82,36,5],[3,68,-5],[23,66,2],[43,68,-3],[63,66,5],[82,68,-2]];
       photos.wall.forEach((p,i)=>{const s=spots[i]||[5+(i%5)*19,8+Math.floor(i/5)*28,(i%2?4:-4)];html+=`<button class="wall-photo" style="left:${s[0]}%;top:${s[1]}%;--r:${s[2]}deg" data-path="${p[0]}" data-title="${esc(p[1])}" data-text="${esc(p[2])}" data-caption="${esc(p[1])}"><span class="wall-pin"></span><img src="${p[0]}" alt="${esc(p[1])}"></button>`}); html+='</div>';
     }else if(kind==='album'){
       html='<div class="experience-kicker">Album di casa</div><h2 class="experience-title">Sfogliate piano.</h2><p class="experience-lead">Non è un carosello: è un album. Due pagine alla volta, come quando si racconta una fotografia a tavola.</p><div class="album-shell" id="xpAlbumPages"></div><div class="album-controls"><button id="xpAlbumPrev">← Pagina precedente</button><span id="xpAlbumCount"></span><button id="xpAlbumNext">Pagina successiva →</button></div>';
@@ -812,6 +812,78 @@ body.room-experience .bottom{display:none!important}
   /* L'immagine grande locale è il fallback affidabile del pacco: nessun testo alternativo rotto in apertura. */
   const gift=document.querySelector('.gift-box-image-wrap img');if(gift)gift.src='assets/art/pacco-regalo-mini.png';
   const homeNext=home.querySelector('[data-next]'); if(homeNext)homeNext.remove();
+})();
+</script>
+<style>
+/* Cartina rifatta: una tavola ferroviaria editoriale, non una sagoma decorativa. */
+.map-view{background:#e8dfcf url('assets/art/carta-ricordo.webp') center/cover no-repeat!important}
+.map-view:after{background:linear-gradient(90deg,rgba(246,238,223,.98) 0%,rgba(246,238,223,.94) 34%,rgba(246,238,223,.42) 67%,rgba(246,238,223,.08) 100%)!important}
+.map-view .view-content{width:min(1180px,88vw);padding-top:112px;padding-bottom:70px;justify-content:flex-start}
+.map-view .view-content h2{max-width:460px;margin-top:12px;color:#173b31;font-size:clamp(46px,5.4vw,78px)}
+.map-view .view-content>p{max-width:430px;color:#53675d}
+.map-view .map-note{width:min(430px,100%);margin-top:20px;background:rgba(255,253,248,.8);box-shadow:0 12px 30px rgba(67,43,29,.12)}
+.map-view .map-instruction{max-width:430px;margin-top:14px}
+.map-view .view-content .rail-ticket{display:none!important}
+.map-view .vitrine-game{width:min(430px,100%);margin-top:14px;padding:14px 16px;background:rgba(255,253,248,.92);border:1px solid rgba(116,44,53,.28);box-shadow:0 14px 32px rgba(67,43,29,.14)}
+.map-canvas{right:3.2vw;top:10vh;width:min(57vw,790px);height:80vh;padding:0;background:linear-gradient(145deg,rgba(255,252,239,.94),rgba(226,215,191,.84));border:1px solid rgba(116,44,53,.32);box-shadow:0 24px 65px rgba(52,35,25,.25);overflow:hidden}
+.map-canvas:before{content:'IL VIAGGIO DI MIMMO  ·  1988 → OGGI';position:absolute;z-index:5;left:28px;top:18px;color:#742c35;font:800 10px Inter,sans-serif;letter-spacing:.2em}
+.map-canvas:after{content:'CALABRIA  ·  FIRENZE  ·  FIGLINE';position:absolute;z-index:5;right:28px;bottom:18px;color:#53675d;font:800 9px Inter,sans-serif;letter-spacing:.16em}
+.map-canvas svg{position:absolute;inset:46px 24px 38px;width:calc(100% - 48px);height:calc(100% - 84px);overflow:visible}
+.italy-shape{fill:rgba(69,111,91,.12);stroke:rgba(69,91,76,.48);stroke-width:2.4}
+.map-canvas .route-glow{stroke:rgba(217,175,104,.82);stroke-width:13;filter:blur(7px)}
+.map-canvas .route{stroke:#8b3042;stroke-width:5;stroke-dasharray:1 12;filter:drop-shadow(0 2px 1px rgba(80,34,38,.22))}
+.map-canvas .pin circle{fill:#8b3042;stroke:#fff8e9;stroke-width:4}
+.map-canvas .pin.active circle{fill:#d9af68}
+.map-canvas .pin text{font:800 13px Inter,sans-serif;fill:#173b31;paint-order:stroke;stroke:#f6eedf;stroke-width:5px;stroke-linejoin:round}
+.map-canvas .map-region{fill:#53675d;font:800 10px Inter,sans-serif;letter-spacing:.16em;opacity:.7}
+.map-game-head h3{color:#742c35}.map-game-copy{min-height:40px}
+.intro-badge{display:none!important}
+.wall-photo{width:clamp(78px,8.5vw,120px);height:clamp(92px,11.8vh,135px);padding:6px 6px 22px}
+.wall-photo:after{left:6px;right:6px;bottom:5px;font-size:10px}
+@media(max-width:800px){
+  .map-view:after{background:linear-gradient(180deg,rgba(246,238,223,.96) 0%,rgba(246,238,223,.83) 43%,rgba(246,238,223,.25) 100%)!important}
+  .map-view .view-content{width:88vw;padding-top:82px;padding-bottom:22px;overflow-y:auto}
+  .map-view .view-content h2{font-size:45px}
+  .map-view .view-content>p{font-size:15px;max-width:320px}
+  .map-view .map-note{margin-top:10px;width:min(360px,100%);padding:12px 15px;min-height:0}
+  .map-view .map-note strong{font-size:23px}
+  .map-view .map-note span{font-size:12px}
+  .map-view .map-instruction{margin-top:10px;font-size:9px!important;max-width:360px}
+  .map-view .vitrine-game{width:min(360px,100%);margin-top:10px;padding:11px 12px}
+  .map-canvas{right:5vw;top:42vh;width:90vw;height:52vh}
+  .map-canvas:before{left:16px;top:12px;font-size:8px}
+  .map-canvas:after{right:16px;bottom:12px;font-size:7px}
+  .map-canvas svg{inset:34px 12px 25px;width:calc(100% - 24px);height:calc(100% - 59px)}
+  .map-canvas .pin text{font-size:10px}
+}
+</style>
+<script>
+/* Coordinate coerenti: il tragitto sale dalla Calabria, passa da Firenze e poi arriva a Figline. */
+(function(){
+  const svg=document.querySelector('.map-canvas svg');
+  if(!svg)return;
+  const outline=svg.querySelector('.italy-shape');
+  const route=svg.querySelector('.route');
+  const glow=svg.querySelector('.route-glow');
+  const shape='M160 75 C230 45 345 45 420 75 C455 89 480 110 490 132 C500 154 489 171 466 185 L420 210 C397 223 392 246 405 271 C424 306 435 333 430 363 C425 392 433 416 450 443 C468 471 492 492 520 516 L570 555 C590 571 588 592 568 600 C543 612 520 604 495 592 L438 560 C416 547 396 530 378 512 C359 492 343 474 327 459 C310 442 293 427 273 414 C247 397 226 378 215 354 C203 333 200 310 198 286 C196 260 184 238 165 220 L125 184 C107 168 104 149 113 131 C122 113 140 92 160 75 Z M520 635 C548 620 586 626 616 645 C593 664 552 666 520 653 Z M92 397 C111 380 133 392 137 420 C141 452 126 486 104 493 C84 474 80 426 92 397 Z';
+  const rail='M350 600 C338 575 343 546 350 518 C337 474 327 414 319 354 C310 294 278 240 292 202 C296 184 300 168 304 150';
+  outline?.setAttribute('d',shape);route?.setAttribute('d',rail);glow?.setAttribute('d',rail);
+  const positions={
+    'Ardore Marina':[350,600,374,605],
+    'Locri':[343,555,367,560],
+    'Gerace':[350,518,374,523],
+    'Firenze':[292,202,316,207],
+    'Figline Valdarno':[304,150,328,155]
+  };
+  svg.querySelectorAll('.pin').forEach(pin=>{
+    const p=positions[pin.dataset.place];if(!p)return;
+    const c=pin.querySelector('circle'),t=pin.querySelector('text');
+    c?.setAttribute('cx',p[0]);c?.setAttribute('cy',p[1]);
+    t?.setAttribute('x',p[2]);t?.setAttribute('y',p[3]);
+  });
+  if(!svg.querySelector('.map-region')){
+    svg.insertAdjacentHTML('beforeend','<text class="map-region" x="245" y="110">TOSCANA</text><text class="map-region" x="300" y="645">CALABRIA</text><text class="map-region" x="448" y="382" transform="rotate(62 448 382)">ADRIATICO</text>');
+  }
 })();
 </script>
 </body></html>
