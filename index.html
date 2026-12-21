@@ -907,7 +907,7 @@ body.room-experience .bottom{display:none!important}
 .map-canvas{
   right:1.5vw;top:8vh;width:min(64vw,940px);height:84vh;padding:0;background:url('assets/art/mappa-viaggio-natalizia.png') center/cover no-repeat!important;border:0;box-shadow:0 24px 55px rgba(70,43,24,.18);overflow:visible;z-index:4;
 }
-.map-canvas .map-art{position:absolute;z-index:0;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.map-canvas .map-art{position:absolute;z-index:0;left:0;top:0;width:min(64vw,940px)!important;height:84vh!important;max-width:none;display:block;object-fit:cover}
 .map-canvas:before{content:'IL VIAGGIO DI MIMMO';left:5%;top:5%;color:#762f36;font:800 12px Inter,sans-serif;letter-spacing:.22em;text-shadow:0 1px #fff4d9}
 .map-canvas:after{content:'prima il lavoro  ·  poi la casa';right:5%;bottom:5%;color:#762f36;font:italic 18px Georgia,serif;letter-spacing:.02em}
 .map-canvas svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -926,6 +926,7 @@ body.room-experience .bottom{display:none!important}
   .map-view .map-note{margin-top:10px;padding-left:13px}.map-view .map-note strong{font-size:23px}.map-view .map-note span{font-size:12px}
   .map-view .map-instruction{margin-top:10px;font-size:9px!important}.map-view .vitrine-game{margin-top:9px;padding-top:9px}
   .map-canvas{right:3vw;top:43vh;width:94vw;height:53vh;box-shadow:0 16px 35px rgba(70,43,24,.2)}
+  .map-canvas .map-art{width:94vw!important;height:53vh!important}
   .map-canvas:before{left:5%;top:4%;font-size:8px}.map-canvas:after{right:5%;bottom:4%;font-size:13px}
   .map-canvas .pin text{font-size:11px;stroke-width:5px}.map-canvas .map-small{font-size:14px}
 }
