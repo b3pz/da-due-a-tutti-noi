@@ -661,6 +661,27 @@ document.querySelector('.brand')?.addEventListener('click',()=>go(0));
 .room-cursor{position:fixed;z-index:250;width:27px;height:27px;border:1px solid #f3cf82;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);mix-blend-mode:screen;opacity:.8;transition:width .18s,height .18s,background .18s;display:none}.room-cursor:after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:#fff1be;transform:translate(-50%,-50%)}.room-cursor.active{width:42px;height:42px;background:rgba(225,184,102,.2)}
 @media(pointer:fine){.room-cursor{display:block}}
 @media(max-width:800px){.room-home:before{background:linear-gradient(180deg,rgba(31,20,15,.55),rgba(31,20,15,.84)),url('assets/art/angolo-cucina.webp') center/cover no-repeat}.room-home .room-curtain{opacity:.42}.room-home .room-letter{left:7vw;right:7vw;top:13vh;width:auto;padding:21px 24px 25px;transform:rotate(-1deg)}.room-letter h2{font-size:42px}.room-letter p{font-size:15px}.room-letter .letter-sign{font-size:19px;margin-top:12px}.room-home .room-instruction{left:7vw;bottom:3%;font-size:9px}.room-home .room-hint{display:none}.room-object .object-label{font-size:8px;max-width:115px;padding:5px 7px}.obj-wall{right:7%;top:52%;width:27vw;height:18vh}.obj-album{left:8%;right:auto;bottom:11%;width:35vw;height:18vh}.obj-tree{right:7%;bottom:10%;width:25vw;height:22vh}.obj-train{right:7%;top:35%;width:31vw;height:12vh}.obj-workshop{left:7%;bottom:33%;width:30vw;height:14vh}.obj-ada{left:38%;bottom:10%;width:22vw;height:19vh}.experience-overlay{padding:0}.experience-scene{width:100vw;height:100vh;border:0}.experience-scene:after{inset:10px}.experience-close{right:21px;top:18px}.experience-content{padding:70px 23px 30px}.experience-title{font-size:45px}.experience-lead{font-size:16px}.wall-board{inset:25% 4% 8%;border-width:7px}.wall-board:before{left:13px;top:-34px;font-size:8px}.wall-photo{width:25vw;height:17vh;padding:5px 5px 19px}.wall-photo:after{font-size:8px;left:4px;right:4px;bottom:3px}.wall-pin{width:9px;height:9px}.album-shell{left:4%;right:4%;top:24%;bottom:16%;gap:2%}.album-page{padding:11px}.album-page img{height:60%;border-width:3px}.album-page h3{font-size:17px;margin-top:9px}.album-page p{font-size:10px}.album-controls{bottom:6%;left:5%;right:5%}.album-controls button,.room-action{padding:10px 11px;font-size:11px}.tree-note{left:7%;right:7%;top:16%;max-width:none;padding:17px}.tree-note h3{font-size:29px}.tree-note p{font-size:13px}.tree-ornament{width:23vw;height:17vh;padding:4px 4px 18px}.tree-ornament:after{font-size:7px;bottom:2px}.tree-ornament:before{height:16px;top:-16px}.puzzle-board{left:7%;right:7%;top:47%;width:auto}.puzzle-copy{left:7%;right:7%;top:15%}.puzzle-copy p{font-size:15px}.wish-paper{left:5%;right:5%;top:12%;bottom:9%;padding:30px 18px}.wish-paper h2{font-size:51px}.wish-paper p{font-size:17px}.experience-lightbox img{max-width:94%;max-height:65%;border-width:7px}.experience-lightbox .lightbox-caption{bottom:8%;font-size:20px;max-width:88%}}
+/* Audit finale: la home deve leggere come una vetrina, senza sovrapposizioni accidentali. */
+.room-view .room-bottom{display:none!important}
+.room-home .room-letter{width:min(390px,32vw);padding:27px 30px 29px}
+.room-letter h2{font-size:clamp(34px,3.8vw,56px)}
+.room-letter p{font-size:16px;line-height:1.38}
+.room-letter .letter-sign{margin-top:13px;font-size:20px}
+.room-home .room-instruction{top:10%;bottom:auto;left:clamp(7vw,10vw,150px);z-index:6;padding:7px 10px;background:rgba(42,24,17,.62);border:1px solid rgba(225,184,102,.34);font-size:10px}
+.obj-workshop{left:11%;bottom:12%}
+.obj-ada{left:36%;bottom:8%}
+.obj-album{right:25%;bottom:8%}
+.obj-tree{right:4%;bottom:8%}
+.wall-board{inset:35% 5% 7%}
+.experience-scene:before,.experience-scene.wall-room:before,.experience-scene.album-room:before,.experience-scene.tree-room:before,.experience-scene.puzzle-room:before,.experience-scene.wish-room:before{opacity:1!important}
+@media(max-width:800px){
+  .room-home .room-letter{top:11vh;max-height:37vh;overflow:auto;padding:18px 20px 21px}
+  .room-letter h2{font-size:34px}
+  .room-letter p{font-size:14px;line-height:1.35}
+  .room-home .room-instruction{left:7vw;right:7vw;top:auto;bottom:2%;font-size:8px;background:rgba(42,24,17,.72)}
+  .room-home .room-wish{left:7vw!important;top:48%!important;width:165px!important}
+  .wall-board{inset:34% 4% 8%}
+}
 </style>
 <script>
 /* La nuova regia della vetrina. I capitoli esistenti restano raggiungibili dal menu. */
@@ -728,14 +749,15 @@ document.querySelector('.brand')?.addEventListener('click',()=>go(0));
   };
   const overlay=document.createElement('div'); overlay.className='experience-overlay'; overlay.innerHTML='<div class="experience-scene"><button class="experience-close" aria-label="Chiudi">×</button><div class="experience-content"></div><div class="experience-lightbox"><button aria-label="Chiudi fotografia">×</button><img alt=""><div class="lightbox-caption"></div></div></div>'; document.body.append(overlay);
   const scene=overlay.querySelector('.experience-scene'), content=overlay.querySelector('.experience-content');
+  let clearTimer=0;
   const esc=x=>String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
   const showLightbox=(path,title,text)=>{const lb=overlay.querySelector('.experience-lightbox');lb.querySelector('img').src=path;lb.querySelector('img').alt=title;lb.querySelector('.lightbox-caption').textContent=title+' · '+text;lb.classList.add('open')};
   const closeLightbox=()=>overlay.querySelector('.experience-lightbox').classList.remove('open');
-  overlay.querySelector('.experience-close').onclick=()=>{closeLightbox();overlay.classList.remove('is-open');setTimeout(()=>content.innerHTML='',450)};
+  overlay.querySelector('.experience-close').onclick=()=>{clearTimeout(clearTimer);closeLightbox();overlay.classList.remove('is-open');clearTimer=setTimeout(()=>content.innerHTML='',450)};
   overlay.querySelector('.experience-lightbox>button').onclick=closeLightbox;
   overlay.addEventListener('click',e=>{if(e.target===overlay){overlay.querySelector('.experience-close').click()}});
   function openPanel(kind){
-    closeLightbox(); let html=''; scene.className='experience-scene '+kind+'-room';
+    clearTimeout(clearTimer); closeLightbox(); let html=''; scene.className='experience-scene '+kind+'-room';
     if(kind==='wall'){
       html='<div class="experience-kicker">La parete della casa</div><h2 class="experience-title">Le fotografie che<br>non avete mai tolto.</h2><p class="experience-lead">Cliccate una fotografia: dietro ogni immagine c’è una voce, una stanza, una parte della famiglia.</p><div class="wall-board">';
       const spots=[[5,8,-5],[25,3,4],[47,7,-2],[70,4,6],[9,39,3],[29,34,-6],[51,38,5],[74,36,-4],[17,67,-5],[39,64,3],[61,67,-3],[82,63,5],[29,79,-2],[53,78,5],[74,78,-6]];
@@ -771,7 +793,7 @@ document.querySelector('.brand')?.addEventListener('click',()=>go(0));
     content.querySelector('#xpAdaPeople')?.addEventListener('click',()=>{overlay.querySelector('.experience-close').click();go(5)});
   }
   room.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>openPanel(b.dataset.room));
-  const wishes=document.createElement('button'); wishes.className='room-object room-wish'; wishes.setAttribute('aria-label','Apri gli auguri di Natale'); wishes.innerHTML='<span class="object-label">Leggete gli auguri</span>'; wishes.style.cssText='left:clamp(7vw,10vw,150px);top:57%;transform:rotate(2deg);width:170px;height:45px;background:#8f2f3b;border:2px solid #e4bb6e;box-shadow:0 10px 22px rgba(0,0,0,.32);padding:8px'; room.append(wishes); wishes.onclick=()=>openPanel('wishes');
+  const wishes=document.createElement('button'); wishes.className='room-object room-wish'; wishes.setAttribute('aria-label','Apri gli auguri di Natale'); wishes.innerHTML='<span class="object-label">Leggete gli auguri</span>'; wishes.style.cssText='left:clamp(7vw,10vw,150px);top:65%;transform:rotate(2deg);width:180px;height:45px;background:#8f2f3b;border:2px solid #e4bb6e;box-shadow:0 10px 22px rgba(0,0,0,.32);padding:8px'; room.append(wishes); wishes.onclick=()=>openPanel('wishes');
   const cursor=document.createElement('div');cursor.className='room-cursor';document.body.append(cursor);document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px'});document.addEventListener('mouseover',e=>{if(e.target.closest('button'))cursor.classList.add('active')});document.addEventListener('mouseout',e=>{if(e.target.closest('button'))cursor.classList.remove('active')});
   /* L'immagine grande locale è il fallback affidabile del pacco: nessun testo alternativo rotto in apertura. */
   const gift=document.querySelector('.gift-box-image-wrap img');if(gift)gift.src='assets/art/pacco-regalo-mini.png';
