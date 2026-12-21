@@ -1,18 +1,18 @@
 {
   "parents": {
-    "father": {"name":"Domenico Milano","called":"Mimmo","born":"1 agosto 1955","birthplace":"Ardore Marina","job":"Ferroviere","grandchildrenNames":["Nonno Mimmo","Nonno Ovetto"],"nicknamesForGrandchildren":{"Kiko":["Montalbano","Giudice Foti"],"Caterina":["Pesticella","Terremoto"]}},
+    "father": {"name":"Domenico Milano","called":"Mimmo","born":"1 agosto 1955","birthplace":"Ardore Marina","job":"Ferroviere","grandchildrenNames":["Nonno Mimmo","Nonno Ovetto"],"nicknamesForGrandchildren":{"Kiko":["Squalotto","Pasqualotto"],"Caterina":["Caty","Stella"]}},
     "mother": {"name":"Ada Milano","called":"Ada","born":"26 agosto 1960","birthplace":"Locri","job":"Casalinga","grandchildrenNames":["Nonna","Nonna Ada"],"nicknameForGrandchildren":"Amore di nonna"},
     "marriage":"8 dicembre 1988 · Gerace"
   },
   "children":[
-    {"name":"Giuseppe Milano","called":"Babbo / Giuseppe","born":"31 maggio 1991","birthplace":"Figline Valdarno","role":"Figlio, marito di Federica, babbo di Caterina e Kiko"},
+    {"name":"Giuseppe Milano","called":"Babbo / Giuseppe","born":"31 maggio 1991","birthplace":"Figline Valdarno","role":"Figlio, marito di Federica, babbo di Caterina e Kiko","namesAtHome":["Peppe","Giu","Babbo JJ"]},
     {"name":"Armando Vincenzo Milano","called":"Duccio","born":"26 febbraio 1997","birthplace":"Figline Valdarno","job":"Oculista, l'occhialaio","grandchildrenName":"Zio Dudù"}
   ],
   "newFamily":{
-    "federica":{"name":"Federica Santoro","called":["Kiki","Kika"],"born":"24 agosto 1990","birthplace":"Reggio Calabria","met":"Servizio civile al Comune di Reggello · 2020"},
+    "federica":{"name":"Federica Santoro","called":["Kika"],"born":"24 agosto 1990","birthplace":"Reggio Calabria","met":"Servizio civile al Comune di Reggello · 2020"},
     "children":[
-      {"name":"Caterina Stella","called":["Caty","Pesticella","Terremoto"],"born":"10 dicembre 2024"},
-      {"name":"Domenico Sirio","called":["Kiko","Montalbano","Giudice Foti"],"born":"11 febbraio 2026"}
+      {"name":"Caterina Stella","called":["Caty","Stella"],"born":"10 dicembre 2024"},
+      {"name":"Domenico","called":["Kiko","Squalotto","Pasqualotto"],"born":"11 febbraio 2026"}
     ]
   },
   "dogs":[
