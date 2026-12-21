@@ -105,6 +105,33 @@
 .map-view .view-content .rail-ticket{z-index:3}
 @media(max-width:800px){.gift-box{right:calc(50% - 110px);bottom:8%;width:220px;height:150px}.home-hub .view-content{padding-top:100px;padding-bottom:80px}.home-hub .view-content:after{width:42vw;height:20vh;right:-5%;bottom:18%;opacity:.18}.memory-shelf{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.memory-shelf button{min-height:63px;padding:9px}.memory-shelf strong{font-size:15px}.passion-shelf{grid-template-columns:repeat(2,1fr);gap:7px}.passion-shelf button{min-height:92px}.passion-shelf span{font-size:15px;padding:20px 8px 8px}}
 </style>
+<style id="critical-review-overrides">
+/* Revisione strutturale: una vetrina editoriale, non una griglia di riquadri. */
+.view:before,.intro-card:before,.gallery-view:before{display:none!important}
+.intro-photo img,.view-bg,.family-collage img,.gallery-feature img,.final-photo,.home-hero img,.home-tile img,.passion-shelf img,.thumbs img{object-fit:contain!important;object-position:center;background:#eadfce}
+.intro-back{background-position:center;background-size:cover!important}
+.gift-box-image-wrap{right:7%;top:auto;bottom:7%;width:min(330px,28vw);height:auto;display:block;filter:drop-shadow(0 26px 26px rgba(0,0,0,.34));z-index:5}
+.gift-box-image-wrap:before,.gift-box-image-wrap:after,.gift-box-fallback{display:none!important}
+.gift-box-image-wrap img{display:block;width:100%;height:auto;object-fit:contain!important;background:transparent}
+.intro.opening .gift-box-image-wrap{transform:translateY(-28px) scale(.94);opacity:.12}
+.home-hub .view-content{display:grid;grid-template-columns:minmax(290px,.62fr) minmax(500px,1.38fr);grid-template-rows:auto auto auto auto;column-gap:clamp(34px,6vw,92px);align-content:center;align-items:start;padding-top:115px;padding-bottom:105px}
+.home-vitrine{grid-column:2;grid-row:1/5;display:block;align-self:center;width:100%;min-width:0}
+.home-showcase{display:grid;grid-template-columns:minmax(0,1fr);gap:13px;width:100%}
+.home-hero{position:relative;display:block;width:100%;height:min(53vh,510px);min-height:320px;padding:0;border:1px solid rgba(217,175,104,.82);overflow:hidden;background:#eadfce;box-shadow:0 24px 60px rgba(0,0,0,.28);text-align:left;cursor:pointer}
+.home-hero img{display:block;width:100%;height:100%;transition:transform .5s ease}.home-hero:hover img{transform:scale(1.025)}
+.home-hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,28,21,0) 48%,rgba(8,28,21,.9) 100%);pointer-events:none}
+.home-hero span{position:absolute;z-index:1;left:25px;right:25px;bottom:22px;color:#fff}.home-hero small{display:block;color:var(--gold);font:800 10px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase}.home-hero strong{display:block;margin-top:8px;font:400 clamp(30px,3vw,48px)/.95 Georgia,serif}.home-hero em{display:block;margin-top:9px;color:#e5eee7;font:italic 15px Georgia,serif}
+.home-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.home-tile{position:relative;height:118px;padding:0;overflow:hidden;border:1px solid rgba(217,175,104,.72);background:#17382d;text-align:left;cursor:pointer}.home-tile img{display:block;width:100%;height:100%;transition:transform .4s ease}.home-tile:hover img{transform:scale(1.04)}.home-tile:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(8,28,21,.88));pointer-events:none}.home-tile span{position:absolute;z-index:1;left:12px;right:8px;bottom:10px;color:#fff;font:18px/1 Georgia,serif}
+.home-links{grid-column:1/-1;display:flex;gap:25px;margin-top:14px;padding-top:17px;border-top:1px solid rgba(217,175,104,.42)}
+.vitrine-game{background:transparent!important;border-top:0!important;border-bottom:0!important;border-left:2px solid var(--gold);padding:8px 0 8px 14px!important;max-width:600px}
+.memory-view .person-button{border:0;border-bottom:1px solid rgba(16,43,36,.18);background:transparent;box-shadow:none;border-radius:0;transform:none!important;padding:14px 8px}.memory-view .person-button:hover,.memory-view .person-button.active{background:rgba(116,44,53,.08);color:var(--green);box-shadow:none}.memory-view .person-detail{background:transparent;box-shadow:none;border-left:2px solid var(--wine)}
+.gallery-view .view-content{overflow-y:auto;justify-content:flex-start}.gallery-feature img{background:#eadfce}.gallery-side{background:rgba(246,238,223,.88);border:0;box-shadow:none}
+@media(max-width:800px){
+  .intro-card{width:100%;min-height:100vh;padding:110px 24px 42px;align-items:flex-end}.intro-copy{max-width:100%}.intro-photo{right:8%;top:10%;width:46vw;height:30vh;opacity:.94}.gift-box-image-wrap{right:6%;top:28%;bottom:auto;width:42vw;max-width:220px}.intro h1{font-size:clamp(50px,14vw,72px)}
+  .home-hub .view-content{display:flex;width:88vw;align-items:flex-start;justify-content:flex-start;gap:0;padding-top:92px;padding-bottom:95px;overflow-y:auto}.home-vitrine{width:100%;margin-top:24px}.home-hero{height:min(46vh,390px);min-height:260px}.home-hero span{left:16px;right:16px;bottom:16px}.home-hero strong{font-size:32px}.home-shelf{display:flex;gap:9px;overflow-x:auto;padding:2px 0 5px;scroll-snap-type:x mandatory}.home-tile{flex:0 0 132px;height:110px;scroll-snap-align:start}.home-tile span{font-size:15px}.home-links{gap:16px;flex-wrap:wrap;margin-top:16px}.home-links button{font-size:10px}
+  .view-content{overflow-y:auto}.map-view .view-content{padding-top:80px}.family-view .view-content{padding-bottom:45vh}.family-collage img{background:#eadfce}.gallery-view .view-content{width:88vw;padding-top:88px;padding-bottom:92px}.gallery-shell{height:auto}.gallery-feature{height:42vh;min-height:245px}.gallery-feature img{object-fit:contain!important}.gallery-side{height:auto;padding:14px 0;background:transparent}.gallery-side p{display:block;-webkit-line-clamp:unset}.final-photo{right:3vw;width:48vw;height:34vh}.memory-view .view-content{overflow-y:auto}.memory-view .person-detail{border-left:0;border-top:2px solid var(--wine);padding-left:0}.quiz-card{box-shadow:0 20px 55px rgba(0,0,0,.22)}
+}
+</style>
 </head>
 <body><div id="app"><div class="grain"></div><div class="snow" id="snow"></div>
 <section class="intro" id="intro"><div class="intro-back"></div><div class="intro-card"><div class="intro-copy"><div class="eyebrow">Una vetrina di ricordi · Natale</div><h1>Da due a tutti noi</h1><p>La storia della famiglia Milano. Una casa da aprire piano piano: il viaggio di Mimmo e Ada, i figli, i nipoti, gli animali e tutte le cose che sono diventate famiglia.</p><button class="start" id="start">Apri la vetrina →</button></div><figure class="intro-photo"><img src="assets/photos/birthday-71-new.webp" alt="Mimmo e Ada con la famiglia al compleanno"></figure><div class="intro-badge">Per Mimmo<br>&amp; Ada</div><div class="hint">Clicca gli oggetti · segui i ricordi</div></div></section>
@@ -132,7 +159,7 @@ const dogs={boris:['assets/boris-bench.webp','Boris','il primo padrone di casa',
 <script>
 // La foto già disponibile è il matrimonio di Giuseppe e Federica, mai quello di Mimmo e Ada.
 const familyWedding='assets/photos/birthday-71-new.webp';
-document.querySelector('.intro-back').style.backgroundImage=`linear-gradient(90deg,rgba(16,43,36,.95),rgba(16,43,36,.68) 43%,rgba(16,43,36,.08)),url('${familyWedding}')`;
+document.querySelector('.intro-back').style.backgroundImage="linear-gradient(90deg,rgba(16,43,36,.9),rgba(16,43,36,.56) 43%,rgba(16,43,36,.08)),url('assets/art/vetrina-fondale.webp')";
 document.querySelector('[data-view="0"] .view-bg').src=familyWedding;
 album[0]=[familyWedding,'Mimmo e Ada oggi','La famiglia intorno a voi','Mimmo e Ada con Caterina e Kiko: il punto da cui guardare indietro a tutta la vostra storia.'];
 showPhoto(0);
@@ -177,7 +204,7 @@ const newMemories=[
 <script>
 // Rifinitura narrativa: qui le immagini vengono selezionate per contenuto, non per nome file.
 const coverPhoto='assets/photos/birthday-71-new.webp';
-document.querySelector('.intro-back').style.backgroundImage=`linear-gradient(90deg,rgba(16,43,36,.94),rgba(16,43,36,.62) 43%,rgba(16,43,36,.12)),url('${coverPhoto}')`;
+document.querySelector('.intro-back').style.backgroundImage="linear-gradient(90deg,rgba(16,43,36,.9),rgba(16,43,36,.56) 43%,rgba(16,43,36,.08)),url('assets/art/vetrina-fondale.webp')";
 document.querySelector('[data-view="0"] .view-bg').src=coverPhoto;
 const collage=document.querySelectorAll('.family-collage img');
 if(collage.length===3){
@@ -218,7 +245,7 @@ const originalRestart=$('#restart').onclick;$('#restart').onclick=()=>{quizIndex
 </script>
 <script>
 // Gli elementi generati fanno da scenografia: le persone restano sempre nelle foto originali.
-document.querySelector('.intro-back').style.backgroundImage="linear-gradient(90deg,rgba(16,43,36,.94),rgba(16,43,36,.62) 43%,rgba(16,43,36,.12)),url('assets/photos/family-wedding-group.webp')";
+document.querySelector('.intro-back').style.backgroundImage="linear-gradient(90deg,rgba(16,43,36,.9),rgba(16,43,36,.56) 43%,rgba(16,43,36,.08)),url('assets/art/vetrina-fondale.webp')";
 const mapView=document.querySelector('[data-view="1"]');
 if(mapView&&!mapView.querySelector('.rail-ticket')){
   const ticket=document.createElement('div');
@@ -236,7 +263,7 @@ if(introCard&&!introCard.querySelector('.gift-box-image-wrap')){
   const gift=document.createElement('div');
   gift.className='gift-box-image-wrap';
   gift.setAttribute('aria-label','Pacco regalo da aprire');
-  gift.innerHTML='<div class="gift-box-fallback" role="img" aria-label="Pacco regalo rosso con nastro dorato"></div>';
+  gift.innerHTML='<img src="assets/art/pacco-regalo.png" alt="Pacco regalo rosso con nastro dorato">';
   introCard.append(gift);
 }
 document.querySelector('.intro-copy p').textContent='Mimmo e Ada, questa vetrina è per voi: apritela con calma e scegliete da quale ricordo tornare a casa.';
@@ -255,7 +282,7 @@ if(home){
   homeContent.querySelector('[data-next]').textContent='Segui il filo consigliato →';
   const vitrine=document.createElement('div');
   vitrine.className='home-vitrine';
-  vitrine.innerHTML='<button class="window-card" data-open="1"><img src="assets/photos/wedding-mimmo-ada.webp" alt="Mimmo e Ada nel giorno del matrimonio"><span><small>01 · La vostra strada</small><strong>Da due<br>a tutti noi.</strong></span></button><button class="window-card" data-open="5"><img src="assets/photos/childhood-ada-boys.webp" alt="Ada con i suoi ragazzi"><span><small>02 · Il cuore di Ada</small><strong>La casa<br>tenuta insieme.</strong></span></button><button class="window-card" data-open="4"><img src="assets/photos/childhood-brothers.webp" alt="Giuseppe e Duccio da bambini"><span><small>03 · Giuseppe e Duccio</small><strong>Fratelli<br>dall’inizio.</strong></span></button><button class="window-card" data-open="7"><img src="assets/photos/family-boris-astro-outside.webp" alt="La famiglia con i bambini e i cani"><span><small>04 · La casa oggi</small><strong>Nipoti,<br>cani e voci.</strong></span></button><div class="home-links"><button data-open="6">Giocate insieme</button><button data-open="4">Apri la parete di foto</button><button data-open="8">Leggete gli auguri</button></div></div>';
+  vitrine.innerHTML='<div class="home-showcase"><button class="home-hero" data-open="1"><img src="assets/photos/wedding-mimmo-ada.webp" alt="Mimmo e Ada nel giorno del matrimonio"><span><small>La vostra strada</small><strong>Da due a tutti noi.</strong><em>Partire insieme è stato il primo capitolo.</em></span></button><div class="home-shelf"><button class="home-tile" data-open="5"><img src="assets/photos/childhood-ada-boys.webp" alt="Ada con i suoi ragazzi"><span>Il cuore di Ada</span></button><button class="home-tile" data-open="4"><img src="assets/photos/childhood-brothers.webp" alt="Giuseppe e Duccio da bambini"><span>Fratelli dall’inizio</span></button><button class="home-tile" data-open="7"><img src="assets/photos/family-boris-astro-outside.webp" alt="La famiglia con i bambini e i cani"><span>La casa oggi</span></button></div></div><div class="home-links"><button data-open="6">Giocate insieme</button><button data-open="4">Apri la parete di foto</button><button data-open="8">Leggete gli auguri</button></div></div>';
   homeContent.insertBefore(vitrine,homeContent.querySelector('[data-next]'));
   const realVitrinePhotos=[
     ['assets/photos/wedding-mimmo-ada.webp','Mimmo e Ada nel giorno del matrimonio'],
@@ -263,7 +290,7 @@ if(home){
     ['assets/photos/childhood-brothers.webp','Giuseppe e Duccio da bambini'],
     ['assets/photos/family-boris-astro-outside.webp','La famiglia con i bambini e i cani']
   ];
-  vitrine.querySelectorAll('.window-card img').forEach((img,i)=>{if(realVitrinePhotos[i]){img.src=realVitrinePhotos[i][0];img.alt=realVitrinePhotos[i][1]}});
+  vitrine.querySelectorAll('.home-hero img,.home-tile img').forEach((img,i)=>{if(realVitrinePhotos[i]){img.src=realVitrinePhotos[i][0];img.alt=realVitrinePhotos[i][1]}});
   vitrine.querySelectorAll('[data-open]').forEach(button=>button.onclick=()=>go(Number(button.dataset.open)));
 }
 const memoryContent=document.querySelector('[data-view="5"] .view-content');
