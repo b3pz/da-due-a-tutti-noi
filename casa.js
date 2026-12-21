@@ -1,4 +1,4 @@
-const luckyPhoto='', voices=[]
+const luckyPhoto='assets/photos/lucky.jpeg', voices=[]
 const main=document.querySelector('main'), modal=document.querySelector('dialog')
 const names=['Le fotografie','Il nostro album','L’albero dei ricordi','Per te, Ada','Il viaggio di Mimmo','I giochi di famiglia','Gli auguri']
 const rooms=['wall','album','tree','ada','journey','puzzle','wish']
@@ -121,11 +121,11 @@ main.onclick=e=>{
  if(b.id==='lucky'){
   const picture=modal.querySelector('img')
   picture.hidden=!luckyPhoto
-  if(luckyPhoto)picture.src=luckyPhoto
+  picture.alt='Giuseppe con Lucky in primo piano';picture.src=luckyPhoto
   modal.querySelector('p').textContent='★ Lucky · 2009–2019. Vi ricordate come cercava sempre di starvi appiccicato? Per lui, il nostro piccolo mangione, teniamo accesa la stella più alta.'
   modal.showModal()
  }
- if(d.photo){modal.querySelector('img').hidden=false;modal.querySelector('img').src=src(d.photo);modal.querySelector('p').textContent=photos[d.photo][1];modal.showModal()}
+ if(d.photo){modal.querySelector('img').alt='';modal.querySelector('img').hidden=false;modal.querySelector('img').src=src(d.photo);modal.querySelector('p').textContent=photos[d.photo][1];modal.showModal()}
  if(d.step){rustle(.36,.09);page+=Number(d.step);document.querySelector('#pages').innerHTML=album()}
  if(d.place)place(+d.place)
  if('reset'in d)reset()
