@@ -171,6 +171,90 @@
 .sacrifice-view .photo-credit{display:none!important}
 .map-canvas:after{right:12px!important;bottom:10px!important;padding:7px 12px!important;background:rgba(246,238,223,.9)!important;border-left:2px solid #742c35;box-shadow:0 3px 12px rgba(67,43,29,.12)}
 .map-canvas .pin{pointer-events:auto!important}
+</style><style id="final-audit-fixes">
+/* QA finale: gerarchia, contrasto e apertura del regalo. */
+.map-canvas:after{
+  content:''!important;
+  right:10px!important;
+  bottom:10px!important;
+  width:230px!important;
+  height:42px!important;
+  padding:0!important;
+  background:rgba(246,238,223,.96)!important;
+  border-left:2px solid #742c35!important;
+  box-shadow:0 3px 12px rgba(67,43,29,.12)!important;
+}
+.gallery-view .gallery-side{
+  background:rgba(16,43,36,.93)!important;
+  color:var(--cream)!important;
+  border:1px solid rgba(217,175,104,.62)!important;
+  box-shadow:0 16px 38px rgba(0,0,0,.24)!important;
+}
+.gallery-view .gallery-side h3,
+.gallery-view .gallery-side p,
+.gallery-view .gallery-side .gallery-intro{
+  color:var(--cream)!important;
+}
+.gallery-view .gallery-side .gallery-count{color:var(--gold)!important}
+.gallery-view .gallery-side .arrow{
+  border-color:rgba(255,253,248,.55)!important;
+  color:var(--cream)!important;
+  background:rgba(255,253,248,.08)!important;
+}
+.gallery-view .gallery-side .thumbs button{
+  background:rgba(255,253,248,.10)!important;
+  border-color:rgba(255,253,248,.16)!important;
+}
+.gallery-view .gallery-side .gallery-next{
+  color:var(--cream)!important;
+  border-color:var(--gold)!important;
+}
+.memory-view .view-content,
+.memory-view h2,
+.memory-view .memory-intro{
+  color:var(--cream)!important;
+  text-shadow:0 2px 12px rgba(0,0,0,.34);
+}
+.memory-view .person-button{
+  background:rgba(246,238,223,.96)!important;
+  color:var(--green)!important;
+  border:1px solid rgba(217,175,104,.72)!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.16)!important;
+}
+.memory-view .person-button small{color:var(--wine)!important}
+.memory-view .person-button.active,
+.memory-view .person-button:hover{
+  background:var(--wine)!important;
+  color:var(--cream)!important;
+}
+.memory-view .person-button.active small,
+.memory-view .person-button:hover small{color:var(--gold)!important}
+.memory-view .person-detail{
+  background:rgba(255,253,248,.97)!important;
+  color:var(--green)!important;
+  border-left:3px solid var(--gold)!important;
+  box-shadow:0 18px 45px rgba(0,0,0,.2)!important;
+}
+.memory-view .person-detail strong,
+.memory-view .person-detail h3{color:var(--wine)!important}
+.memory-view .person-detail p{color:#53675d!important;text-shadow:none}
+.memory-view .person-detail em{color:var(--wine)!important}
+.dogs-view .view-bg{object-position:70% center!important}
+.gift-box-image-wrap{
+  right:4%!important;
+  top:auto!important;
+  bottom:5%!important;
+  width:min(190px,15vw)!important;
+  cursor:pointer;
+  transition:transform .35s ease,opacity .45s ease!important;
+}
+.gift-box-image-wrap:hover{transform:translateY(-8px) rotate(-2deg) scale(1.04)!important}
+@media(max-width:800px){
+  .gift-box-image-wrap{right:6%!important;top:auto!important;bottom:14%!important;width:min(150px,34vw)!important}
+  .gallery-view .gallery-side{height:auto!important;min-height:250px;padding:18px!important}
+  .memory-view .person-button{padding:12px 10px!important}
+  .memory-view .person-button strong{font-size:20px!important}
+}
 </style></head>
 <body><div id="app"><div class="grain"></div><div class="snow" id="snow"></div>
 <section class="intro" id="intro"><div class="intro-back"></div><div class="intro-card"><div class="intro-copy"><div class="eyebrow">Una vetrina di ricordi · Natale</div><h1>Da due a tutti noi</h1><p>La storia della famiglia Milano. Una casa da aprire piano piano: il viaggio di Mimmo e Ada, i figli, i nipoti, gli animali e tutte le cose che sono diventate famiglia.</p><button class="start" id="start">Apri la vetrina →</button></div><figure class="intro-photo"><img src="assets/photos/birthday-71-new.webp" alt="Mimmo e Ada con la famiglia al compleanno"></figure><div class="intro-badge">Per Mimmo<br>&amp; Ada</div><div class="hint">Clicca gli oggetti · segui i ricordi</div></div></section>
@@ -211,7 +295,7 @@ const people={
   duccio:['Armando Vincenzo · fratello · zio','Duccio','Duccio è già il nome di casa. Per Caterina sei zio Dudù: il fratello minore diventato lo zio della nuova generazione.','“Duccio” · “Zio Dudù”'],
   federica:['Kika · mamma · famiglia','Federica','Kika: il nome con cui sei amata e riconosciuta dentro questa famiglia.','“Kika”'],
   caterina:['Prima nipote · Caty · Stella','Caterina','Per tutti è Caty. Per Giuseppe ogni tanto è Stella. Per Ada è, prima di tutto, amore di nonna.','“Caty” · “Stella” · “Amore di nonna”'],
-  kiko:['Secondo nipote · Squalotto · Pasqualotto','Kiko','Il piccolo Squalotto, o Pasqualotto: “mangio, bevo e me ne fotto”.','“Squalotto” · “Pasqualotto”']
+  kiko:['Secondo nipote · Squalotto · Pasqualotto','Kiko','Il piccolo Squalotto, o Pasqualotto. Per Mimmo è anche Montalbano o Giudice Foti; la sua frase è già entrata nella famiglia: “mangio, bevo e me ne fotto”.','“Squalotto” · “Pasqualotto” · “Montalbano” · “Giudice Foti” · “mangio, bevo e me ne fotto”']
 };
 $$('[data-person]').forEach(button=>button.onclick=()=>{const p=people[button.dataset.person];$$('[data-person]').forEach(x=>x.classList.toggle('active',x===button));$('#personRole').textContent=p[0];$('#personName').textContent=p[1];$('#personText').textContent=p[2];$('#personQuote').textContent=p[3]});
 const quiz=[['Chi è “Nonno Ovetto”?',['Mimmo','Duccio','Giuseppe'],'Mimmo'],['Chi è “Amore di nonna”?',['Ada','Caterina','Federica'],'Ada'],['Che lavoro faceva Mimmo?',['Ferroviere','Cuoco','Oculista'],'Ferroviere'],['Dove si sono sposati Mimmo e Ada?',['Figline','Gerace','Locri'],'Gerace'],['Chi è lo “zio Dudù”?',['Giuseppe','Duccio','Kiko'],'Duccio']];
@@ -310,6 +394,8 @@ const startButton=document.querySelector('#start');
 if(startButton){
   startButton.textContent='Apri il pacco →';
   startButton.onclick=()=>{intro.classList.add('opening');setTimeout(()=>intro.classList.add('gone'),1050);};
+  const giftBox=intro.querySelector('.gift-box-image-wrap');
+  if(giftBox){giftBox.setAttribute('role','button');giftBox.setAttribute('tabindex','0');giftBox.title='Apri il pacco';giftBox.onclick=()=>startButton.click();giftBox.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();startButton.click();}};}
 }
 const home=document.querySelector('[data-view="0"]');
 if(home){
@@ -486,7 +572,7 @@ document.querySelector('.brand')?.addEventListener('click',()=>go(0));
     let mapStep=0;
     const steps=boxes.map.querySelector('#mapSteps'),title=boxes.map.querySelector('#mapGameTitle'),copy=boxes.map.querySelector('#mapGameCopy'),count=boxes.map.querySelector('#mapGameCount'),nextMap=boxes.map.querySelector('#mapGameNext');
     stops.forEach((s,i)=>{const b=document.createElement('button');b.className='map-stop';b.textContent=s[0];b.onclick=()=>selectStop(i);steps.appendChild(b)});
-    function selectStop(i){mapStep=i;const s=stops[i];steps.querySelectorAll('button').forEach((b,j)=>b.className=`map-stop ${j===i?'active ':''}${j<i?'done':''}`);title.textContent=s[0];copy.textContent=s[1];count.textContent=`${i+1} / ${stops.length}`;nextMap.textContent=i===stops.length-1?'Viaggio completato ✓':'Segui la tappa →';if(i===stops.length-1)nextMap.classList.add('done');else nextMap.classList.remove('done');const pin=[...document.querySelectorAll('.pin')].find(p=>p.dataset.place===s[0]);if(pin)pin.click()}
+    function selectStop(i){mapStep=i;const s=stops[i];steps.querySelectorAll('button').forEach((b,j)=>b.className=`map-stop ${j===i?'active ':''}${j<i?'done':''}`);title.textContent=s[0];copy.textContent=s[1];count.textContent=`${i+1} / ${stops.length}`;nextMap.textContent=i===stops.length-1?'Viaggio completato ✓':'Segui la tappa →';if(i===stops.length-1)nextMap.classList.add('done');else nextMap.classList.remove('done');const place=document.getElementById('place'),placeCopy=document.getElementById('placeCopy');if(place)place.textContent=s[0];if(placeCopy)placeCopy.textContent=s[1];const pin=[...document.querySelectorAll('.pin')].find(p=>p.dataset.place===s[0]);if(pin)pin.click()}
     nextMap.onclick=()=>selectStop(Math.min(mapStep+1,stops.length-1));
     selectStop(0);
   }
