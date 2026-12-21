@@ -1,4 +1,4 @@
-const CACHE = 'mimmo-ada-v16';
+const CACHE = 'mimmo-ada-v17';
 
 const ASSETS = [
   './', './index.html', './assets/art/pacco-regalo.png', './assets/art/pacco-regalo-mini.png', './assets/art/mappa-viaggio-natalizia.png',
